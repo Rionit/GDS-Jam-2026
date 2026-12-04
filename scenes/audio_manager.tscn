@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b3jgottx3wi3u"]
+
+[ext_resource type="Script" uid="uid://bdxh7qypim4co" path="res://scripts/managers/audio_manager.gd" id="1_8qd8g"]
+[ext_resource type="Resource" uid="uid://c3poo3ancif5n" path="res://resources/audio_library.tres" id="2_liach"]
+
+[node name="AudioManager" type="Node" unique_id=1351915469]
+script = ExtResource("1_8qd8g")
+audio_library = ExtResource("2_liach")

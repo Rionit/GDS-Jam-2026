@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://dlrkt6uya8uxp"]
+
+[ext_resource type="Script" uid="uid://cy158oo8soxfm" path="res://scripts/menu/main_menu.gd" id="1_menu"]
+[ext_resource type="PackedScene" uid="uid://bwxqgmufxewwk" path="res://scenes/settings_panel.tscn" id="2_settings"]
+[ext_resource type="PackedScene" path="res://scenes/help_panel.tscn" id="3_bqqt6"]
+
+[node name="MainMenu" type="Control" unique_id=1641467753]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1638272279]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Title" type="Label" parent="." unique_id=103900266]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.25
+anchor_right = 0.5
+anchor_bottom = 0.25
+offset_left = -250.0
+offset_top = -32.0
+offset_right = 250.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "GAME JAM TEMPLATE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuButtons" type="VBoxContainer" parent="." unique_id=738554124]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -120.0
+offset_top = -60.0
+offset_right = 120.0
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="PlayButton" type="Button" parent="MenuButtons" unique_id=1337042914]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Play"
+
+[node name="SettingsButton" type="Button" parent="MenuButtons" unique_id=1955889602]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Settings"
+
+[node name="ControlsButton" type="Button" parent="MenuButtons" unique_id=240406230]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Controls"
+
+[node name="QuitButton" type="Button" parent="MenuButtons" unique_id=1677966684]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Quit"
+
+[node name="SettingsPanel" parent="." unique_id=173786469 instance=ExtResource("2_settings")]
+visible = false
+layout_mode = 1
+
+[node name="HelpPanel" parent="." unique_id=1141425045 instance=ExtResource("3_bqqt6")]
+visible = false
+layout_mode = 1
+
+[connection signal="pressed" from="MenuButtons/PlayButton" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="MenuButtons/SettingsButton" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="MenuButtons/ControlsButton" to="." method="_on_controls_pressed"]
+[connection signal="pressed" from="MenuButtons/QuitButton" to="." method="_on_quit_pressed"]

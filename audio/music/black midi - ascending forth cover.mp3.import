@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bsfyr7dd7bd4u"
+path="res://.godot/imported/black midi - ascending forth cover.mp3-3fffbc96fa21df13298364c9062646c3.mp3str"
+
+[deps]
+
+source_file="res://audio/music/black midi - ascending forth cover.mp3"
+dest_files=["res://.godot/imported/black midi - ascending forth cover.mp3-3fffbc96fa21df13298364c9062646c3.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

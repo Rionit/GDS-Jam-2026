@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://cdk2pvslpxk8g" path="res://scripts/managers/debug.gd" id="1_debug"]
+
+[node name="DebugOverlay" type="CanvasLayer"]
+layer = 30
+process_mode = 3
+script = ExtResource("1_debug")
+
+[node name="Panel" type="PanelContainer" parent="."]
+mouse_filter = 2
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 260.0
+offset_bottom = 190.0
+
+[node name="VBox" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+mouse_filter = 2
+text = "DEBUG"
+
+[node name="STATS" type="Label" parent="Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+text = ""

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://kfd5u45yog1s"]
+
+[ext_resource type="Script" uid="uid://vlii1v10xq52" path="res://scripts/main.gd" id="1_main"]
+
+[node name="Main" type="Node" unique_id=1529686954]
+script = ExtResource("1_main")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=508715497]
+
+[node name="BackToMenuButton" type="Button" parent="CanvasLayer" unique_id=2124502287]
+offset_right = 150.0
+offset_bottom = 34.0
+text = "Back to Menu"
+
+[connection signal="pressed" from="CanvasLayer/BackToMenuButton" to="." method="_on_back_to_menu_pressed"]

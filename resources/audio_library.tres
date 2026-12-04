@@ -1,0 +1,93 @@
+[gd_resource type="Resource" script_class="AudioLibrary" format=3 uid="uid://c3poo3ancif5n"]
+
+[ext_resource type="Script" uid="uid://b4e3y5mqgcb7y" path="res://scripts/audio/music.gd" id="1_q7acc"]
+[ext_resource type="AudioStream" uid="uid://c5lkvlxnlgplt" path="res://audio/music/drum_loop.mp3" id="2_72jes"]
+[ext_resource type="AudioStream" uid="uid://bsfyr7dd7bd4u" path="res://audio/music/black midi - ascending forth cover.mp3" id="3_qmcs3"]
+[ext_resource type="Script" uid="uid://csbfdp27g53sv" path="res://scripts/audio/audio_library.gd" id="4_qmcs3"]
+[ext_resource type="Script" uid="uid://d07f15qj6euyv" path="res://scripts/audio/sfx.gd" id="5_jgf1q"]
+[ext_resource type="AudioStream" uid="uid://nlu0gx3er64n" path="res://audio/sfx/stone.mp3" id="5_n52gk"]
+[ext_resource type="AudioStream" uid="uid://b5wu1gpk83k6p" path="res://audio/room_tones/laptop_hum.mp3" id="5_qmcs3"]
+[ext_resource type="AudioStream" uid="uid://cbxe13228p5in" path="res://audio/room_tones/server_room_ambience.mp3" id="6_jgf1q"]
+[ext_resource type="AudioStream" uid="uid://cdwjem3o2e2bp" path="res://audio/sfx/acoustic-kick.wav" id="8_wpbyn"]
+[ext_resource type="AudioStream" uid="uid://5q0xlrq1s4wf" path="res://audio/sfx/stereo-snare-hit.wav" id="9_2neud"]
+[ext_resource type="AudioStream" uid="uid://dpw5jgkqbilvd" path="res://audio/sfx/fart1.mp3" id="10_b3gf6"]
+[ext_resource type="AudioStream" uid="uid://ykop8rkra63i" path="res://audio/sfx/fart2.mp3" id="11_8i5ql"]
+[ext_resource type="AudioStream" uid="uid://dw2s0j8vmip7l" path="res://audio/sfx/fart3.mp3" id="12_4adfn"]
+[ext_resource type="AudioStream" uid="uid://dyo3ncnocv2a6" path="res://audio/sfx/fart4.mp3" id="13_rwtp3"]
+[ext_resource type="AudioStream" uid="uid://6mwlsa252l73" path="res://audio/sfx/fart5.mp3" id="14_ban20"]
+[ext_resource type="AudioStream" uid="uid://btjfgghjlq4do" path="res://audio/sfx/wow.mp3" id="15_o5540"]
+[ext_resource type="Script" uid="uid://b8tq3vn6xk2m0" path="res://scripts/audio/room_tone.gd" id="15_roomtone"]
+
+[sub_resource type="Resource" id="Resource_w3w2s"]
+script = ExtResource("1_q7acc")
+tag = "amen"
+keywords = PackedStringArray()
+stream = ExtResource("2_72jes")
+volume_db = -17.5
+metadata/_custom_type_script = "uid://b4e3y5mqgcb7y"
+
+[sub_resource type="Resource" id="Resource_3753a"]
+script = ExtResource("1_q7acc")
+tag = "bm"
+keywords = PackedStringArray()
+stream = ExtResource("3_qmcs3")
+volume_db = -6.5
+metadata/_custom_type_script = "uid://b4e3y5mqgcb7y"
+
+[sub_resource type="Resource" id="Resource_rt1"]
+script = ExtResource("15_roomtone")
+tag = "tone1"
+keywords = PackedStringArray()
+stream = ExtResource("5_qmcs3")
+metadata/_custom_type_script = "uid://b8tq3vn6xk2mz"
+
+[sub_resource type="Resource" id="Resource_rt2"]
+script = ExtResource("15_roomtone")
+tag = "tone2"
+keywords = PackedStringArray()
+stream = ExtResource("6_jgf1q")
+metadata/_custom_type_script = "uid://b8tq3vn6xk2mz"
+
+[sub_resource type="Resource" id="Resource_dk7ao"]
+script = ExtResource("5_jgf1q")
+tag = "kick"
+keywords = PackedStringArray()
+streams = Array[AudioStream]([ExtResource("8_wpbyn")])
+metadata/_custom_type_script = "uid://d07f15qj6euyv"
+
+[sub_resource type="Resource" id="Resource_oasep"]
+script = ExtResource("5_jgf1q")
+tag = "snare-hit"
+keywords = PackedStringArray()
+streams = Array[AudioStream]([ExtResource("9_2neud")])
+metadata/_custom_type_script = "uid://d07f15qj6euyv"
+
+[sub_resource type="Resource" id="Resource_o5540"]
+script = ExtResource("5_jgf1q")
+tag = "fart"
+keywords = PackedStringArray()
+streams = Array[AudioStream]([ExtResource("10_b3gf6"), ExtResource("11_8i5ql"), ExtResource("12_4adfn"), ExtResource("13_rwtp3"), ExtResource("14_ban20")])
+variation_mode = 2
+pitch_randomness = 0.02
+pitch_scale = 0.95
+max_distance = 255.0
+metadata/_custom_type_script = "uid://d07f15qj6euyv"
+
+[sub_resource type="Resource" id="Resource_ikubc"]
+script = ExtResource("5_jgf1q")
+tag = "wow"
+keywords = PackedStringArray()
+streams = Array[AudioStream]([ExtResource("15_o5540")])
+
+[sub_resource type="Resource" id="Resource_q7acc"]
+script = ExtResource("5_jgf1q")
+tag = "stone"
+keywords = PackedStringArray()
+streams = Array[AudioStream]([ExtResource("5_n52gk")])
+
+[resource]
+script = ExtResource("4_qmcs3")
+sound_effects = Array[ExtResource("5_jgf1q")]([SubResource("Resource_dk7ao"), SubResource("Resource_oasep"), SubResource("Resource_o5540"), SubResource("Resource_ikubc"), SubResource("Resource_q7acc")])
+music_tracks = Array[ExtResource("1_q7acc")]([SubResource("Resource_w3w2s"), SubResource("Resource_3753a")])
+room_tones = Array[ExtResource("15_roomtone")]([SubResource("Resource_rt1"), SubResource("Resource_rt2")])
+metadata/_custom_type_script = "uid://csbfdp27g53sv"

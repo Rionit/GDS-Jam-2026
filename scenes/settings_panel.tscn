@@ -1,0 +1,154 @@
+[gd_scene format=3 uid="uid://bwxqgmufxewwk"]
+
+[ext_resource type="Script" uid="uid://blg3tqs74hleb" path="res://scripts/menu/settings_panel.gd" id="1_settings"]
+
+[node name="SettingsPanel" type="Control" unique_id=1162083255]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_settings")
+
+[node name="Background" type="ColorRect" parent="." unique_id=871259301]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.05, 0.07, 0.85)
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=541017190]
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -230.0
+offset_top = -300.0
+offset_right = 230.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Panel" unique_id=1222018643]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Panel/VBox" unique_id=1771679092]
+layout_mode = 2
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="VolumeRow" type="HBoxContainer" parent="Panel/VBox" unique_id=372928521]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="Panel/VBox/VolumeRow" unique_id=1486432107]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+text = "Volume"
+
+[node name="VOLUME" type="HSlider" parent="Panel/VBox/VolumeRow" unique_id=1024650568]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="SfxRow" type="HBoxContainer" parent="Panel/VBox" unique_id=1508419770]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="Panel/VBox/SfxRow" unique_id=99754389]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+text = "SFX"
+
+[node name="SFX" type="HSlider" parent="Panel/VBox/SfxRow" unique_id=1863354142]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="MusicRow" type="HBoxContainer" parent="Panel/VBox" unique_id=1755336561]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="Panel/VBox/MusicRow" unique_id=839093373]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+text = "Music"
+
+[node name="MUSIC" type="HSlider" parent="Panel/VBox/MusicRow" unique_id=386177171]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="RoomToneRow" type="HBoxContainer" parent="Panel/VBox" unique_id=1046937526]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="Panel/VBox/RoomToneRow" unique_id=1120248682]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+text = "Ambience"
+
+[node name="ROOM_TONE" type="HSlider" parent="Panel/VBox/RoomToneRow" unique_id=1191152774]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="FULLSCREEN" type="CheckButton" parent="Panel/VBox" unique_id=153099476]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Fullscreen"
+
+[node name="VSYNC" type="CheckButton" parent="Panel/VBox" unique_id=354335043]
+unique_name_in_owner = true
+layout_mode = 2
+text = "VSync"
+
+[node name="HEADBOB" type="CheckButton" parent="Panel/VBox" unique_id=654321001]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Head Bob"
+
+[node name="FpsLabel" type="Label" parent="Panel/VBox" unique_id=898044317]
+layout_mode = 2
+text = "Frame Rate"
+
+[node name="FPS_CAP" type="OptionButton" parent="Panel/VBox" unique_id=593292326]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+
+[node name="RESET" type="Button" parent="Panel/VBox" unique_id=1076474193]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "Reset to Defaults"
+
+[node name="BackButton" type="Button" parent="Panel/VBox" unique_id=1991705209]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "Back"
+
+[connection signal="pressed" from="Panel/VBox/BackButton" to="." method="_on_back_pressed"]

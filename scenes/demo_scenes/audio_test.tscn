@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://c0hes2b5j71fk"]
+
+[ext_resource type="Script" uid="uid://dtahkj8gqtroh" path="res://scripts/audio/audio_test.gd" id="1_sugp2"]
+[ext_resource type="Script" uid="uid://c5n08wq2kv7m4" path="res://scripts/audio/room_tone_area.gd" id="2_roomtonearea"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_o5qli"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_0wfyh"]
+sky_material = SubResource("ProceduralSkyMaterial_o5qli")
+
+[sub_resource type="Environment" id="Environment_sugp2"]
+background_mode = 2
+sky = SubResource("Sky_0wfyh")
+glow_enabled = true
+
+[sub_resource type="Animation" id="Animation_0wfyh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("moving_player:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, -2)]
+}
+
+[sub_resource type="Animation" id="Animation_o5qli"]
+resource_name = "moving player"
+length = 5.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("moving_player:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.4666667, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-4, 0, -2), Vector3(4, 0, -2), Vector3(-4, 0, -2)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0wfyh"]
+_data = {
+&"RESET": SubResource("Animation_0wfyh"),
+&"moving player": SubResource("Animation_o5qli")
+}
+
+[sub_resource type="SphereMesh" id="SphereMesh_mdxqn"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_sensor"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_zone_a"]
+radius = 3.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_zone_b"]
+radius = 3.0
+
+[node name="Main" type="Node3D" unique_id=503432556]
+script = ExtResource("1_sugp2")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1675547759]
+environment = SubResource("Environment_sugp2")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=988281742]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1348731887]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.64734626)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1880595466]
+libraries/ = SubResource("AnimationLibrary_0wfyh")
+
+[node name="moving_player" type="RigidBody3D" parent="." unique_id=619471497 groups=["player"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="moving_player" unique_id=1014172799]
+transform = Transform3D(0.60660243, 0, 0, 0, 0.60660243, 0, 0, 0, 0.60660243, 0, 0, 0)
+mesh = SubResource("SphereMesh_mdxqn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="moving_player" unique_id=2052293563]
+shape = SubResource("SphereShape3D_sensor")
+
+[node name="RoomToneZoneA" type="Area3D" parent="." unique_id=161441262]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -2)
+collision_layer = 0
+script = ExtResource("2_roomtonearea")
+room_tone_tag = "tone1"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RoomToneZoneA" unique_id=1319465885]
+shape = SubResource("SphereShape3D_zone_a")
+
+[node name="RoomToneZoneB" type="Area3D" parent="." unique_id=1985386620]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -2)
+collision_layer = 0
+script = ExtResource("2_roomtonearea")
+room_tone_tag = "tone2"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RoomToneZoneB" unique_id=1681270419]
+shape = SubResource("SphereShape3D_zone_b")
