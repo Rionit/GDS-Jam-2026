@@ -22,6 +22,13 @@ const DEATH_SCREEN_SCENE: String = "res://scenes/death_screen.tscn"
 ## Optional shader warmup/loading scene shown once before [code]MAIN_GAME_SCENE[/code].
 const SHADER_WARMUP_SCENE: String = "res://scenes/shader_warmup.tscn"
 
+# --- Physics layers ---
+
+## 3D physics layer reserved for camera occlusion bodies (e.g. tree trunk/crown).
+const OCCLUDER_LAYER: int = 8
+## Physics mask matching [constant OCCLUDER_LAYER].
+const OCCLUDER_MASK: int = 1 << (OCCLUDER_LAYER - 1)
+
 # --- Resources ---
 
 ## Audio library loaded by AudioManager when no library is assigned in the Inspector.

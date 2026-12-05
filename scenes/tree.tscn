@@ -7,6 +7,14 @@
 [ext_resource type="PackedScene" uid="uid://nfx0l5t5gd5j" path="res://scenes/tree/branch.tscn" id="5_branch"]
 [ext_resource type="PackedScene" path="res://scenes/tree/leaves.tscn" id="6_leaves"]
 [ext_resource type="Script" uid="uid://blytrwqui5syk" path="res://scripts/tree/leaf_position.gd" id="7_leaf"]
+[ext_resource type="Script" uid="uid://cicsj5nvyijwj" path="res://scripts/tree/tree_occluder.gd" id="8_occluder"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_trunk"]
+height = 1.490332
+radius = 0.26367188
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_crown"]
+radius = 0.9934459
 
 [node name="Tree" type="Node3D" unique_id=125809201]
 script = ExtResource("4_generator")
@@ -92,3 +100,16 @@ spawn_chance = 0.5
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54023004, 1.3800663, 0)
 script = ExtResource("7_leaf")
 spawn_chance = 0.5
+
+[node name="Occluders" type="StaticBody3D" parent="Rotator" unique_id=22422567]
+collision_layer = 128
+collision_mask = 0
+script = ExtResource("8_occluder")
+
+[node name="TrunkShape" type="CollisionShape3D" parent="Rotator/Occluders" unique_id=375691955]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09945649, -0.704834, 0)
+shape = SubResource("CylinderShape3D_trunk")
+
+[node name="CrownShape" type="CollisionShape3D" parent="Rotator/Occluders" unique_id=1151862638]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7819141, 0)
+shape = SubResource("SphereShape3D_crown")
