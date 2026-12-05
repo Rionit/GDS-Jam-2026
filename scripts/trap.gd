@@ -70,6 +70,11 @@ func trigger(victim: Node) -> void:
 	_refresh_areas()
 
 	trap_triggered.emit(self, victim)
+	_on_triggered(victim)
+
+
+## Hook for trap-specific kill behavior. Default: kill immediately via GameManager.
+func _on_triggered(victim: Node) -> void:
 	GameManager.kill_player(death_type, victim)
 
 

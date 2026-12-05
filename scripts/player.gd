@@ -94,6 +94,8 @@ var free_poops : int
 
 ## True after [method die] is called. The controller stops accepting movement.
 var is_dead: bool = false
+var _trap_hold: bool = false
+var _trap_falling: bool = false
 
 var _camera: Camera3D
 var _camera_anchor_y: float = 0.0
@@ -138,7 +140,28 @@ func poop_removed_callback(poop: Poop) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if is_dead or not can_move:
+	if is_dead:
+		velocity = Vector3.ZERO
+		_update_animation()
+		_update_camera(delta)
+		return
+
+	if _trap_hold:
+		velocity = Vector3.ZERO
+		_update_animation()
+		_update_camera(delta)
+		return
+
+	if _trap_falling:
+		velocity.x = 0.0
+		velocity.z = 0.0
+		_apply_gravity(delta)
+		move_and_slide()
+		_update_animation()
+		_update_camera(delta)
+		return
+
+	if not can_move:
 		velocity = Vector3.ZERO
 		_update_animation()
 		_update_camera(delta)
@@ -261,6 +284,35 @@ func clear_trap_warning_source(source: Object) -> void:
 	set_trap_warning_source(source, false)
 
 
+## Freezes the player over a trap/hole center. Physics drop is started separately.
+func capture_for_hole(center_global: Vector3) -> void:
+	if is_dead or _trap_hold or _trap_falling:
+		return
+
+	_trap_hold = true
+	_trap_falling = false
+	can_move = false
+	velocity = Vector3.ZERO
+	global_position.x = center_global.x
+	global_position.z = center_global.z
+
+	_trap_warning_sources.clear()
+	_set_trap_warning_visible(false)
+	_update_animation()
+
+
+## Releases a captured player so normal gravity/physics makes them fall.
+func release_hole_fall() -> void:
+	if is_dead or not _trap_hold:
+		return
+
+	_trap_hold = false
+	_trap_falling = true
+	velocity.x = 0.0
+	velocity.z = 0.0
+	_update_animation()
+
+
 # --- Camera -----------------------------------------------------------------
 
 func _configure_camera() -> void:
@@ -379,7 +431,13 @@ func _update_animation() -> void:
 	elif sprite != null and sprite.sprite_frames != null:
 		var animation: StringName
 
-		if not is_on_floor():
+		if _trap_falling:
+			animation = fall_animation
+			state = BeakState.FALL
+		elif _trap_hold:
+			animation = idle_animation
+			state = BeakState.IDLE
+		elif not is_on_floor():
 			if velocity.y > 0.0:
 				animation = jump_animation
 				state = BeakState.JUMP
