@@ -1,18 +1,31 @@
 extends GutTest
 
 const PLAYER_SCENE: PackedScene = preload("res://scenes/player.tscn")
+const POOP_SCRIPT = preload("res://scripts/features/poop.gd")
 const INPUT_ACTIONS: Array[StringName] = [
 	&"move_left",
 	&"move_right",
 	&"move_forward",
 	&"move_back",
 	&"jump",
+	&"poop",
 ]
+
+var _added_poop_action: bool = false
+
+
+func before_each() -> void:
+	if not InputMap.has_action(&"poop"):
+		InputMap.add_action(&"poop")
+		_added_poop_action = true
 
 
 func after_each() -> void:
 	for action in INPUT_ACTIONS:
 		Input.action_release(action)
+	if _added_poop_action:
+		InputMap.erase_action(&"poop")
+		_added_poop_action = false
 
 
 func test_player_uses_upright_animated_sprite_and_fixed_camera() -> void:
@@ -69,6 +82,33 @@ func test_space_jumps_over_small_obstacles() -> void:
 	assert_gt(player.global_position.y, start_y + 0.1)
 	assert_false(player.is_on_floor())
 	assert_eq(player.sprite.animation, player.jump_animation)
+
+
+func test_poop_input_spawns_in_physics_and_reenables_after_cooldown() -> void:
+	var player := _add_player()
+	player.poop_scene = _create_poop_scene()
+	player.poop_cooldown = 0.1
+
+	var spawn_point := Marker3D.new()
+	spawn_point.position = Vector3(1.0, 0.5, -2.0)
+	player.poop_spawn_point = spawn_point
+	player.add_child(spawn_point)
+	await wait_physics_frames(1)
+
+	Input.action_press(&"poop")
+	await wait_physics_frames(1)
+	Input.action_release(&"poop")
+
+	assert_eq(player.current_poops.size(), 1)
+	assert_eq(player.free_poops, player.max_poop - 1)
+	assert_false(player.can_poop)
+	assert_eq(player.current_poops[0].global_position, spawn_point.global_position)
+
+	await get_tree().create_timer(player.poop_cooldown + 0.05).timeout
+	assert_true(player.can_poop)
+
+	player.current_poops[0].queue_free()
+	await get_tree().process_frame
 
 
 func test_camera_follows_player_with_damping() -> void:
@@ -237,6 +277,14 @@ func _add_player() -> PlayerController:
 	var player := PLAYER_SCENE.instantiate() as PlayerController
 	add_child_autofree(player)
 	return player
+
+
+func _create_poop_scene() -> PackedScene:
+	var poop := POOP_SCRIPT.new() as Poop
+	var scene := PackedScene.new()
+	assert_eq(scene.pack(poop), OK)
+	poop.free()
+	return scene
 
 
 func _add_ground() -> void:

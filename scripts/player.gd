@@ -83,6 +83,15 @@ enum BeakState { NONE, IDLE, WALK, JUMP, FALL }
 ## Minimum horizontal speed required to show the walk animation.
 @export var walk_speed_threshold: float = 0.15
 
+@export var poop_scene: PackedScene
+@export var max_poop : int = 3
+@export var poop_cooldown : float = 1.0
+@export var poop_spawn_point : Marker3D
+
+var can_poop : bool = true
+var current_poops : Array[Poop] = []
+var free_poops : int
+
 ## True after [method die] is called. The controller stops accepting movement.
 var is_dead: bool = false
 
@@ -114,6 +123,18 @@ func _ready() -> void:
 	_update_animation()
 	_set_trap_warning_visible(false)
 	_update_trap_warning()
+	free_poops = max_poop
+
+func refill_poops():
+	free_poops = max_poop
+
+	for poop in current_poops:
+		if is_instance_valid(poop):
+			poop.queue_free()
+	current_poops.clear()
+
+func poop_removed_callback(poop: Poop) -> void:
+	current_poops.erase(poop)
 
 
 func _physics_process(delta: float) -> void:
@@ -122,6 +143,8 @@ func _physics_process(delta: float) -> void:
 		_update_animation()
 		_update_camera(delta)
 		return
+
+	_try_spawn_poop()
 
 	var input := _read_move_input()
 	_update_jump_timers(delta)
@@ -135,6 +158,45 @@ func _physics_process(delta: float) -> void:
 	_update_facing(input)
 	_update_animation()
 	_update_camera(delta)
+
+
+func _try_spawn_poop() -> void:
+	if not InputMap.has_action(&"poop") or not Input.is_action_just_pressed(&"poop") or not can_poop:
+		return
+
+	if free_poops <= 0 or current_poops.size() >= max_poop:
+		print("No more poops available or max poops reached.")
+		return
+
+	if poop_scene == null or poop_spawn_point == null:
+		push_error("PlayerController requires a poop scene and spawn point to use the poop action.")
+		return
+
+	var instance := poop_scene.instantiate()
+	if instance is not Poop:
+		push_error("PlayerController poop_scene must have a Poop root node.")
+		instance.free()
+		return
+
+	var current_scene := get_tree().current_scene
+	if current_scene == null:
+		push_error("PlayerController cannot spawn Poop without a current scene.")
+		instance.free()
+		return
+
+	var poop_instance := instance as Poop
+	poop_instance.destroyed.connect(poop_removed_callback)
+	current_scene.add_child(poop_instance)
+	poop_instance.global_position = poop_spawn_point.global_position
+	current_poops.append(poop_instance)
+	free_poops -= 1
+	can_poop = false
+	_cooldown_on_poop()
+
+
+func _cooldown_on_poop() -> void:
+	await get_tree().create_timer(poop_cooldown).timeout
+	can_poop = true
 
 
 ## Stops movement and plays the death animation. Safe to call more than once.
@@ -164,7 +226,6 @@ func snap_camera() -> void:
 ## beak is active.
 func get_hold_position() -> Vector3:
 	return get_hold_transform().origin
-
 
 ## Transform at the active beak's bottom center, including the beak's rotation.
 ## Parent an item under the scene's HoldPoint marker to follow it automatically.

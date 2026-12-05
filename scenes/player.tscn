@@ -102,7 +102,7 @@ animations = [{
 "speed": 8.0
 }]
 
-[node name="Player" type="CharacterBody3D" unique_id=752721606 node_paths=PackedStringArray("camera_rig", "sprite", "exclamation_mark")]
+[node name="Player" type="CharacterBody3D" unique_id=752721606 node_paths=PackedStringArray("camera_rig", "sprite", "exclamation_mark") groups=["player"]]
 collision_layer = 2
 collision_mask = 3
 script = ExtResource("1_qlg0r")
@@ -127,6 +127,7 @@ target = NodePath("..")
 target_offset = Vector3(0, 0, 0)
 
 [node name="Rotator" type="Node3D" parent="." unique_id=485889691]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0, 0)
 script = ExtResource("2_smehm")
 metadata/_custom_type_script = "uid://kntym1gy3oqm"
 

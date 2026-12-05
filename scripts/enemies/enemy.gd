@@ -1,0 +1,373 @@
+@tool
+extends CharacterBody3D
+
+class_name Enemy
+
+signal target_changed(target: Node3D)
+signal target_in_range(target: Node3D)
+signal on_act(target: Node3D)
+signal on_act_finished(target: Node3D)
+
+enum MovementState { GUARDING, PATROLLING, CHASING, ACTING, RETURNING }
+enum TargetKind { POOP, PLAYER, NON_PLAYER }
+
+const PLAYER_GROUP: StringName = &"player"
+const POOP_GROUP: StringName = &"poop"
+const POOP_DETECTION_AREA_NAME: StringName = &"PoopDetectionArea"
+
+@export_category("Patrol")
+## Optional Path3D containing the authored patrol waypoints.
+@export var patrol_path: Path3D:
+	set(value):
+		patrol_path = value
+		_sync_path_closed_state()
+## Open routes reverse at each endpoint; closed routes loop back to the first point.
+@export var patrol_path_open: bool = true:
+	set(value):
+		patrol_path_open = value
+		_sync_path_closed_state()
+
+@export_category("Detection")
+## Groups of enemy targets.
+@export var target_groups : Array[StringName] = []
+## Whether this enemy creates a separate sensor for Poop bait.
+@export var detects_poop: bool = true
+## Radius used to detect players and opted-in non-player targets.
+@export_range(0.1, 100.0, 0.1) var character_spotting_distance: float = 6.0
+## Radius used to detect Poop bait.
+@export_range(0.1, 100.0, 0.1) var poop_spotting_distance: float = 10.0
+@export_range(0.1, 10, 0.1) var poop_wait_time = 5.0
+
+@export_category("Movement")
+@export_range(0.1, 30.0, 0.1) var movement_speed: float = 3.5
+## Distance at which a chase target is considered reached and the range signal is emitted.
+@export_range(0.1, 5.0, 0.1) var target_stop_distance: float = 1.2
+@export_range(0.1, 5.0, 0.1) var poop_stop_distance: float = 0.6
+@export_range(0.1, 5.0, 0.1) var waypoint_stop_distance: float = 0.25
+@export_range(0.1, 5.0, 0.1) var acting_distance: float = 1.0:
+	set(value):
+		acting_distance = value
+		if _attack_area != null:
+			var collision_shape := _attack_area.get_node_or_null("CollisionShape3D") as CollisionShape3D
+			if collision_shape != null and collision_shape.shape is SphereShape3D:
+				var sphere := collision_shape.shape as SphereShape3D
+				sphere.radius = maxf(acting_distance, 0.1)
+				collision_shape.shape = sphere
+
+@export var navigation_agent: NavigationAgent3D
+
+@export_category("Spotting areas")
+@export var _spotting_area: Area3D
+@export var _attack_area: Area3D
+
+var movement_state: MovementState = MovementState.GUARDING
+var current_target: Node3D
+
+var _guard_position: Vector3
+var _last_patrol_position: Vector3
+var _patrol_points: Array[Vector3] = []
+var _patrol_index: int = 0
+var _patrol_direction: int = 1
+var _return_to_guard: bool = true
+var _resume_patrol_after_chase: bool = false
+var _target_queue : Array[Node3D] = []
+var _poop_queue : Array[Poop] = []
+
+var queued_player : PlayerController
+
+func _ready() -> void:
+	_guard_position = global_position
+	_build_patrol_points()
+	_setup_navigation_agent()
+	on_act_finished.connect(change_target_or_return)
+
+	if _spotting_area:
+		#_spotting_area.area_entered.connect(_on_spotting_area_entered)
+		#_spotting_area.area_exited.connect(_on_spotting_area_exited)
+
+		_spotting_area.body_entered.connect(_on_spotting_area_entered)
+		_spotting_area.body_exited.connect(_on_spotting_area_exited)
+
+	if _patrol_points.size() > 1:
+		movement_state = MovementState.PATROLLING
+		_patrol_index = 1
+		_set_navigation_target(_patrol_points[_patrol_index])
+
+	for path_pt in _patrol_points:
+		print("Enemy: Patrol point at ", path_pt)
+		
+func _valid_target(target) -> bool:
+	for group in target_groups:
+		print("Enemy: Checking if target ", target, " is in group ", group, " ... result: ", target.is_in_group(group))
+		if target.is_in_group(group):
+			return true
+	return false
+
+func _clear_act_callbacks() -> void:
+	for callback in on_act.get_connections():
+		on_act.disconnect(callback.callable)
+
+func _clear_act_finished_callbacks() -> void:
+	for callback in on_act_finished.get_connections():
+		on_act_finished.disconnect(callback.callable)
+
+func _on_spotting_area_entered(target):
+	print("Entered spotting area: ", target)
+	if not _valid_target(target):
+		print("Enemy: Target ", target, " is not in valid target groups")
+		return
+	print("Enemy: Target ", target, " entered spotting area")
+	# Chasing non-player enemy has priority
+	if (movement_state == MovementState.CHASING and current_target is not PlayerController and current_target is not Poop) or movement_state == MovementState.ACTING:
+		if target is PlayerController:
+			queued_player = target
+		else:
+			_target_queue.append(target)
+		return
+	elif movement_state == MovementState.CHASING and current_target is Poop:
+		# Stop chasing poop
+		stop_chasing(true)
+
+	chase_character(target)
+
+func _on_spotting_area_exited(target):
+	if target == current_target:
+		stop_chasing(false)
+		if movement_state == MovementState.CHASING:
+			change_target_or_return()
+	elif target is PlayerController and queued_player == target:
+		queued_player = null
+	elif _target_queue.has(target):
+		_target_queue.erase(target)
+	elif _poop_queue.has(target):
+		_poop_queue.erase(target)
+
+func on_poop_detected(target):
+	if not detects_poop:
+		print("Enemy: Invalid target detected in poop area")
+		return
+
+	if movement_state == MovementState.GUARDING or movement_state == MovementState.PATROLLING:
+		print("Enemy: Detected poop, chasing it")
+		chase_poop(target)
+	else:
+		_poop_queue.append(target)
+
+func on_poop_exited(target):
+	if target == current_target and movement_state == MovementState.CHASING:
+		stop_chasing(false)
+		change_target_or_return()
+	elif _poop_queue.has(target):
+		_poop_queue.erase(target)
+
+func stop_chasing(queueTarget : bool) -> void:
+	if queueTarget and current_target != null:
+		if current_target is PlayerController:
+			queued_player = current_target
+		elif current_target is Poop:
+			_poop_queue.append(current_target)
+		else:
+			_target_queue.append(current_target)
+	current_target = null
+	_clear_act_callbacks()
+	#_clear_act_finished_callbacks()
+
+
+func chase_character(target) -> void:
+	_clear_act_callbacks()
+	_remember_patrol_position()
+	current_target = target
+	acting_distance = target_stop_distance
+
+	movement_state = MovementState.CHASING
+	on_act.connect(attack_target)
+
+
+func chase_poop(target) -> void:
+	_clear_act_callbacks()
+	_remember_patrol_position()
+	current_target = target
+	acting_distance = poop_stop_distance
+	movement_state = MovementState.CHASING
+
+	on_act.connect(wait_near_poop)
+
+
+func wait_near_poop(_target: Node3D) -> void:
+	print("Waiting near poop: ", current_target)
+	await get_tree().create_timer(poop_wait_time).timeout
+	print("Enemy: Poop wait time finished")
+
+	var target = current_target if is_instance_valid(current_target) else null
+	on_act_finished.emit(target)
+
+func attack_target(_target: Node3D) -> void:
+	## Plays attack animation and waits for it to finish
+	print("Attacking target: ", _target)
+	if _target is PlayerController:
+		GameManager.kill_player("[color=red][wave amp=40 freq=2 connected =1]would avoid hunters[/wave][/color]")
+	else:
+		_target.queue_free() # Placeholder
+
+	await get_tree().create_timer(5.0).timeout
+	on_act_finished.emit(current_target)
+
+func change_target_or_return(current_target: Node3D = null) -> void:
+	print("Enemy: Changing target or returning to guard position")
+	_clear_act_callbacks()
+	if _target_queue.size() > 0:
+		var next_target := _target_queue[0]
+		if is_instance_valid(next_target):
+			print("Enemy: Chasing next target in queue: ", next_target)
+			chase_character(next_target)
+		else:
+			_target_queue.remove_at(0)
+			change_target_or_return()
+	elif queued_player != null and is_instance_valid(queued_player):
+		print("Enemy: Chasing queued player: ", queued_player)
+		chase_character(queued_player)
+		queued_player = null
+	elif _poop_queue.size() > 0:
+		var next_poop := _poop_queue[0]
+		if is_instance_valid(next_poop):
+			print("Enemy: Chasing next poop in queue: ", next_poop)
+			chase_poop(next_poop)
+		else:
+			_poop_queue.remove_at(0)
+			change_target_or_return()
+	else:
+		_begin_return()
+
+
+func _remember_patrol_position() -> void:
+	if movement_state == MovementState.PATROLLING and _patrol_points.size() > 1:
+		_last_patrol_position = global_position
+		_resume_patrol_after_chase = true
+
+
+func _physics_process(_delta: float) -> void:
+	if Engine.is_editor_hint() or navigation_agent == null:
+		return
+
+	match movement_state:
+		MovementState.PATROLLING:
+			if _move_toward(_patrol_points[_patrol_index], waypoint_stop_distance):
+				_advance_patrol_index()
+				_set_navigation_target(_patrol_points[_patrol_index])
+		MovementState.CHASING:
+			_chase_current_target()
+		MovementState.RETURNING:
+			var return_position := _guard_position
+			if not _return_to_guard:
+				return_position = _last_patrol_position
+			if _move_toward(return_position, waypoint_stop_distance):
+				if _return_to_guard:
+					movement_state = MovementState.GUARDING
+				else:
+					print("Enemy: Returning to patrol at ", _last_patrol_position)
+					movement_state = MovementState.PATROLLING
+					_resume_patrol_after_chase = false
+					_set_navigation_target(_patrol_points[_patrol_index])
+		_:
+			velocity = Vector3.ZERO
+			move_and_slide()
+
+
+func _sync_path_closed_state() -> void:
+	if is_instance_valid(patrol_path) and patrol_path.curve != null:
+		patrol_path.curve.closed = not patrol_path_open
+
+
+func _build_patrol_points() -> void:
+	_patrol_points.clear()
+	_patrol_points.append(_guard_position)
+	if not is_instance_valid(patrol_path) or patrol_path.curve == null:
+		return
+
+	for point_index in range(patrol_path.curve.point_count):
+		var point := patrol_path.to_global(patrol_path.curve.get_point_position(point_index))
+		if point.distance_to(_guard_position) > 0.01:
+			_patrol_points.append(point)
+
+
+func _setup_navigation_agent() -> void:
+	if navigation_agent == null:
+		navigation_agent = get_node_or_null("NavigationAgent3D") as NavigationAgent3D
+	if navigation_agent == null:
+		navigation_agent = NavigationAgent3D.new()
+		navigation_agent.name = "NavigationAgent3D"
+		add_child(navigation_agent)
+
+	navigation_agent.path_desired_distance = waypoint_stop_distance
+	navigation_agent.target_desired_distance = waypoint_stop_distance
+
+func _begin_return() -> void:
+	if _resume_patrol_after_chase and _patrol_points.size() > 1:
+		_return_to_guard = false
+		_set_navigation_target(_last_patrol_position)
+	else:
+		_return_to_guard = true
+		_set_navigation_target(_guard_position)
+		print("Enemy: Returning to guard position at ", _guard_position)
+	movement_state = MovementState.RETURNING
+
+
+func _advance_patrol_index() -> void:
+	if patrol_path_open:
+		if _patrol_index >= _patrol_points.size() - 1:
+			_patrol_direction = -1
+		elif _patrol_index <= 0:
+			_patrol_direction = 1
+		_patrol_index += _patrol_direction
+	else:
+		_patrol_index = (_patrol_index + 1) % _patrol_points.size()
+
+
+func _chase_current_target() -> void:
+	if not is_instance_valid(current_target) or current_target.is_queued_for_deletion():
+		change_target_or_return()
+		return
+
+	var target_position := current_target.global_position
+	if _horizontal_distance(global_position, target_position) <= acting_distance:
+		velocity = Vector3.ZERO
+		move_and_slide()
+		movement_state = MovementState.ACTING
+		print("Enemy changed state to ACTING ? " , movement_state == MovementState.ACTING)
+		on_act.emit(current_target)
+
+		return
+
+	_set_navigation_target(target_position)
+	_move_toward(target_position, acting_distance)
+
+
+func _move_toward(destination: Vector3, stop_distance: float) -> bool:
+	if _horizontal_distance(global_position, destination) <= stop_distance:
+		velocity = Vector3.ZERO
+		move_and_slide()
+		return true
+
+	_set_navigation_target(destination)
+	var next_position := navigation_agent.get_next_path_position()
+	var direction := next_position - global_position
+	direction.y = 0.0
+	if direction.length_squared() > 0.0001:
+		direction = direction.normalized()
+		velocity.x = direction.x * movement_speed
+		velocity.z = direction.z * movement_speed
+	else:
+		velocity.x = 0.0
+		velocity.z = 0.0
+	velocity.y = 0.0
+	move_and_slide()
+	return _horizontal_distance(global_position, destination) <= stop_distance
+
+
+func _set_navigation_target(destination: Vector3) -> void:
+	if navigation_agent != null and navigation_agent.target_position.distance_to(destination) > 0.1:
+		navigation_agent.target_position = destination
+
+
+func _horizontal_distance(first: Vector3, second: Vector3) -> float:
+	return Vector2(first.x - second.x, first.z - second.z).length()

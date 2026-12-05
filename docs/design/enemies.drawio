@@ -1,0 +1,434 @@
+<mxfile host="Electron" pages="3">
+  <diagram name="Player spotted behavior" id="unJzupYoZEI1A9-sCqUn">
+    <mxGraphModel dx="680" dy="1627" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="AJlpKKaO6ZcjCmN_nFJP-2" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.start_1;whiteSpace=wrap;perimeter=ellipsePerimeter;" value="Player enters&lt;br&gt;enemy&#39;s spot area" vertex="1">
+          <mxGeometry height="80" width="133.33" x="347.34000000000003" y="-210" as="geometry" />
+        </mxCell>
+        <mxCell id="AJlpKKaO6ZcjCmN_nFJP-10" edge="1" parent="1" source="AJlpKKaO6ZcjCmN_nFJP-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="AJlpKKaO6ZcjCmN_nFJP-9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AJlpKKaO6ZcjCmN_nFJP-11" connectable="0" parent="AJlpKKaO6ZcjCmN_nFJP-10" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Player within striking area" vertex="1">
+          <mxGeometry relative="1" x="0.3401" y="-2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="AJlpKKaO6ZcjCmN_nFJP-6" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;" value="Path towards player" vertex="1">
+          <mxGeometry height="80" width="80" x="374" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="AJlpKKaO6ZcjCmN_nFJP-16" edge="1" parent="1" source="AJlpKKaO6ZcjCmN_nFJP-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="AJlpKKaO6ZcjCmN_nFJP-15">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AJlpKKaO6ZcjCmN_nFJP-9" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;" value="Play attack animation" vertex="1">
+          <mxGeometry height="80" width="80" x="267.33" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="AJlpKKaO6ZcjCmN_nFJP-15" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;" value="Kill player" vertex="1">
+          <mxGeometry height="80" width="80" x="267.33000000000004" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="AJlpKKaO6ZcjCmN_nFJP-22" edge="1" parent="1" source="AJlpKKaO6ZcjCmN_nFJP-18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="AJlpKKaO6ZcjCmN_nFJP-20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AJlpKKaO6ZcjCmN_nFJP-23" connectable="0" parent="AJlpKKaO6ZcjCmN_nFJP-22" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Yes" vertex="1">
+          <mxGeometry relative="1" x="-0.4756" y="-2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="AJlpKKaO6ZcjCmN_nFJP-26" edge="1" parent="1" source="AJlpKKaO6ZcjCmN_nFJP-18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="AJlpKKaO6ZcjCmN_nFJP-21">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AJlpKKaO6ZcjCmN_nFJP-28" connectable="0" parent="AJlpKKaO6ZcjCmN_nFJP-26" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="No" vertex="1">
+          <mxGeometry relative="1" x="-0.2733" y="2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="AJlpKKaO6ZcjCmN_nFJP-18" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.decision;whiteSpace=wrap;" value="Was patrolling before?" vertex="1">
+          <mxGeometry height="100" width="100" x="547" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="AJlpKKaO6ZcjCmN_nFJP-19" edge="1" parent="1" source="AJlpKKaO6ZcjCmN_nFJP-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="-opb6-eiedTLmJZmTCrz-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AJlpKKaO6ZcjCmN_nFJP-29" connectable="0" parent="AJlpKKaO6ZcjCmN_nFJP-19" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Player leaves the&lt;br&gt;spotting area" vertex="1">
+          <mxGeometry relative="1" x="0.5242" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="AJlpKKaO6ZcjCmN_nFJP-25" edge="1" parent="1" source="AJlpKKaO6ZcjCmN_nFJP-20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="AJlpKKaO6ZcjCmN_nFJP-24">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AJlpKKaO6ZcjCmN_nFJP-20" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;" value="Go towards the closest point from the path (NavMesh distance)" vertex="1">
+          <mxGeometry height="80" width="80" x="557" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="AJlpKKaO6ZcjCmN_nFJP-21" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;" value="Return to guard point" vertex="1">
+          <mxGeometry height="80" width="80" x="747" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="AJlpKKaO6ZcjCmN_nFJP-24" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;" value="Resume patrolling" vertex="1">
+          <mxGeometry height="80" width="80" x="557" y="835" as="geometry" />
+        </mxCell>
+        <mxCell id="JN1TK_Rzvlqkc_25Fp2u-3" edge="1" parent="1" source="JN1TK_Rzvlqkc_25Fp2u-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="AJlpKKaO6ZcjCmN_nFJP-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="JN1TK_Rzvlqkc_25Fp2u-4" connectable="0" parent="JN1TK_Rzvlqkc_25Fp2u-3" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="No" vertex="1">
+          <mxGeometry relative="1" x="-0.1083" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="JN1TK_Rzvlqkc_25Fp2u-6" edge="1" parent="1" source="JN1TK_Rzvlqkc_25Fp2u-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="JN1TK_Rzvlqkc_25Fp2u-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="JN1TK_Rzvlqkc_25Fp2u-1" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.decision;whiteSpace=wrap;" value="Is chasing someone else?" vertex="1">
+          <mxGeometry height="100" width="100" x="364" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="JN1TK_Rzvlqkc_25Fp2u-8" edge="1" parent="1" source="JN1TK_Rzvlqkc_25Fp2u-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;dashed=1;" target="JN1TK_Rzvlqkc_25Fp2u-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="JN1TK_Rzvlqkc_25Fp2u-5" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;" value="Add player to the targeting queue" vertex="1">
+          <mxGeometry height="80" width="80" x="670" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="JN1TK_Rzvlqkc_25Fp2u-11" edge="1" parent="1" source="JN1TK_Rzvlqkc_25Fp2u-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="JN1TK_Rzvlqkc_25Fp2u-10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="JN1TK_Rzvlqkc_25Fp2u-7" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.start_1;whiteSpace=wrap;perimeter=ellipsePerimeter;" value="Player exits the spotting area" vertex="1">
+          <mxGeometry height="60" width="100" x="850" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="JN1TK_Rzvlqkc_25Fp2u-10" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;" value="Remove player from the targeting queue" vertex="1">
+          <mxGeometry height="80" width="80" x="1030" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="-opb6-eiedTLmJZmTCrz-1" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.decision;whiteSpace=wrap;" value="Is there poop in the targeting queue?" vertex="1">
+          <mxGeometry height="100" width="100" x="547" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="9RWFRNyJUKG8p9LWP2k3-6" edge="1" parent="1" source="9RWFRNyJUKG8p9LWP2k3-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="9RWFRNyJUKG8p9LWP2k3-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="9RWFRNyJUKG8p9LWP2k3-1" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.decision;whiteSpace=wrap;" value="Is chasing poop?" vertex="1">
+          <mxGeometry height="100" width="100" x="363.99999999999994" y="-90" as="geometry" />
+        </mxCell>
+        <mxCell id="9RWFRNyJUKG8p9LWP2k3-2" edge="1" parent="1" source="AJlpKKaO6ZcjCmN_nFJP-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="9RWFRNyJUKG8p9LWP2k3-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="9RWFRNyJUKG8p9LWP2k3-3" edge="1" parent="1" source="9RWFRNyJUKG8p9LWP2k3-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="JN1TK_Rzvlqkc_25Fp2u-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="9RWFRNyJUKG8p9LWP2k3-4" connectable="0" parent="9RWFRNyJUKG8p9LWP2k3-3" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="No" vertex="1">
+          <mxGeometry relative="1" x="-0.1269" y="2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="9RWFRNyJUKG8p9LWP2k3-5" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;" value="Add poop to the chase list (remove it if it exits the spotting range)" vertex="1">
+          <mxGeometry height="80" width="80" x="540" y="-80" as="geometry" />
+        </mxCell>
+        <mxCell id="9RWFRNyJUKG8p9LWP2k3-7" edge="1" parent="1" source="-opb6-eiedTLmJZmTCrz-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="AJlpKKaO6ZcjCmN_nFJP-18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zQhCRXn9T5bNRyH9eSPi-5" connectable="0" parent="9RWFRNyJUKG8p9LWP2k3-7" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="NO" vertex="1">
+          <mxGeometry relative="1" x="-0.6872" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zQhCRXn9T5bNRyH9eSPi-1" parent="1" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=offPageConnector;rounded=0;size=0.5;labelPerimeter=1;" value="Chase poop (see Poop spotteed behavior)" vertex="1">
+          <mxGeometry height="60" width="60" x="750" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="zQhCRXn9T5bNRyH9eSPi-3" edge="1" parent="1" source="-opb6-eiedTLmJZmTCrz-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.25;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="zQhCRXn9T5bNRyH9eSPi-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zQhCRXn9T5bNRyH9eSPi-4" connectable="0" parent="zQhCRXn9T5bNRyH9eSPi-3" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Yes" vertex="1">
+          <mxGeometry relative="1" x="-0.0631" y="2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="K7uZAZmPiANGCiNenMf-" name="Poop spotted behavior">
+    <mxGraphModel dx="1704" dy="1004" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="KAlBU9ihVYX_T3m2OMSB-1" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.start_1;whiteSpace=wrap;perimeter=ellipsePerimeter;" value="Poop entered&lt;br&gt;spotting range" vertex="1">
+          <mxGeometry height="60" width="100" x="364" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="KAlBU9ihVYX_T3m2OMSB-5" edge="1" parent="1" source="KAlBU9ihVYX_T3m2OMSB-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="KAlBU9ihVYX_T3m2OMSB-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="KAlBU9ihVYX_T3m2OMSB-6" connectable="0" parent="KAlBU9ihVYX_T3m2OMSB-5" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="No" vertex="1">
+          <mxGeometry relative="1" x="-0.1889" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KAlBU9ihVYX_T3m2OMSB-2" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.decision;whiteSpace=wrap;" value="Was the poop already spotted by the enemy?" vertex="1">
+          <mxGeometry height="100" width="100" x="364" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="KAlBU9ihVYX_T3m2OMSB-3" edge="1" parent="1" source="KAlBU9ihVYX_T3m2OMSB-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="KAlBU9ihVYX_T3m2OMSB-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="KAlBU9ihVYX_T3m2OMSB-4" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;" value="Add poop to the list of already spotted poops. Add removal callback for poop disappearance event" vertex="1">
+          <mxGeometry height="120" width="120" x="354" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="KAlBU9ihVYX_T3m2OMSB-11" edge="1" parent="1" source="KAlBU9ihVYX_T3m2OMSB-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="KAlBU9ihVYX_T3m2OMSB-10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="KAlBU9ihVYX_T3m2OMSB-12" connectable="0" parent="KAlBU9ihVYX_T3m2OMSB-11" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Close enough to the poop" vertex="1">
+          <mxGeometry relative="1" x="-0.1991" y="-3" as="geometry">
+            <mxPoint x="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KAlBU9ihVYX_T3m2OMSB-7" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;" value="Move toward poop" vertex="1">
+          <mxGeometry height="68" width="68" x="380" y="688" as="geometry" />
+        </mxCell>
+        <mxCell id="KAlBU9ihVYX_T3m2OMSB-10" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;" value="Stop and wait" vertex="1">
+          <mxGeometry height="68" width="68" x="380" y="798" as="geometry" />
+        </mxCell>
+        <mxCell id="KAlBU9ihVYX_T3m2OMSB-21" edge="1" parent="1" source="KAlBU9ihVYX_T3m2OMSB-15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="KAlBU9ihVYX_T3m2OMSB-20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="KAlBU9ihVYX_T3m2OMSB-22" connectable="0" parent="KAlBU9ihVYX_T3m2OMSB-21" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Yes" vertex="1">
+          <mxGeometry relative="1" x="-0.1855" y="1" as="geometry">
+            <mxPoint x="-1" y="-1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KAlBU9ihVYX_T3m2OMSB-15" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.decision;whiteSpace=wrap;" value="Is already&lt;br&gt;moving to another poop?" vertex="1">
+          <mxGeometry height="100" width="100" x="364" y="465" as="geometry" />
+        </mxCell>
+        <mxCell id="KAlBU9ihVYX_T3m2OMSB-16" edge="1" parent="1" source="KAlBU9ihVYX_T3m2OMSB-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="KAlBU9ihVYX_T3m2OMSB-15">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="KAlBU9ihVYX_T3m2OMSB-23" edge="1" parent="1" source="KAlBU9ihVYX_T3m2OMSB-20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="KAlBU9ihVYX_T3m2OMSB-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="KAlBU9ihVYX_T3m2OMSB-20" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;" value="Stop moving to previous poop" vertex="1">
+          <mxGeometry height="68" width="68" x="380" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="r4m2axjeXA73bFeiwtpu-6" edge="1" parent="1" source="r4m2axjeXA73bFeiwtpu-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="r4m2axjeXA73bFeiwtpu-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r4m2axjeXA73bFeiwtpu-7" connectable="0" parent="r4m2axjeXA73bFeiwtpu-6" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="No" vertex="1">
+          <mxGeometry relative="1" x="-0.2122" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r4m2axjeXA73bFeiwtpu-8" edge="1" parent="1" source="r4m2axjeXA73bFeiwtpu-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="r4m2axjeXA73bFeiwtpu-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r4m2axjeXA73bFeiwtpu-9" connectable="0" parent="r4m2axjeXA73bFeiwtpu-8" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Yes" vertex="1">
+          <mxGeometry relative="1" x="-0.0118" y="-2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r4m2axjeXA73bFeiwtpu-1" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.decision;whiteSpace=wrap;" value="Was patrolling before?" vertex="1">
+          <mxGeometry height="100" width="100" x="364" y="1140" as="geometry" />
+        </mxCell>
+        <mxCell id="r4m2axjeXA73bFeiwtpu-10" edge="1" parent="1" source="r4m2axjeXA73bFeiwtpu-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="r4m2axjeXA73bFeiwtpu-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r4m2axjeXA73bFeiwtpu-2" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;" value="Go towards the closest point from the path (NavMesh distance)" vertex="1">
+          <mxGeometry height="80" width="80" x="374" y="1286" as="geometry" />
+        </mxCell>
+        <mxCell id="r4m2axjeXA73bFeiwtpu-3" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;" value="Return to guard point" vertex="1">
+          <mxGeometry height="80" width="80" x="564" y="1146" as="geometry" />
+        </mxCell>
+        <mxCell id="r4m2axjeXA73bFeiwtpu-4" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;" value="Resume patrolling" vertex="1">
+          <mxGeometry height="80" width="80" x="374" y="1401" as="geometry" />
+        </mxCell>
+        <mxCell id="PXiplffiXrE8REAb8mvE-9" edge="1" parent="1" source="PXiplffiXrE8REAb8mvE-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="PXiplffiXrE8REAb8mvE-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="PXiplffiXrE8REAb8mvE-10" connectable="0" parent="PXiplffiXrE8REAb8mvE-9" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Yes" vertex="1">
+          <mxGeometry relative="1" x="-0.2189" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PXiplffiXrE8REAb8mvE-1" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.decision;whiteSpace=wrap;" value="Is the player in the targeting queue?" vertex="1">
+          <mxGeometry height="100" width="100" x="364" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="PXiplffiXrE8REAb8mvE-2" edge="1" parent="1" source="KAlBU9ihVYX_T3m2OMSB-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="PXiplffiXrE8REAb8mvE-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="PXiplffiXrE8REAb8mvE-3" edge="1" parent="1" source="PXiplffiXrE8REAb8mvE-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="r4m2axjeXA73bFeiwtpu-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="PXiplffiXrE8REAb8mvE-4" connectable="0" parent="PXiplffiXrE8REAb8mvE-3" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="No" vertex="1">
+          <mxGeometry relative="1" x="0.1972" y="3" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PXiplffiXrE8REAb8mvE-7" parent="1" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=offPageConnector;rounded=0;size=0.5;labelPerimeter=1;" value="Chase the player (see &quot;Player spotted behavior&quot; after Path towards player)" vertex="1">
+          <mxGeometry height="60" width="60" x="700" y="920" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="OJ68HxOwndmlusxQxHKu" name="Non-player spotted behavior">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="PCCnjw_SQQoIx3ppN7M3-1" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.start_1;whiteSpace=wrap;perimeter=ellipsePerimeter;" value="Non-player entered spotting area" vertex="1">
+          <mxGeometry height="60" width="100" x="364" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="PCCnjw_SQQoIx3ppN7M3-5" edge="1" parent="1" source="PCCnjw_SQQoIx3ppN7M3-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="PCCnjw_SQQoIx3ppN7M3-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="PCCnjw_SQQoIx3ppN7M3-6" connectable="0" parent="PCCnjw_SQQoIx3ppN7M3-5" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Yes" vertex="1">
+          <mxGeometry relative="1" x="-0.3821" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PCCnjw_SQQoIx3ppN7M3-24" edge="1" parent="1" source="PCCnjw_SQQoIx3ppN7M3-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="PCCnjw_SQQoIx3ppN7M3-23">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="PCCnjw_SQQoIx3ppN7M3-25" connectable="0" parent="PCCnjw_SQQoIx3ppN7M3-24" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="No" vertex="1">
+          <mxGeometry relative="1" x="0.0524" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PCCnjw_SQQoIx3ppN7M3-2" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.decision;whiteSpace=wrap;" value="Is already chasing a player or non-player ?" vertex="1">
+          <mxGeometry height="100" width="100" x="364" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="PCCnjw_SQQoIx3ppN7M3-4" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;" value="Add newly spotted non-player to the queue" vertex="1">
+          <mxGeometry height="80" width="80" x="580" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="PCCnjw_SQQoIx3ppN7M3-16" edge="1" parent="1" source="PCCnjw_SQQoIx3ppN7M3-11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="PCCnjw_SQQoIx3ppN7M3-14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="PCCnjw_SQQoIx3ppN7M3-11" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.start_1;whiteSpace=wrap;perimeter=ellipsePerimeter;" value="Non-player exitted spotting area" vertex="1">
+          <mxGeometry height="60" width="100" x="570" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="PCCnjw_SQQoIx3ppN7M3-12" edge="1" parent="1" source="PCCnjw_SQQoIx3ppN7M3-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeWidth=1;dashed=1;" target="PCCnjw_SQQoIx3ppN7M3-11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="PCCnjw_SQQoIx3ppN7M3-14" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;" value="Remove the non-player from the queue" vertex="1">
+          <mxGeometry height="80" width="80" x="580" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="PCCnjw_SQQoIx3ppN7M3-18" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.decision;whiteSpace=wrap;" value="Is non-player a chase target of mine ?&amp;nbsp;" vertex="1">
+          <mxGeometry height="100" width="100" x="364" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="PCCnjw_SQQoIx3ppN7M3-20" edge="1" parent="1" source="PCCnjw_SQQoIx3ppN7M3-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="PCCnjw_SQQoIx3ppN7M3-18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="PCCnjw_SQQoIx3ppN7M3-21" edge="1" parent="1" source="PCCnjw_SQQoIx3ppN7M3-18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="PCCnjw_SQQoIx3ppN7M3-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="PCCnjw_SQQoIx3ppN7M3-22" connectable="0" parent="PCCnjw_SQQoIx3ppN7M3-21" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Yes" vertex="1">
+          <mxGeometry relative="1" x="0.2167" y="-3" as="geometry">
+            <mxPoint x="3" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="40qOx47rpQVGXcgYseNp-1" edge="1" parent="1" source="PCCnjw_SQQoIx3ppN7M3-23" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="PCCnjw_SQQoIx3ppN7M3-27">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="40qOx47rpQVGXcgYseNp-2" connectable="0" parent="40qOx47rpQVGXcgYseNp-1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Non-player within striking area" vertex="1">
+          <mxGeometry relative="1" x="-0.0659" y="-2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ZJ7VXJHkjuCzJgXc4gpe-9" edge="1" parent="1" source="PCCnjw_SQQoIx3ppN7M3-23" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="40qOx47rpQVGXcgYseNp-8">
+          <mxGeometry relative="1" x="0.3116" as="geometry">
+            <Array as="points">
+              <mxPoint x="380" y="480" />
+              <mxPoint x="380" y="820.17" />
+            </Array>
+            <mxPoint x="374" y="560" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ZJ7VXJHkjuCzJgXc4gpe-10" connectable="0" parent="ZJ7VXJHkjuCzJgXc4gpe-9" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Non-player exits the spotting area" vertex="1">
+          <mxGeometry relative="1" x="0.5616" y="-2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PCCnjw_SQQoIx3ppN7M3-23" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;" value="Move towards the non-player" vertex="1">
+          <mxGeometry height="80" width="80" x="194" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="40qOx47rpQVGXcgYseNp-4" edge="1" parent="1" source="PCCnjw_SQQoIx3ppN7M3-27" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="40qOx47rpQVGXcgYseNp-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="PCCnjw_SQQoIx3ppN7M3-27" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;" value="Play attack animation" vertex="1">
+          <mxGeometry height="80" width="80" x="194" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="40qOx47rpQVGXcgYseNp-9" edge="1" parent="1" source="40qOx47rpQVGXcgYseNp-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="40qOx47rpQVGXcgYseNp-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="40qOx47rpQVGXcgYseNp-3" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;" value="Play fight animation" vertex="1">
+          <mxGeometry height="80" width="80" x="194" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="ZJ7VXJHkjuCzJgXc4gpe-2" edge="1" parent="1" source="40qOx47rpQVGXcgYseNp-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="ZJ7VXJHkjuCzJgXc4gpe-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZJ7VXJHkjuCzJgXc4gpe-11" edge="1" parent="1" source="40qOx47rpQVGXcgYseNp-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="ZJ7VXJHkjuCzJgXc4gpe-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZJ7VXJHkjuCzJgXc4gpe-12" connectable="0" parent="ZJ7VXJHkjuCzJgXc4gpe-11" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="No" vertex="1">
+          <mxGeometry relative="1" x="-0.3524" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="40qOx47rpQVGXcgYseNp-8" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="Is there a non-player in the targeting queue?" vertex="1">
+          <mxGeometry height="80" width="80" x="194" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="ZJ7VXJHkjuCzJgXc4gpe-3" edge="1" parent="1" source="ZJ7VXJHkjuCzJgXc4gpe-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="PCCnjw_SQQoIx3ppN7M3-23">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="120" y="480" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ZJ7VXJHkjuCzJgXc4gpe-1" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;" value="Make that non-player a new target" vertex="1">
+          <mxGeometry height="80" width="80" x="80" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="CsZrOsj3rU7D-Pzb7VcX-11" edge="1" parent="1" source="ZJ7VXJHkjuCzJgXc4gpe-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="CsZrOsj3rU7D-Pzb7VcX-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="CsZrOsj3rU7D-Pzb7VcX-12" connectable="0" parent="CsZrOsj3rU7D-Pzb7VcX-11" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="No" vertex="1">
+          <mxGeometry relative="1" x="-0.5536" y="3" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ZJ7VXJHkjuCzJgXc4gpe-6" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="Is there a player in the targeting queue?" vertex="1">
+          <mxGeometry height="80" width="80" x="194" y="930" as="geometry" />
+        </mxCell>
+        <mxCell id="ZJ7VXJHkjuCzJgXc4gpe-16" parent="1" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=offPageConnector;rounded=0;size=0.5;labelPerimeter=1;" value="Chase the player (see Player spotted behavior from &quot;Path towards player&quot;)" vertex="1">
+          <mxGeometry height="60" width="60" x="204" y="1080" as="geometry" />
+        </mxCell>
+        <mxCell id="ZJ7VXJHkjuCzJgXc4gpe-17" edge="1" parent="1" source="ZJ7VXJHkjuCzJgXc4gpe-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="ZJ7VXJHkjuCzJgXc4gpe-16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uqVFxO_QqgB8W-rjNR6n-1" connectable="0" parent="ZJ7VXJHkjuCzJgXc4gpe-17" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Yes" vertex="1">
+          <mxGeometry relative="1" x="-0.1413" y="-3" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CsZrOsj3rU7D-Pzb7VcX-1" edge="1" parent="1" source="CsZrOsj3rU7D-Pzb7VcX-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="CsZrOsj3rU7D-Pzb7VcX-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="CsZrOsj3rU7D-Pzb7VcX-2" connectable="0" parent="CsZrOsj3rU7D-Pzb7VcX-1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Yes" vertex="1">
+          <mxGeometry relative="1" x="-0.4756" y="-2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CsZrOsj3rU7D-Pzb7VcX-3" edge="1" parent="1" source="CsZrOsj3rU7D-Pzb7VcX-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="CsZrOsj3rU7D-Pzb7VcX-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="CsZrOsj3rU7D-Pzb7VcX-4" connectable="0" parent="CsZrOsj3rU7D-Pzb7VcX-3" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="No" vertex="1">
+          <mxGeometry relative="1" x="-0.2733" y="2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CsZrOsj3rU7D-Pzb7VcX-5" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.decision;whiteSpace=wrap;" value="Was patrolling before?" vertex="1">
+          <mxGeometry height="100" width="100" x="480" y="920" as="geometry" />
+        </mxCell>
+        <mxCell id="CsZrOsj3rU7D-Pzb7VcX-6" edge="1" parent="1" source="CsZrOsj3rU7D-Pzb7VcX-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="CsZrOsj3rU7D-Pzb7VcX-9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="CsZrOsj3rU7D-Pzb7VcX-7" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;" value="Go towards the closest point from the path (NavMesh distance)" vertex="1">
+          <mxGeometry height="80" width="80" x="490" y="1070" as="geometry" />
+        </mxCell>
+        <mxCell id="CsZrOsj3rU7D-Pzb7VcX-8" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;" value="Return to guard point" vertex="1">
+          <mxGeometry height="80" width="80" x="680" y="930" as="geometry" />
+        </mxCell>
+        <mxCell id="CsZrOsj3rU7D-Pzb7VcX-9" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;" value="Resume patrolling" vertex="1">
+          <mxGeometry height="80" width="80" x="490" y="1185" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
