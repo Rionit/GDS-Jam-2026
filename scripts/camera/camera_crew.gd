@@ -42,7 +42,7 @@ func get_cucked(player: PlayerController) -> void:
 		if movement_state == MovementState.PATROLLING or movement_state == MovementState.GUARDING \
 		or movement_state == MovementState.INVESTIGATING or movement_state == MovementState.WAITING_FOR_CUCKOO:
 			if movement_state == MovementState.PATROLLING:
-				super._remember_patrol_position()
+				super._remember_patrol_state()
 			_cuckoo_destination = player.global_position
 			movement_state = MovementState.INVESTIGATING
 

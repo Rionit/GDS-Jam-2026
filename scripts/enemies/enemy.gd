@@ -90,11 +90,14 @@ const MAX_ANGER_LEVEL: int = 3
 ## Set false if the source art faces left by default.
 @export var sprite_default_faces_right: bool = true
 
+@export_category("Repulsion")
+@export var repulsion_sprite : Sprite3D
+
 var movement_state: MovementState = MovementState.GUARDING
 var current_target: Node3D
 
 var _guard_position: Vector3
-var _last_patrol_position: Vector3
+var _patrol_return_position: Vector3
 var _patrol_points: Array[Vector3] = []
 var _patrol_index: int = 0
 var _patrol_direction: int = 1
@@ -301,7 +304,7 @@ func stop_chasing(queueTarget: bool) -> void:
 
 func chase_character(target) -> void:
 	_clear_act_callbacks()
-	_remember_patrol_position()
+	_remember_patrol_state()
 	current_target = target
 	acting_distance = target_stop_distance
 
@@ -312,7 +315,7 @@ func chase_character(target) -> void:
 
 func chase_poop(target) -> void:
 	_clear_act_callbacks()
-	_remember_patrol_position()
+	_remember_patrol_state()
 	_chased_poops.append(target)
 	(target as Poop).destroyed.connect(_chased_poops.erase)
 	current_target = target
@@ -388,9 +391,8 @@ func can_see(target: Node3D) -> bool:
 		return false
 
 	var space_state := get_world_3d().direct_space_state
-	var eye_offset := Vector3.UP * 1.0
-	var from_position := global_position + eye_offset
-	var to_position := target.global_position + eye_offset
+	var from_position := global_position
+	var to_position := target.global_position
 
 	var query := PhysicsRayQueryParameters3D.create(from_position, to_position, 1)
 	query.exclude = [self]
@@ -408,10 +410,8 @@ func can_see(target: Node3D) -> bool:
 		return true
 	return false
 
-func _remember_patrol_position() -> void:
+func _remember_patrol_state() -> void:
 	if movement_state == MovementState.PATROLLING and _patrol_points.size() > 1:
-		print("Remembering patrol position: ", global_position)
-		_last_patrol_position = global_position
 		_resume_patrol_after_chase = true
 
 func _physics_process(_delta: float) -> void:
@@ -428,12 +428,12 @@ func _physics_process(_delta: float) -> void:
 		MovementState.RETURNING:
 			var return_position := _guard_position
 			if not _return_to_guard:
-				return_position = _last_patrol_position
+				return_position = _patrol_return_position
 			if _move_toward(return_position, waypoint_stop_distance):
 				if _return_to_guard:
 					movement_state = MovementState.GUARDING
 				else:
-					print("Enemy: Returning to patrol at ", _last_patrol_position)
+					print("Enemy: Returning to patrol at ", _patrol_return_position)
 					movement_state = MovementState.PATROLLING
 					_resume_patrol_after_chase = false
 					_set_navigation_target(_patrol_points[_patrol_index])
@@ -488,12 +488,38 @@ func _setup_navigation_agent() -> void:
 func _begin_return() -> void:
 	if _resume_patrol_after_chase and _patrol_points.size() > 1:
 		_return_to_guard = false
-		_set_navigation_target(_last_patrol_position)
+		_patrol_return_position = _get_nearest_point_on_current_patrol_segment()
+		_set_navigation_target(_patrol_return_position)
 	else:
 		_return_to_guard = true
 		_set_navigation_target(_guard_position)
 		print("Enemy: Returning to guard position at ", _guard_position)
 	movement_state = MovementState.RETURNING
+
+func _get_nearest_point_on_current_patrol_segment() -> Vector3:
+	var point_count := _patrol_points.size()
+	if point_count < 2:
+		return _guard_position
+
+	var current_index := clampi(_patrol_index, 0, point_count - 1)
+	var previous_index: int
+	if patrol_path_open:
+		previous_index = clampi(current_index - _patrol_direction, 0, point_count - 1)
+	else:
+		previous_index = (current_index - 1 + point_count) % point_count
+
+	var segment_start := _patrol_points[previous_index]
+	var segment := _patrol_points[current_index] - segment_start
+	var segment_length_squared := segment.length_squared()
+	if segment_length_squared <= 0.0001:
+		return segment_start
+
+	var projection_factor := clampf(
+		(global_position - segment_start).dot(segment) / segment_length_squared,
+		0.0,
+		1.0
+	)
+	return segment_start + segment * projection_factor
 
 func _advance_patrol_index() -> void:
 	if patrol_path_open:
@@ -615,6 +641,9 @@ func get_repulsed():
 	_set_navigation_target(closest_point)
 	movement_state = MovementState.FLEEING
 
+	var repulsionTween = create_tween()
+	repulsionTween.tween_property(repulsion_sprite, "scale", Vector3.ONE, 0.5).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+
 func _find_closest_escape_point() -> Vector3:
 	var closest_point := Vector3.ZERO
 	var closest_distance := INF
@@ -629,8 +658,7 @@ func _is_chasing_poop() -> bool:
 	return (movement_state == MovementState.CHASING or movement_state == MovementState.ACTING) and current_target is Poop
 
 func get_cucked(player: PlayerController) -> void:
-	if not is_instance_valid(player):
-		print("Enemy: Instance not valid, no cuck :(")
+	if not is_instance_valid(player) or movement_state == MovementState.FLEEING:
 		return
 	_add_anger_level()
 
@@ -646,7 +674,7 @@ func get_cucked(player: PlayerController) -> void:
 			stop_chasing(true)
 
 		if movement_state == MovementState.PATROLLING or movement_state == MovementState.GUARDING:
-			_remember_patrol_position()
+			_remember_patrol_state()
 		_cuckoo_destination = player.global_position
 		_set_navigation_target(_cuckoo_destination)
 		movement_state = MovementState.INVESTIGATING

@@ -48,6 +48,49 @@ func test_patrol_includes_enemy_as_first_point_and_open_route_reverses() -> void
 	assert_eq(enemy._patrol_index, 0)
 
 
+func test_patrol_return_point_is_projected_and_clamped_to_current_segment() -> void:
+	var path := Path3D.new()
+	var curve := Curve3D.new()
+	curve.add_point(Vector3.ZERO)
+	curve.add_point(Vector3(4.0, 0.0, 0.0))
+	curve.add_point(Vector3(8.0, 0.0, 0.0))
+	path.curve = curve
+	add_child_autofree(path)
+
+	var enemy := ENEMY_SCRIPT.new() as Enemy
+	enemy.patrol_path = path
+	enemy.set_physics_process(false)
+	add_child_autofree(enemy)
+	enemy._patrol_index = 2
+	enemy.global_position = Vector3(6.0, 2.0, 1.0)
+
+	assert_eq(
+		enemy._get_nearest_point_on_current_patrol_segment(),
+		Vector3(6.0, 0.0, 0.0)
+	)
+
+	enemy.global_position = Vector3(10.0, 0.0, 0.0)
+	assert_eq(
+		enemy._get_nearest_point_on_current_patrol_segment(),
+		Vector3(8.0, 0.0, 0.0)
+	)
+
+	enemy._patrol_index = 1
+	enemy._patrol_direction = -1
+	enemy.global_position = Vector3(6.0, 2.0, 0.0)
+	assert_eq(
+		enemy._get_nearest_point_on_current_patrol_segment(),
+		Vector3(6.0, 0.0, 0.0)
+	)
+
+	enemy.patrol_path_open = false
+	enemy._patrol_index = 0
+	assert_eq(
+		enemy._get_nearest_point_on_current_patrol_segment(),
+		Vector3(6.0, 0.0, 0.0)
+	)
+
+
 func test_target_priority_is_non_player_then_player_then_poop() -> void:
 	var enemy = _create_enemy()
 	var non_player := ChaseTarget.new()
@@ -153,7 +196,7 @@ func test_cuckoo_response_waits_then_returns_to_guard_and_resets_anger() -> void
 	assert_eq(enemy.anger_level, 0)
 
 
-func test_cuckoo_response_returns_to_patrol_position_and_resets_anger() -> void:
+func test_cuckoo_response_returns_to_projected_patrol_point_and_resets_anger() -> void:
 	var path := Path3D.new()
 	var curve := Curve3D.new()
 	curve.add_point(Vector3.ZERO)
@@ -173,21 +216,20 @@ func test_cuckoo_response_returns_to_patrol_position_and_resets_anger() -> void:
 	player.global_position = Vector3(6.0, 0.0, 0.0)
 
 	enemy.get_cucked(player)
-	var saved_patrol_position := enemy._last_patrol_position
 	enemy.global_position = player.global_position
 	enemy._physics_process(0.0)
 	enemy._physics_process(enemy.cuckoo_wait_time)
 	assert_eq(enemy.movement_state, Enemy.MovementState.RETURNING)
 	assert_false(enemy._return_to_guard)
-	assert_eq(enemy.navigation_agent.target_position, saved_patrol_position)
+	assert_eq(enemy.navigation_agent.target_position, Vector3(4.0, 0.0, 0.0))
 
-	enemy.global_position = saved_patrol_position
+	enemy.global_position = enemy._patrol_return_position
 	enemy._physics_process(0.0)
 	assert_eq(enemy.movement_state, Enemy.MovementState.PATROLLING)
 	assert_eq(enemy.anger_level, 0)
 
 
-func test_chase_exit_returns_to_saved_patrol_position_and_resumes_route() -> void:
+func test_chase_exit_returns_to_projected_patrol_point_and_resumes_route() -> void:
 	var path := Path3D.new()
 	var curve := Curve3D.new()
 	curve.add_point(Vector3.ZERO)
@@ -208,7 +250,7 @@ func test_chase_exit_returns_to_saved_patrol_position_and_resumes_route() -> voi
 	add_child_autofree(player)
 	enemy.global_position = Vector3(2.0, 0.0, 0.0)
 	enemy._on_spotting_area_entered(player)
-	assert_eq(enemy._last_patrol_position, Vector3(2.0, 0.0, 0.0))
+	assert_true(enemy._resume_patrol_after_chase)
 
 	enemy.global_position = Vector3(7.0, 0.0, 0.0)
 	enemy.movement_state = Enemy.MovementState.CHASING
@@ -216,9 +258,9 @@ func test_chase_exit_returns_to_saved_patrol_position_and_resumes_route() -> voi
 
 	assert_eq(enemy.movement_state, Enemy.MovementState.RETURNING)
 	assert_false(enemy._return_to_guard)
-	assert_eq(enemy.navigation_agent.target_position, enemy._last_patrol_position)
+	assert_eq(enemy.navigation_agent.target_position, Vector3(4.0, 0.0, 0.0))
 
-	enemy.global_position = enemy._last_patrol_position
+	enemy.global_position = enemy._patrol_return_position
 	enemy._physics_process(0.0)
 	assert_eq(enemy.movement_state, Enemy.MovementState.PATROLLING)
 	assert_eq(enemy._patrol_index, 1)
