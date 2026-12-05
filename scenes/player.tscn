@@ -108,7 +108,7 @@ metadata/_custom_type_script = "uid://kntym1gy3oqm"
 [node name="CharacterSprite" type="AnimatedSprite3D" parent="Rotator" unique_id=1921476786]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3774147, 0)
 pixel_size = 0.001
-alpha_cut = 1
+alpha_cut = 2
 sprite_frames = SubResource("SpriteFrames_player")
 animation = &"walk"
 autoplay = "idle"
@@ -123,24 +123,28 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.025)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26864243, 0.5791491, 0)
 visible = false
 pixel_size = 0.001
+alpha_cut = 2
 texture = ExtResource("7_fjrip")
 
 [node name="Jump" type="Sprite3D" parent="Rotator/BeakLocations" unique_id=439654137]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2820667, 0.71453667, 0)
 visible = false
 pixel_size = 0.001
+alpha_cut = 2
 texture = ExtResource("7_fjrip")
 
 [node name="Fall" type="Sprite3D" parent="Rotator/BeakLocations" unique_id=1510869802]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2522657, 0.6476389, 0)
 visible = false
 pixel_size = 0.001
+alpha_cut = 2
 texture = ExtResource("7_fjrip")
 
 [node name="Walk" type="Sprite3D" parent="Rotator/BeakLocations" unique_id=1871846286]
 transform = Transform3D(0.9047682, 0.4259043, 0, -0.4259043, 0.9047682, 0, 0, 0, 1, 0.36371815, 0.50970876, 0)
 visible = false
 pixel_size = 0.001
+alpha_cut = 2
 texture = ExtResource("7_fjrip")
 
 [node name="HoldPoint" type="Marker3D" parent="Rotator" unique_id=246810121]
@@ -150,4 +154,5 @@ visible = false
 [node name="ItemPreview" type="Sprite3D" parent="Rotator/HoldPoint" unique_id=135792468]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.01)
 pixel_size = 0.001
+alpha_cut = 2
 texture = ExtResource("2_tuyoq")
