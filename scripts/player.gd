@@ -23,7 +23,6 @@ class_name PlayerController
 ## Beak sprite that should be visible for the current animation state.
 enum BeakState { NONE, IDLE, WALK, JUMP, FALL }
 
-@onready var rotator: Node3D = %Rotator
 @onready var _beak_locations: Node3D = %BeakLocations
 @onready var _hold_point: Marker3D = %HoldPoint
 
@@ -98,7 +97,6 @@ var _beak_state: int = BeakState.NONE
 
 
 func _ready() -> void:
-	rotator.rotate_x(deg_to_rad(-30.0))
 	_cache_beaks()
 	_update_beak_facing()
 

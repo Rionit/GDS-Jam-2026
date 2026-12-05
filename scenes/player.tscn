@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://djfagpi4wf30r"]
 
 [ext_resource type="Script" uid="uid://b266amk8an5ei" path="res://scripts/player.gd" id="1_qlg0r"]
+[ext_resource type="Script" uid="uid://kntym1gy3oqm" path="res://scripts/rotator.gd" id="2_smehm"]
 [ext_resource type="Texture2D" uid="uid://j0biowg8wxqx" path="res://icon.svg" id="2_tuyoq"]
 [ext_resource type="Texture2D" uid="uid://dacewrjbqwleh" path="res://sprites/bird_idle.png" id="3_fjrip"]
 [ext_resource type="Texture2D" uid="uid://b5eryutm1douj" path="res://sprites/bird_fall.png" id="3_tuyoq"]
@@ -100,8 +101,9 @@ transform = Transform3D(1, 0, 0, 0, 0.76604444, 0.6427876, 0, -0.6427876, 0.7660
 current = true
 fov = 35.0
 
-[node name="Rotator" type="Node3D" parent="." unique_id=718517177]
-unique_name_in_owner = true
+[node name="Rotator" type="Node3D" parent="." unique_id=485889691]
+script = ExtResource("2_smehm")
+metadata/_custom_type_script = "uid://kntym1gy3oqm"
 
 [node name="CharacterSprite" type="AnimatedSprite3D" parent="Rotator" unique_id=1921476786]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3774147, 0)
