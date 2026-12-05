@@ -31,15 +31,11 @@ const AUDIO_LIBRARY_PATH: String = "res://resources/audio_library.tres"
 const AUDIO_SETTINGS_PATH: String = "user://audio_settings.cfg"
 ## File where the settings panel stores video options.
 const VIDEO_SETTINGS_PATH: String = "user://video_settings.cfg"
-## File where the settings panel stores player preferences such as head bobbing.
-const PLAYER_SETTINGS_PATH: String = "user://player_settings.cfg"
 
 # --- Settings defaults ---
 
 ## Linear volume used for every bus when settings are reset.
 const DEFAULT_VOLUME: float = 1.0
-## Head bobbing default on a fresh install.
-const DEFAULT_HEADBOB: bool = true
 ## Fullscreen default on a fresh install.
 const DEFAULT_FULLSCREEN: bool = false
 ## VSync default on a fresh install.

@@ -5,11 +5,9 @@ extends Control
 signal back_pressed
 
 const VIDEO_SECTION := "video"
-const PLAYER_SECTION := "player"
 const KEY_FULLSCREEN := "fullscreen"
 const KEY_VSYNC := "vsync"
 const KEY_MAX_FPS := "max_fps"
-const KEY_HEADBOB := "headbob"
 
 @onready var _audio_sliders: Dictionary[StringName, HSlider] = {
 	AudioManager.master_bus: %VOLUME,
@@ -20,7 +18,6 @@ const KEY_HEADBOB := "headbob"
 @onready var _fullscreen_check: CheckButton = %FULLSCREEN
 @onready var _vsync_check: CheckButton = %VSYNC
 @onready var _fps_option: OptionButton = %FPS_CAP
-@onready var _headbob_check: CheckButton = %HEADBOB
 @onready var _reset_button: Button = %RESET
 
 var _syncing_ui := false
@@ -40,7 +37,6 @@ func _connect_signals() -> void:
 	_fullscreen_check.toggled.connect(_on_video_setting_changed)
 	_vsync_check.toggled.connect(_on_video_setting_changed)
 	_fps_option.item_selected.connect(_on_video_setting_changed)
-	_headbob_check.toggled.connect(_on_headbob_changed)
 	_reset_button.pressed.connect(_on_reset_pressed)
 	visibility_changed.connect(_on_visibility_changed)
 
@@ -48,7 +44,6 @@ func _refresh_settings() -> void:
 	_syncing_ui = true
 	_load_audio_values()
 	_load_video_settings()
-	_load_player_settings()
 	_syncing_ui = false
 	_apply_video_settings()
 
@@ -118,28 +113,6 @@ func _on_video_setting_changed(_value: Variant) -> void:
 	_apply_video_settings()
 	_save_video_settings()
 
-# --- Player ---
-
-func _load_player_settings() -> void:
-	var config := ConfigFile.new()
-	var enabled := Constants.DEFAULT_HEADBOB
-	if config.load(Constants.PLAYER_SETTINGS_PATH) == OK:
-		enabled = bool(config.get_value(PLAYER_SECTION, KEY_HEADBOB, Constants.DEFAULT_HEADBOB))
-	_headbob_check.button_pressed = enabled
-
-
-func _save_player_settings() -> void:
-	var config := ConfigFile.new()
-	config.set_value(PLAYER_SECTION, KEY_HEADBOB, _headbob_check.button_pressed)
-	config.save(Constants.PLAYER_SETTINGS_PATH)
-
-
-func _on_headbob_changed(_enabled: bool) -> void:
-	if _syncing_ui:
-		return
-	_save_player_settings()
-	EventBus.headbob_setting_changed.emit(_headbob_check.button_pressed)
-
 # --- Reset / close ---
 
 func _on_visibility_changed() -> void:
@@ -155,14 +128,11 @@ func _on_reset_pressed() -> void:
 		Constants.DEFAULT_VSYNC,
 		Constants.DEFAULT_MAX_FPS
 	)
-	_headbob_check.button_pressed = Constants.DEFAULT_HEADBOB
 	_syncing_ui = false
 
 	_apply_video_settings()
 	AudioManager.save_audio_settings()
 	_save_video_settings()
-	_save_player_settings()
-	EventBus.headbob_setting_changed.emit(Constants.DEFAULT_HEADBOB)
 
 func _on_back_pressed() -> void:
 	hide()

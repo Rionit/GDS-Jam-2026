@@ -126,11 +126,6 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "VSync"
 
-[node name="HEADBOB" type="CheckButton" parent="Panel/VBox" unique_id=654321001]
-unique_name_in_owner = true
-layout_mode = 2
-text = "Head Bob"
-
 [node name="FpsLabel" type="Label" parent="Panel/VBox" unique_id=898044317]
 layout_mode = 2
 text = "Frame Rate"

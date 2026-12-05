@@ -21,9 +21,6 @@ signal score_changed(score: int)
 signal item_collected(item_id: StringName)
 ## Emitted after a level is completed. [code]level_path[/code] is its resource path.
 signal level_completed(level_path: String)
-## Emitted when the player's head-bob preference changes in Settings.
-## The active player controller applies it immediately.
-signal headbob_setting_changed(enabled: bool)
 
 # Replace or extend the starter signals above for your game, then emit them
 # with: EventBus.score_changed.emit(100)
