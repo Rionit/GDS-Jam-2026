@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://brtnjufl6fd00"]
+
+[ext_resource type="Script" uid="uid://dc4fcspmh0x5u" path="res://scripts/vertical_normal_leaf_pile.gd" id="1_dbhu6"]
+[ext_resource type="Script" uid="uid://kntym1gy3oqm" path="res://scripts/rotator.gd" id="2_qv42k"]
+[ext_resource type="Texture2D" uid="uid://hn8p0bl7rojp" path="res://sprites/environment/leaf_pile_smol.png" id="3_k6jdr"]
+[ext_resource type="Texture2D" uid="uid://8gaf3xpcat0f" path="res://sprites/environment/leaf_pile_big.png" id="3_uda23"]
+
+[node name="VerticalNormalLeafPile" type="Node3D" unique_id=985120627]
+script = ExtResource("1_dbhu6")
+leaf_pile_size = 0
+
+[node name="Rotator" type="Node3D" parent="." unique_id=1801361658]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0.16480811, 0)
+script = ExtResource("2_qv42k")
+rotate_in_editor = false
+metadata/_custom_type_script = "uid://kntym1gy3oqm"
+
+[node name="Smol" type="Sprite3D" parent="Rotator" unique_id=1157845944]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.080572814, 0)
+visible = false
+pixel_size = 0.001
+alpha_cut = 2
+texture = ExtResource("3_k6jdr")
+
+[node name="Big" type="Sprite3D" parent="Rotator" unique_id=1481760530]
+pixel_size = 0.001
+alpha_cut = 2
+texture = ExtResource("3_uda23")

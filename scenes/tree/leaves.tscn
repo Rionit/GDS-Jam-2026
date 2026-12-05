@@ -1,10 +1,10 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://o5rh7tsr3hxu"]
 
 [ext_resource type="Texture2D" uid="uid://bn8u05a0n3aq3" path="res://sprites/trees/tree_1/leaves_1.png" id="1_leaves"]
 
-[node name="Leaves" type="Node3D"]
+[node name="Leaves" type="Node3D" unique_id=2082004145]
 
-[node name="LeavesSprite" type="Sprite3D" parent="."]
+[node name="LeavesSprite" type="Sprite3D" parent="." unique_id=1708948896]
 pixel_size = 0.001
 alpha_cut = 2
 texture = ExtResource("1_leaves")
