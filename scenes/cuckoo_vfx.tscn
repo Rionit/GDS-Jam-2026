@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bt8qlamverphk"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jej6c"]
+transparency = 1
+
+[sub_resource type="TorusMesh" id="TorusMesh_2d5gv"]
+material = SubResource("StandardMaterial3D_jej6c")
+inner_radius = 0.2
+outer_radius = 0.3
+
+[node name="CuckooVFX" type="MeshInstance3D" unique_id=625660162]
+transform = Transform3D(1.0098366, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("TorusMesh_2d5gv")

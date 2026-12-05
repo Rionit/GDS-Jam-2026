@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://kntym1gy3oqm" path="res://scripts/rotator.gd" id="2_rotator"]
 [ext_resource type="Texture2D" uid="uid://bjunpbmyhjq0o" path="res://sprites/cat/cat_idle.png" id="3_cat_idle"]
 [ext_resource type="Texture2D" uid="uid://cp70n4e7ejhsv" path="res://sprites/cat/cat_walk.png" id="4_cat_walk"]
+[ext_resource type="Texture2D" uid="uid://4xl0an7xibte" path="res://sprites/bird/exclamation_mark.png" id="2_md0e3"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_enemy"]
 radius = 0.3
@@ -59,14 +60,17 @@ radius = 3.5
 [sub_resource type="SphereShape3D" id="SphereShape3D_dmeuh"]
 radius = 1.0
 
-[node name="Enemy" type="CharacterBody3D" unique_id=307987959 node_paths=PackedStringArray("navigation_agent", "_spotting_area", "_attack_area", "enemy_sprite")]
+[node name="Enemy" type="CharacterBody3D" unique_id=307987959 node_paths=PackedStringArray("navigation_agent", "excl_marks", "_spotting_area", "_attack_area", "enemy_sprite")]
 collision_layer = 2
 script = ExtResource("1_7p1mj")
 patrol_path_open = false
 target_groups = Array[StringName]([&"player"])
 character_spotting_distance = 10.0
 poop_spotting_distance = 6.0
+cuckoo_wait_time = null
 navigation_agent = NodePath("NavigationAgent3D")
+excl_marks = [NodePath("Sprite3D"), NodePath("Sprite3D2"), NodePath("Sprite3D3")]
+colors = Array[Color]([Color(1, 1, 1, 1), Color(1, 0.54901963, 0.54901963, 1), Color(1, 0, 0, 1)])
 _spotting_area = NodePath("SpottingArea")
 _attack_area = NodePath("AttackArea")
 enemy_sprite = NodePath("Rotator/CharacterSprite")
@@ -106,3 +110,24 @@ collision_mask = 2
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AttackArea" unique_id=931111348]
 shape = SubResource("SphereShape3D_dmeuh")
 debug_color = Color(0.72, 0, 0.13200004, 1)
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1522131571]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3719597, 1.7149384, -0.4650857)
+visible = false
+modulate = Color(1, 0.54901963, 0.54901963, 1)
+pixel_size = 0.003
+texture = ExtResource("2_md0e3")
+
+[node name="Sprite3D2" type="Sprite3D" parent="." unique_id=1766954473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1309048, 1.7149384, -0.4650857)
+visible = false
+modulate = Color(1, 0.54901963, 0.54901963, 1)
+pixel_size = 0.003
+texture = ExtResource("2_md0e3")
+
+[node name="Sprite3D3" type="Sprite3D" parent="." unique_id=1514288861]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62714565, 1.7149384, -0.4650857)
+visible = false
+modulate = Color(1, 0.54901963, 0.54901963, 1)
+pixel_size = 0.003
+texture = ExtResource("2_md0e3")

@@ -49,6 +49,21 @@ func test_player_chase_orbits_without_attacking_and_faces_player() -> void:
 	assert_false(crew.sprite.flip_h)
 
 
+func test_cuckoo_response_uses_sound_position_without_increasing_anger() -> void:
+	var crew := CAMERA_CREW_SCENE.instantiate() as CameraCrew
+	crew.set_physics_process(false)
+	add_child_autofree(crew)
+	var player := _add_player()
+	player.global_position = Vector3(5.0, 0.0, 2.0)
+
+	crew.get_cucked(player)
+
+	assert_eq(crew.anger_level, 0)
+	assert_eq(crew.movement_state, Enemy.MovementState.INVESTIGATING)
+	assert_eq(crew._cuckoo_destination, player.global_position)
+	assert_eq(crew.navigation_agent.target_position, player.global_position)
+
+
 func test_poop_chase_uses_enemy_navigation_movement() -> void:
 	_add_navigation_region()
 	var crew := CAMERA_CREW_SCENE.instantiate() as CameraCrew

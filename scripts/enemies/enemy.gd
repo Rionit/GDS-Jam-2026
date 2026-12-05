@@ -8,12 +8,22 @@ signal target_in_range(target: Node3D)
 signal on_act(target: Node3D)
 signal on_act_finished(target: Node3D)
 
-enum MovementState { GUARDING, PATROLLING, CHASING, ACTING, RETURNING, FLEEING }
+enum MovementState {
+	GUARDING,
+	PATROLLING,
+	CHASING,
+	ACTING,
+	RETURNING,
+	FLEEING,
+	INVESTIGATING,
+	WAITING_FOR_CUCKOO
+}
 enum TargetKind { POOP, PLAYER, NON_PLAYER }
 
 const PLAYER_GROUP: StringName = &"player"
 const POOP_GROUP: StringName = &"poop"
 const POOP_DETECTION_AREA_NAME: StringName = &"PoopDetectionArea"
+const MAX_ANGER_LEVEL: int = 3
 
 @export_category("Patrol")
 ## Optional Path3D containing the authored patrol waypoints.
@@ -41,6 +51,7 @@ const POOP_DETECTION_AREA_NAME: StringName = &"PoopDetectionArea"
 @export_category("Movement")
 @export_range(0.1, 30.0, 0.1) var movement_speed: float = 3.5
 @export_range(0.1, 50.0, 0.1) var fleeing_speed: float = 5.0
+@export_range(0.0, 60.0, 0.1) var cuckoo_wait_time: float = 5.0
 ## Distance at which a chase target is considered reached and the range signal is emitted.
 @export_range(0.1, 5.0, 0.1) var target_stop_distance: float = 1.2
 @export_range(0.1, 5.0, 0.1) var poop_stop_distance: float = 0.6
@@ -56,6 +67,10 @@ const POOP_DETECTION_AREA_NAME: StringName = &"PoopDetectionArea"
 				collision_shape.shape = sphere
 
 @export var navigation_agent: NavigationAgent3D
+
+@export_category("Angriness levels")
+@export var excl_marks : Array[Sprite3D] = []
+@export var colors : Array[Color] = []
 
 @export_category("Spotting areas")
 @export var _spotting_area: Area3D
@@ -92,6 +107,10 @@ var _facing_left: bool = false
 
 var queued_player: PlayerController
 
+var anger_level : int = 0
+var _cuckoo_destination: Vector3 = Vector3.ZERO
+var _cuckoo_wait_remaining: float = 0.0
+
 var _checks_visibility: bool:
 	get:
 		return movement_state != MovementState.CHASING and movement_state != MovementState.ACTING
@@ -99,11 +118,34 @@ var _checks_visibility: bool:
 @export var visibility_check_interval: float = 0.3
 var current_visiblity_time: float
 
+func _add_anger_level():
+	anger_level = min(anger_level + 1, MAX_ANGER_LEVEL)
+	print("Adding anger level - new anger: " , anger_level)
+	var index = min(anger_level - 1, excl_marks.size() - 1)
+	var new_visible_excl_mark = excl_marks[index]
+
+	var tween = create_tween().set_parallel(true)
+
+	tween.tween_property(new_visible_excl_mark, "scale", Vector3.ONE, 0.5).set_trans(Tween.TRANS_ELASTIC)
+
+	new_visible_excl_mark.visible = true
+	new_visible_excl_mark.scale = Vector3.ZERO
+	for i in range(0,index+1, 1):
+		tween.tween_property(excl_marks[i], "modulate", colors[index], 0.5).set_trans(Tween.TRANS_CUBIC)
+
+func _reset_anger_level():
+	anger_level = 0
+	for excl_mark in excl_marks:
+		excl_mark.visible = false
+		excl_mark.modulate = Color(1,1,1,1)
+
+
+
 func _ready() -> void:
 	_guard_position = global_position
 	_build_patrol_points()
 	_setup_navigation_agent()
-	on_act_finished.connect(change_target_or_return)
+	on_act_finished.connect(change_if_acting)
 
 	if _spotting_area:
 		_spotting_area.body_entered.connect(_on_spotting_area_entered)
@@ -186,6 +228,9 @@ func _on_spotting_area_entered(target):
 		return
 	elif movement_state == MovementState.CHASING and current_target is Poop:
 		stop_chasing(true)
+	elif movement_state == MovementState.INVESTIGATING or movement_state == MovementState.WAITING_FOR_CUCKOO:
+		# Stop investigating cuckoo
+		_cuckoo_destination = Vector3.ZERO
 
 	chase_character(target)
 
@@ -206,8 +251,8 @@ func on_poop_detected(target):
 		print("Enemy: Invalid target detected in poop area")
 		return
 
-	if (movement_state != MovementState.CHASING or current_target is Poop) and movement_state != MovementState.ACTING:
-		if current_target is Poop:
+	if (movement_state != MovementState.CHASING or current_target is Poop) and movement_state != MovementState.ACTING and movement_state != MovementState.INVESTIGATING and movement_state != MovementState.WAITING_FOR_CUCKOO:
+		if(current_target is Poop):
 			stop_chasing(false)
 		chase_poop(target)
 	else:
@@ -277,7 +322,14 @@ func attack_target(_target: Node3D) -> void:
 	await get_tree().create_timer(5.0).timeout
 	on_act_finished.emit(current_target)
 
+func change_if_acting(current_target: Node3D = null) -> void:
+	if movement_state != MovementState.ACTING:
+		return
+	else:
+		change_target_or_return(current_target)
+
 func change_target_or_return(current_target: Node3D = null) -> void:
+
 	print("Enemy: Changing target or returning to guard position")
 	_clear_act_callbacks()
 	if _target_queue.size() > 0:
@@ -320,7 +372,7 @@ func can_see(target: Node3D) -> bool:
 	var from_position := global_position + eye_offset
 	var to_position := target.global_position + eye_offset
 
-	var query := PhysicsRayQueryParameters3D.create(from_position, to_position, collision_mask | target.get("collision_layer") if "collision_layer" in target else collision_mask)
+	var query := PhysicsRayQueryParameters3D.create(from_position, to_position, 1)
 	query.exclude = [self]
 	query.collide_with_areas = false
 	query.collide_with_bodies = true
@@ -338,6 +390,7 @@ func can_see(target: Node3D) -> bool:
 
 func _remember_patrol_position() -> void:
 	if movement_state == MovementState.PATROLLING and _patrol_points.size() > 1:
+		print("Remembering patrol position: ", global_position)
 		_last_patrol_position = global_position
 		_resume_patrol_after_chase = true
 
@@ -364,6 +417,17 @@ func _physics_process(_delta: float) -> void:
 					movement_state = MovementState.PATROLLING
 					_resume_patrol_after_chase = false
 					_set_navigation_target(_patrol_points[_patrol_index])
+				_reset_anger_level()
+		MovementState.INVESTIGATING:
+			if _move_toward(_cuckoo_destination, waypoint_stop_distance):
+				_cuckoo_wait_remaining = cuckoo_wait_time
+				movement_state = MovementState.WAITING_FOR_CUCKOO
+		MovementState.WAITING_FOR_CUCKOO:
+			velocity = Vector3.ZERO
+			move_and_slide()
+			_cuckoo_wait_remaining = maxf(_cuckoo_wait_remaining - _delta, 0.0)
+			if _cuckoo_wait_remaining <= 0.0:
+				_begin_return()
 		MovementState.FLEEING:
 			if _move_toward(navigation_agent.target_position, waypoint_stop_distance):
 				print("Enemy: Reached escape point at ", navigation_agent.target_position)
@@ -451,8 +515,9 @@ func _move_toward(destination: Vector3, stop_distance: float) -> bool:
 	direction.y = 0.0
 	if direction.length_squared() > 0.0001:
 		direction = direction.normalized()
-		velocity.x = direction.x * movement_speed
-		velocity.z = direction.z * movement_speed
+		var current_speed := _get_effective_movement_speed()
+		velocity.x = direction.x * current_speed
+		velocity.z = direction.z * current_speed
 	else:
 		velocity.x = 0.0
 		velocity.z = 0.0
@@ -467,6 +532,15 @@ func _set_navigation_target(destination: Vector3) -> void:
 func _horizontal_distance(first: Vector3, second: Vector3) -> float:
 	return Vector2(first.x - second.x, first.z - second.z).length()
 
+func _get_effective_movement_speed() -> float:
+	match anger_level:
+		2:
+			return movement_speed * 1.25
+		MAX_ANGER_LEVEL:
+			return movement_speed * 4.0
+		_:
+			return movement_speed
+			
 # --- Presentation -----------------------------------------------------------
 
 func _update_enemy_facing() -> void:
@@ -506,6 +580,7 @@ func _update_enemy_animation() -> void:
 
 func get_repulsed():
 	if movement_state == MovementState.CHASING:
+		_reset_anger_level()
 		stop_chasing(true)
 	_target_queue.clear()
 	queued_player = null
@@ -529,3 +604,30 @@ func _find_closest_escape_point() -> Vector3:
 			closest_distance = distance
 			closest_point = escape_point
 	return closest_point
+
+func _is_chasing_poop() -> bool:
+	return (movement_state == MovementState.CHASING or movement_state == MovementState.ACTING) and current_target is Poop
+
+func get_cucked(player: PlayerController) -> void:
+	if not is_instance_valid(player):
+		print("Enemy: Instance not valid, no cuck :(")
+		return
+	_add_anger_level()
+
+	print("Checking conditions ... what is current state? " , str(movement_state) , " ... so should we cuck?", movement_state == MovementState.PATROLLING or movement_state == MovementState.GUARDING \
+	or movement_state == MovementState.INVESTIGATING or movement_state == MovementState.WAITING_FOR_CUCKOO \
+	or _is_chasing_poop())
+	if movement_state == MovementState.PATROLLING or movement_state == MovementState.GUARDING \
+	or movement_state == MovementState.INVESTIGATING or movement_state == MovementState.WAITING_FOR_CUCKOO \
+	or _is_chasing_poop(): 
+
+		print("Enemy: Everything valid - cuck :)")
+		if _is_chasing_poop():
+			stop_chasing(true)
+
+		if movement_state == MovementState.PATROLLING or movement_state == MovementState.GUARDING:
+			_remember_patrol_position()
+		_cuckoo_destination = player.global_position
+		_set_navigation_target(_cuckoo_destination)
+		movement_state = MovementState.INVESTIGATING
+		
