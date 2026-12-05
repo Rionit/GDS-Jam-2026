@@ -134,6 +134,16 @@ var is_zoomed_in: bool = false
 @onready var interact_ray_cast_3d: RayCast3D = get_node_or_null("%InteractRayCast3D")
 @onready var object_holder: Marker3D = get_node_or_null("%ObjectHolder")
 
+
+@export var poop_scene: PackedScene
+@export var max_poop : int = 3
+@export var poop_cooldown : float = 1.0
+@export var poop_spawn_point : Marker3D
+
+var can_poop : bool = true
+var current_poops : Array[Poop] = []
+var free_poops : int 
+
 var _camera: Camera3D
 var _headbob_node: Node3D
 var _headbob_base_position: Vector3
@@ -176,6 +186,15 @@ func _ready() -> void:
 	if _is_active():
 		show_mouse(false)
 
+	free_poops = max_poop
+
+func refill_poops():
+	free_poops = max_poop
+
+	for poop in current_poops:
+		if is_instance_valid(poop):
+			poop.queue_free()
+	current_poops.clear()
 
 func _exit_tree() -> void:
 	if EventBus.headbob_setting_changed.is_connected(_on_headbob_setting_changed):
@@ -251,6 +270,18 @@ func _input(event: InputEvent) -> void:
 		_start_dash()
 		return
 
+	if InputMap.has_action("poop") and event.is_action_pressed("poop") and can_poop:
+		if free_poops > 0 and current_poops.size() < max_poop:
+			var poop_instance = poop_scene.instantiate() as Poop
+			poop_instance.global_transform.origin = poop_spawn_point.global_transform.origin
+			get_tree().current_scene.add_child(poop_instance)
+			current_poops.append(poop_instance)
+			free_poops -= 1
+			can_poop = false
+			_cooldown_on_poop()
+		else:
+			print("No more poops available or max poops reached.")
+
 	if ignore_game_manager_state and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		show_mouse(false)
 
@@ -289,6 +320,15 @@ func _resolve_camera_nodes() -> void:
 	if _headbob_node:
 		_headbob_base_position = _headbob_node.position
 		_headbob_base_rotation = _headbob_node.rotation
+
+
+func _cooldown_on_poop():
+	await get_tree().create_timer(poop_cooldown).timeout
+
+func poop_removed_callback(poop: Poop) -> void:
+	if poop in current_poops:
+		current_poops.erase(poop)
+
 
 
 func _find_camera(node: Node) -> Camera3D:
@@ -589,3 +629,8 @@ func _on_game_state_changed(_state: int) -> void:
 
 func show_mouse(mouse_visiblity: bool) -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if mouse_visiblity else Input.MOUSE_MODE_CAPTURED
+
+
+func die() -> void:
+	print("PlayerController: Player has died. Implement death behavior here.")
+	pass

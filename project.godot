@@ -38,6 +38,7 @@ enabled=PackedStringArray("res://addons/audio_manager_editor/plugin.cfg", "res:/
 
 [global_group]
 
+enemy_target=""
 player=""
 
 [gui]
