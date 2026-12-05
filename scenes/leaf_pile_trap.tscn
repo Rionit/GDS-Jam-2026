@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://skgolgenixif"]
+
+[ext_resource type="PackedScene" uid="uid://c3k8p1m7v2yaq" path="res://scenes/trap.tscn" id="1_trap"]
+[ext_resource type="Script" path="res://scripts/leaf_pile_trap.gd" id="2_script"]
+[ext_resource type="Texture2D" uid="uid://ddocrue20unm1" path="res://sprites/traps/leaf_pile.png" id="2_leaf_pile"]
+[ext_resource type="Texture2D" uid="uid://i4fsr20leoav" path="res://sprites/traps/leaf_pile_trap.png" id="3_leaf_pile_trap"]
+
+[node name="LeafPileTrap" unique_id=1005695307 instance=ExtResource("1_trap")]
+script = ExtResource("2_script")
+death_type = "don't step in the leaf pile next time..."
+hidden_texture = ExtResource("2_leaf_pile")
+revealed_texture = ExtResource("3_leaf_pile_trap")
+defused_texture = ExtResource("2_leaf_pile")
+capture_delay = 0.1
+kill_delay = 0.5
+
+[node name="Sprite" parent="Rotator" parent_id_path=PackedInt32Array(1828165465) index="0" unique_id=377616492]
+transform = Transform3D(2.5, 0, 0, 0, 1.2206318, 2.1817558, 0, -2.1817558, 1.2206318, 0.05927825, 0.0070579015, 0.040371254)
+pixel_size = 0.001
+alpha_cut = 2
+texture = ExtResource("2_leaf_pile")

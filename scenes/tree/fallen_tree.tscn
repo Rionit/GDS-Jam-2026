@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://bms567wa6bkrm"]
+
+[ext_resource type="Script" uid="uid://bbonaxbxei81c" path="res://scripts/tree/fallen_tree.gd" id="1_g2vw8"]
+[ext_resource type="Script" uid="uid://kntym1gy3oqm" path="res://scripts/rotator.gd" id="2_ewdrg"]
+[ext_resource type="Texture2D" uid="uid://c0ui42onxdpsd" path="res://sprites/environment/log.png" id="3_gj1e3"]
+[ext_resource type="Texture2D" uid="uid://clivcca4jjrvo" path="res://sprites/environment/log_branches.png" id="4_gj1e3"]
+[ext_resource type="Texture2D" uid="uid://xampjcgw2um5" path="res://sprites/environment/log_roots.png" id="5_rkslg"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qaqv0"]
+size = Vector3(1.4638672, 0.68322754, 0.17382813)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gsyc7"]
+size = Vector3(2.4317017, 2.8690643, 0.17480469)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mdxqn"]
+size = Vector3(1.128418, 2.8761597, 0.18261719)
+
+[node name="FallenTree" type="Node3D" unique_id=1497478950 node_paths=PackedStringArray("log", "branches", "roots")]
+script = ExtResource("1_g2vw8")
+log = NodePath("Rotator/Log")
+branches = NodePath("Rotator/Branches")
+roots = NodePath("Rotator/Roots")
+
+[node name="Rotator" type="Node3D" parent="." unique_id=1490382674]
+script = ExtResource("2_ewdrg")
+rotate_in_editor = false
+metadata/_custom_type_script = "uid://kntym1gy3oqm"
+
+[node name="Log" type="Sprite3D" parent="Rotator" unique_id=1698954164]
+pixel_size = 0.001
+alpha_cut = 2
+texture = ExtResource("3_gj1e3")
+
+[node name="Collision" type="StaticBody3D" parent="Rotator/Log" unique_id=98382438]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rotator/Log/Collision" unique_id=1096883881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1227417, 0)
+shape = SubResource("BoxShape3D_qaqv0")
+
+[node name="Branches" type="Sprite3D" parent="Rotator" unique_id=1640261119]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8511899, 0.502, 0.05)
+pixel_size = 0.001
+alpha_cut = 2
+texture = ExtResource("4_gj1e3")
+
+[node name="Collider" type="StaticBody3D" parent="Rotator/Branches" unique_id=732121955]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rotator/Branches/Collider" unique_id=382285073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08895874, 0.4677353, -0.047685802)
+shape = SubResource("BoxShape3D_gsyc7")
+
+[node name="Roots" type="Sprite3D" parent="Rotator" unique_id=202608149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2305546, 0.26236507, 0.05)
+pixel_size = 0.001
+alpha_cut = 2
+texture = ExtResource("5_rkslg")
+
+[node name="Collider" type="StaticBody3D" parent="Rotator/Roots" unique_id=788330574]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rotator/Roots/Collider" unique_id=2045391951]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.064208984, 0.7071228, -0.047685802)
+shape = SubResource("BoxShape3D_mdxqn")

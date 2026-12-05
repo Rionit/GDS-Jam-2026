@@ -102,6 +102,10 @@ poop={
 ]
 }
 
+[layer_names]
+
+3d_physics/layer_8="Occluders"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
