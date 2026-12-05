@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://cnm3xq5xmndaw" path="res://scripts/tree/branch_position.gd" id="3_viusy"]
 [ext_resource type="Script" uid="uid://b6a7150cj1rfu" path="res://scripts/tree/tree_generator.gd" id="4_generator"]
 [ext_resource type="PackedScene" uid="uid://nfx0l5t5gd5j" path="res://scenes/tree/branch.tscn" id="5_branch"]
-[ext_resource type="PackedScene" path="res://scenes/tree/leaves.tscn" id="6_leaves"]
+[ext_resource type="PackedScene" uid="uid://o5rh7tsr3hxu" path="res://scenes/tree/leaves.tscn" id="6_leaves"]
 [ext_resource type="Script" uid="uid://blytrwqui5syk" path="res://scripts/tree/leaf_position.gd" id="7_leaf"]
 [ext_resource type="Script" uid="uid://cicsj5nvyijwj" path="res://scripts/occluder_fade.gd" id="8_occluder"]
 

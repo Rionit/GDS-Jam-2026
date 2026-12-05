@@ -15,9 +15,8 @@ radius = 0.8647461
 script = ExtResource("1_johh4")
 
 [node name="Rotator" type="Node3D" parent="." unique_id=1542169339]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39229468, 0)
+transform = Transform3D(1.25, 0, 0, 0, 1.0825317, 0.625, 0, -0.625, 1.0825317, 0, 0.4626867, 0)
 script = ExtResource("1_2f0f0")
-rotate_in_editor = false
 metadata/_custom_type_script = "uid://kntym1gy3oqm"
 
 [node name="Bush" type="Sprite3D" parent="Rotator" unique_id=824846427]

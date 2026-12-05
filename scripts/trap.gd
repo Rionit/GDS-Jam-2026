@@ -53,7 +53,7 @@ func _ready() -> void:
 	_warn_if_missing()
 	_connect_areas()
 
-	is_revealed = GameManager.is_trap_revealed(trap_id)
+	is_revealed = _is_always_revealed() or GameManager.is_trap_revealed(trap_id)
 	_refresh_visual()
 	_refresh_areas()
 	call_deferred("_sync_warning_overlaps")
@@ -95,6 +95,10 @@ func can_defuse_with(node: Node) -> bool:
 	if accept_defuse_method and node.has_method("is_trap_defuse_item"):
 		return bool(node.call("is_trap_defuse_item"))
 	return false
+
+
+func _is_always_revealed() -> bool:
+	return trap_id == &"hint"
 
 
 func _can_trigger(node: Node) -> bool:
@@ -159,7 +163,7 @@ func _update_warning_for_body(body: Node, entered: bool) -> void:
 func _refresh_player_warning(player: Node) -> void:
 	if player == null or not player.has_method("set_trap_warning_source"):
 		return
-	var should_warn := not is_defused and is_revealed and _warning_bodies.has(player.get_instance_id())
+	var should_warn := not is_defused and (is_revealed or _is_always_revealed()) and _warning_bodies.has(player.get_instance_id())
 	player.call("set_trap_warning_source", self, should_warn)
 
 
@@ -182,10 +186,11 @@ func _refresh_visual() -> void:
 	if sprite == null:
 		return
 
+	var show_revealed := is_revealed or _is_always_revealed()
 	var texture := hidden_texture
 	if is_defused and defused_texture != null:
 		texture = defused_texture
-	elif is_revealed and revealed_texture != null:
+	elif show_revealed and revealed_texture != null:
 		texture = revealed_texture
 	sprite.texture = texture
 

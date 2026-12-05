@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://kokiyg1fljhx"]
+
+[ext_resource type="Script" uid="uid://kntym1gy3oqm" path="res://scripts/rotator.gd" id="1_a44en"]
+[ext_resource type="Texture2D" uid="uid://bmxx6n076bkge" path="res://sprites/traps/bush.png" id="2_02ff0"]
+[ext_resource type="Script" uid="uid://cicsj5nvyijwj" path="res://scripts/occluder_fade.gd" id="3_5qt2h"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qaqv0"]
+size = Vector3(1, 0.7993164, 0.15209961)
+
+[node name="NormalBush" type="Node3D" unique_id=1537702825]
+
+[node name="Rotator" type="Node3D" parent="." unique_id=2102868851]
+transform = Transform3D(1.25, 0, 0, 0, 1.0825317, 0.625, 0, -0.625, 1.0825317, 0, 0.4720525, 0)
+script = ExtResource("1_a44en")
+metadata/_custom_type_script = "uid://kntym1gy3oqm"
+
+[node name="Sprite3D" type="Sprite3D" parent="Rotator" unique_id=1469608407]
+pixel_size = 0.001
+alpha_cut = 2
+texture = ExtResource("2_02ff0")
+
+[node name="Collision" type="StaticBody3D" parent="Rotator" unique_id=1088826951]
+collision_layer = 129
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rotator/Collision" unique_id=7251630]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.040771484, 0)
+shape = SubResource("BoxShape3D_qaqv0")
+
+[node name="OccluderFade" type="Node" parent="." unique_id=797719526]
+script = ExtResource("3_5qt2h")
+root = NodePath("../Rotator")
+metadata/_custom_type_script = "uid://cicsj5nvyijwj"
