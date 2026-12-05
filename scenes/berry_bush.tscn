@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bmxx6n076bkge" path="res://sprites/traps/bush.png" id="2_xykto"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qaqv0"]
-size = Vector3(1, 0.46032715, 0.13671875)
+size = Vector3(1, 0.635437, 0.13671875)
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_gsyc7"]
 height = 1.0043945
@@ -28,7 +28,7 @@ texture = ExtResource("2_xykto")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.39229468, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Rotator/Collider" unique_id=1690977615]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24090575, 1.4901161e-08)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32846066, 1.4901161e-08)
 shape = SubResource("BoxShape3D_qaqv0")
 
 [node name="InteractArea" type="Area3D" parent="." unique_id=1988731360]
