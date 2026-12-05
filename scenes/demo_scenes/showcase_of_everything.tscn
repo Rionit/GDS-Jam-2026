@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://kokiyg1fljhx" path="res://scenes/normal_bush.tscn" id="15_vhbbu"]
 [ext_resource type="PackedScene" uid="uid://bga3ct1yqhg4i" path="res://scenes/bush_trap.tscn" id="16_teqvb"]
 [ext_resource type="PackedScene" uid="uid://ccgcmutl7o053" path="res://scenes/big_bush.tscn" id="17_qwwqv"]
+[ext_resource type="PackedScene" uid="uid://csca27jnohuyw" path="res://scenes/pond_rock.tscn" id="18_l7r1m"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_eulb4"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -104,6 +105,9 @@ transform = Transform3D(-0.7660445, 0.49240384, 0.4131759, 0, -0.64278764, 0.766
 shadow_enabled = true
 
 [node name="Player" parent="." unique_id=752721606 instance=ExtResource("1_d2ren")]
+cuckoo_scene = null
+cuckoo_radius = 2.0
+cuckoo_targets = Array[StringName]([])
 
 [node name="WaterFallKillZone" parent="." unique_id=1870466519 instance=ExtResource("2_l7r1m")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 3)
@@ -179,8 +183,8 @@ death_type = "I AM A HINT!!!"
 
 [node name="CameraCrew" parent="." unique_id=321621029 instance=ExtResource("11_fskiw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4390383, 0.075100124, 1.5409555)
-orbit_pause_duration = 1.0
 repulsion_targets = Array[StringName]([&"cat"])
+cuckoo_wait_time = 5.0
 
 [node name="LevelData" type="Node" parent="." unique_id=1922137700 node_paths=PackedStringArray("exit_points")]
 script = ExtResource("12_al03q")
@@ -237,5 +241,14 @@ leaf_pile_size = 1
 [node name="VerticalNormalLeafPile6" parent="LeafPiles" unique_id=2068156389 instance=ExtResource("14_b0m0n")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04017639, 9.536743e-07, 5.4350667)
 leaf_pile_size = 1
+
+[node name="PondRock" parent="." unique_id=1140301179 instance=ExtResource("18_l7r1m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.539982, 0, 2.745288)
+
+[node name="PondRock2" parent="." unique_id=1119665444 instance=ExtResource("18_l7r1m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.7633324, 0, 4.3005614)
+
+[node name="PondRock3" parent="." unique_id=1133606971 instance=ExtResource("18_l7r1m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.1806054, 0, 0.71291065)
 
 [editable path="WaterFallKillZone"]
