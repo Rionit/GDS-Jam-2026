@@ -32,6 +32,7 @@ alpha_cut = 2
 texture = ExtResource("3_gj1e3")
 
 [node name="Collision" type="StaticBody3D" parent="Rotator/Log" unique_id=98382438]
+collision_mask = 129
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Rotator/Log/Collision" unique_id=1096883881]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1227417, 0)
@@ -44,6 +45,7 @@ alpha_cut = 2
 texture = ExtResource("4_gj1e3")
 
 [node name="Collider" type="StaticBody3D" parent="Rotator/Branches" unique_id=732121955]
+collision_mask = 129
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Rotator/Branches/Collider" unique_id=382285073]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08895874, 0.4677353, -0.047685802)
@@ -56,6 +58,7 @@ alpha_cut = 2
 texture = ExtResource("5_rkslg")
 
 [node name="Collider" type="StaticBody3D" parent="Rotator/Roots" unique_id=788330574]
+collision_mask = 129
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Rotator/Roots/Collider" unique_id=2045391951]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.064208984, 0.7071228, -0.047685802)
