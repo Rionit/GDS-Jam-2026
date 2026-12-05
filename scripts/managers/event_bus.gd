@@ -13,6 +13,9 @@ extends Node
 
 ## Emitted when the player dies. [code]player[/code] is the dying player node.
 signal player_died(player: Node)
+## Emitted when any source kills the player. [code]death_type[/code] is the
+## message fragment shown on the death screen (e.g. "don't fall in the trap next time...").
+signal player_killed(death_type: String, source: Node)
 ## Emitted when current or maximum health changes (damage, healing, upgrades).
 signal health_changed(current: int, maximum: int)
 ## Emitted whenever the score changes.

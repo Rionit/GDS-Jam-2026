@@ -19,6 +19,7 @@ const KEY_MAX_FPS := "max_fps"
 @onready var _vsync_check: CheckButton = %VSYNC
 @onready var _fps_option: OptionButton = %FPS_CAP
 @onready var _reset_button: Button = %RESET
+@onready var _reset_traps_button: Button = %RESET_TRAPS
 
 var _syncing_ui := false
 
@@ -26,6 +27,7 @@ func _ready() -> void:
 	add_to_group(Constants.OVERLAY_PANEL_GROUP)
 	_populate_fps_options()
 	_connect_signals()
+	_configure_debug_controls()
 	_refresh_settings()
 	hide()
 
@@ -39,6 +41,11 @@ func _connect_signals() -> void:
 	_fps_option.item_selected.connect(_on_video_setting_changed)
 	_reset_button.pressed.connect(_on_reset_pressed)
 	visibility_changed.connect(_on_visibility_changed)
+
+
+func _configure_debug_controls() -> void:
+	if _reset_traps_button:
+		_reset_traps_button.visible = OS.is_debug_build() or Engine.is_editor_hint()
 
 func _refresh_settings() -> void:
 	_syncing_ui = true
@@ -133,6 +140,12 @@ func _on_reset_pressed() -> void:
 	_apply_video_settings()
 	AudioManager.save_audio_settings()
 	_save_video_settings()
+
+func _on_reset_traps_pressed() -> void:
+	if not (OS.is_debug_build() or Engine.is_editor_hint()):
+		return
+	GameManager.clear_revealed_traps()
+
 
 func _on_back_pressed() -> void:
 	hide()

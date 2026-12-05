@@ -32,6 +32,8 @@ enum BeakState { NONE, IDLE, WALK, JUMP, FALL }
 @export var camera_rig: Node3D
 ## Upright sprite used for all player animation states.
 @export var sprite: AnimatedSprite3D
+## Sprite used for warning player about nearby trap.
+@export var exclamation_mark: Sprite3D
 
 @export_category("Movement")
 ## Freeze input and movement for cutscenes or respawns without freeing the player.
@@ -86,6 +88,8 @@ var is_dead: bool = false
 
 var _camera: Camera3D
 var _camera_anchor_y: float = 0.0
+var _camera_base_position: Vector3 = Vector3.ZERO
+var _camera_shake_tween: Tween
 var _jump_buffer_timer: float = 0.0
 var _coyote_timer: float = 0.0
 var _facing_left: bool = false
@@ -94,6 +98,10 @@ var _beaks: Dictionary = {}
 var _beak_origins: Dictionary = {}
 var _active_beak: Sprite3D = null
 var _beak_state: int = BeakState.NONE
+
+var _trap_warning_sources: Dictionary = {}
+var _trap_warning_tween: Tween
+var _trap_warning_hide_tween: Tween
 
 
 func _ready() -> void:
@@ -104,6 +112,8 @@ func _ready() -> void:
 	_configure_camera()
 	_update_camera(0.0, true)
 	_update_animation()
+	_set_trap_warning_visible(false)
+	_update_trap_warning()
 
 
 func _physics_process(delta: float) -> void:
@@ -135,6 +145,8 @@ func die() -> void:
 	is_dead = true
 	velocity = Vector3.ZERO
 	_update_animation()
+	_play_death_camera_shake()
+	_set_trap_warning_visible(false)
 
 	var event_bus := get_node_or_null("/root/EventBus")
 	if event_bus:
@@ -172,6 +184,22 @@ func get_hold_transform() -> Transform3D:
 	return Transform3D(beak_transform.basis, beak_transform * bottom_local)
 
 
+## Shows/hides trap warning indicator based on nearby known trap sources.
+func set_trap_warning_source(source: Object, active: bool) -> void:
+	if source == null:
+		return
+	var id := source.get_instance_id()
+	if active:
+		_trap_warning_sources[id] = true
+	else:
+		_trap_warning_sources.erase(id)
+	_update_trap_warning()
+
+
+func clear_trap_warning_source(source: Object) -> void:
+	set_trap_warning_source(source, false)
+
+
 # --- Camera -----------------------------------------------------------------
 
 func _configure_camera() -> void:
@@ -188,6 +216,7 @@ func _configure_camera() -> void:
 	var pitch := deg_to_rad(camera_pitch_degrees)
 	_camera.position = Vector3(0.0, sin(pitch) * camera_distance, cos(pitch) * camera_distance)
 	_camera.rotation = Vector3(-pitch, 0.0, 0.0)
+	_camera_base_position = _camera.position
 
 
 func _update_camera(delta: float, snap: bool = false) -> void:
@@ -369,6 +398,120 @@ func _update_hold_point() -> void:
 		return
 
 	_hold_point.global_transform = get_hold_transform()
+
+
+func _update_trap_warning() -> void:
+	_set_trap_warning_visible(not _trap_warning_sources.is_empty())
+
+
+func _set_trap_warning_visible(visible_value: bool) -> void:
+	if exclamation_mark == null:
+		return
+
+	if not visible_value:
+		_hide_trap_warning()
+		return
+
+	if exclamation_mark.visible and _trap_warning_tween and _trap_warning_tween.is_running():
+		return
+	if exclamation_mark.visible and _trap_warning_hide_tween == null:
+		# Already shown; don't restart the pop-in.
+		if _trap_warning_tween == null:
+			_start_trap_warning_loop()
+		return
+
+	_show_trap_warning()
+
+
+func _show_trap_warning() -> void:
+	if exclamation_mark == null:
+		return
+	_stop_trap_warning_hide_tween()
+	_stop_trap_warning_tween()
+
+	exclamation_mark.visible = true
+	exclamation_mark.rotation.z = 0.0
+	exclamation_mark.scale = Vector3.ZERO
+
+	_trap_warning_tween = create_tween()
+	_trap_warning_tween.tween_property(exclamation_mark, "scale", Vector3.ONE, 0.1).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_trap_warning_tween.tween_callback(_start_trap_warning_loop)
+
+
+func _start_trap_warning_loop() -> void:
+	if exclamation_mark == null or not exclamation_mark.visible:
+		return
+	_stop_trap_warning_tween()
+
+	_trap_warning_tween = create_tween()
+	_trap_warning_tween.set_loops()
+
+	# "ding ding" pulse 1
+	_trap_warning_tween.tween_property(exclamation_mark, "scale", Vector3.ONE * 1.15, 0.10).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_trap_warning_tween.parallel().tween_property(exclamation_mark, "rotation:z", deg_to_rad(-10.0), 0.10).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_trap_warning_tween.tween_property(exclamation_mark, "scale", Vector3.ONE, 0.08).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_trap_warning_tween.parallel().tween_property(exclamation_mark, "rotation:z", deg_to_rad(8.0), 0.08).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+	# "ding ding" pulse 2
+	_trap_warning_tween.tween_property(exclamation_mark, "scale", Vector3.ONE * 1.12, 0.10).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_trap_warning_tween.parallel().tween_property(exclamation_mark, "rotation:z", deg_to_rad(-6.0), 0.10).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_trap_warning_tween.tween_property(exclamation_mark, "scale", Vector3.ONE, 0.10).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_trap_warning_tween.parallel().tween_property(exclamation_mark, "rotation:z", 0.0, 0.10).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+	# pause
+	_trap_warning_tween.tween_interval(0.45)
+
+
+func _hide_trap_warning() -> void:
+	if exclamation_mark == null or not exclamation_mark.visible:
+		return
+	if _trap_warning_hide_tween and _trap_warning_hide_tween.is_running():
+		return
+
+	_stop_trap_warning_tween()
+	_stop_trap_warning_hide_tween()
+
+	_trap_warning_hide_tween = create_tween()
+	_trap_warning_hide_tween.tween_property(exclamation_mark, "scale", Vector3.ZERO, 0.1).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+	_trap_warning_hide_tween.parallel().tween_property(exclamation_mark, "rotation:z", 0.0, 0.1).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	_trap_warning_hide_tween.tween_callback(func() -> void:
+		if exclamation_mark == null:
+			return
+		exclamation_mark.visible = false
+		exclamation_mark.scale = Vector3.ONE
+		exclamation_mark.rotation.z = 0.0
+		_trap_warning_hide_tween = null
+	)
+
+
+func _stop_trap_warning_tween() -> void:
+	if _trap_warning_tween and _trap_warning_tween.is_valid():
+		_trap_warning_tween.kill()
+	_trap_warning_tween = null
+
+
+func _stop_trap_warning_hide_tween() -> void:
+	if _trap_warning_hide_tween and _trap_warning_hide_tween.is_valid():
+		_trap_warning_hide_tween.kill()
+	_trap_warning_hide_tween = null
+
+
+func _play_death_camera_shake(duration: float = 0.25, strength: float = 0.18) -> void:
+	if _camera == null:
+		return
+	if _camera_base_position == Vector3.ZERO:
+		_camera_base_position = _camera.position
+
+	if _camera_shake_tween and _camera_shake_tween.is_valid():
+		_camera_shake_tween.kill()
+
+	var origin := _camera_base_position
+	_camera.position = origin
+	_camera_shake_tween = create_tween()
+	_camera_shake_tween.tween_property(_camera, "position", origin + Vector3(-strength, strength * 0.35, 0.0), duration * 0.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_camera_shake_tween.tween_property(_camera, "position", origin + Vector3(strength * 0.8, -strength * 0.25, 0.0), duration * 0.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_camera_shake_tween.tween_property(_camera, "position", origin + Vector3(-strength * 0.4, strength * 0.15, 0.0), duration * 0.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_camera_shake_tween.tween_property(_camera, "position", origin, duration * 0.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
 
 func _update_beak_facing() -> void:
