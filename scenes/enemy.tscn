@@ -17,18 +17,19 @@ albedo_color = Color(0.7, 0.08, 0.06, 1)
 radius = 3.5
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_dmeuh"]
-radius = 0.75
+radius = 1.0
 
-[node name="Enemy" type="CharacterBody3D" unique_id=307987959 node_paths=PackedStringArray("_spotting_area", "_attack_area")]
+[node name="Enemy" type="CharacterBody3D" unique_id=307987959 node_paths=PackedStringArray("navigation_agent", "_spotting_area", "_attack_area")]
+collision_layer = 2
 script = ExtResource("1_7p1mj")
 patrol_path_open = false
 target_groups = Array[StringName]([&"player"])
 character_spotting_distance = 10.0
 poop_spotting_distance = 6.0
-poop_stop_distance = null
-acting_distance = null
+navigation_agent = NodePath("NavigationAgent3D")
 _spotting_area = NodePath("SpottingArea")
 _attack_area = NodePath("AttackArea")
+visibility_check_interval = null
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1854010179]
 path_desired_distance = 0.25
@@ -44,13 +45,15 @@ mesh = SubResource("CapsuleMesh_enemy")
 surface_material_override/0 = SubResource("StandardMaterial3D_enemy")
 
 [node name="SpottingArea" type="Area3D" parent="." unique_id=327944155]
-collision_mask = 3
+collision_layer = 4
+collision_mask = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SpottingArea" unique_id=1973823141]
 shape = SubResource("SphereShape3D_d8lsv")
 
 [node name="AttackArea" type="Area3D" parent="." unique_id=30308524]
-collision_mask = 3
+collision_layer = 4
+collision_mask = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AttackArea" unique_id=931111348]
 shape = SubResource("SphereShape3D_dmeuh")

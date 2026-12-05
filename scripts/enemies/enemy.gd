@@ -75,6 +75,13 @@ var _poop_queue : Array[Poop] = []
 
 var queued_player : PlayerController
 
+var _checks_visibility: bool:
+	get:
+		return movement_state != MovementState.CHASING and movement_state != MovementState.ACTING
+
+@export var visibility_check_interval : float = 0.3
+var current_visiblity_time : float
+
 func _ready() -> void:
 	_guard_position = global_position
 	_build_patrol_points()
@@ -95,7 +102,36 @@ func _ready() -> void:
 
 	for path_pt in _patrol_points:
 		print("Enemy: Patrol point at ", path_pt)
-		
+	current_visiblity_time = visibility_check_interval
+
+func _process(delta: float) -> void:
+	if Engine.is_editor_hint():
+		return
+
+	if _checks_visibility:
+		current_visiblity_time -= delta
+		if current_visiblity_time <= 0.0:
+			current_visiblity_time = visibility_check_interval
+			check_visibility()
+
+func check_visibility() -> void:
+	for target in _target_queue:
+		if is_instance_valid(target) and can_see(target):
+			print("Enemy: Target ", target, " is visible")
+			_target_queue.erase(target)
+			chase_character(target)
+			return
+	if queued_player != null and is_instance_valid(queued_player) and can_see(queued_player):
+		print("Enemy: Queued player ", queued_player, " is visible")
+		chase_character(queued_player)
+		queued_player = null
+		return
+	for poop in _poop_queue:
+		if is_instance_valid(poop) and can_see(poop):
+			print("Enemy: Poop ", poop, " is visible")
+			_poop_queue.erase(poop)
+			chase_poop(poop)
+
 func _valid_target(target) -> bool:
 	for group in target_groups:
 		print("Enemy: Checking if target ", target, " is in group ", group, " ... result: ", target.is_in_group(group))
@@ -118,10 +154,12 @@ func _on_spotting_area_entered(target):
 		return
 	print("Enemy: Target ", target, " entered spotting area")
 	# Chasing non-player enemy has priority
-	if (movement_state == MovementState.CHASING and current_target is not PlayerController and current_target is not Poop) or movement_state == MovementState.ACTING:
+	if not can_see(target) or (movement_state == MovementState.CHASING and current_target is not PlayerController and current_target is not Poop) or movement_state == MovementState.ACTING:
 		if target is PlayerController:
+			print("Adding queued player: ", target)
 			queued_player = target
 		else:
+			print("Adding target to queue: ", target)
 			_target_queue.append(target)
 		return
 	elif movement_state == MovementState.CHASING and current_target is Poop:
@@ -137,9 +175,9 @@ func _on_spotting_area_exited(target):
 			change_target_or_return()
 	elif target is PlayerController and queued_player == target:
 		queued_player = null
-	elif _target_queue.has(target):
+	elif target is Enemy and _target_queue.has(target):
 		_target_queue.erase(target)
-	elif _poop_queue.has(target):
+	elif target is Poop and _poop_queue.has(target):
 		_poop_queue.erase(target)
 
 func on_poop_detected(target):
@@ -147,8 +185,9 @@ func on_poop_detected(target):
 		print("Enemy: Invalid target detected in poop area")
 		return
 
-	if movement_state == MovementState.GUARDING or movement_state == MovementState.PATROLLING:
-		print("Enemy: Detected poop, chasing it")
+	if (movement_state != MovementState.CHASING or current_target is Poop) and movement_state != MovementState.ACTING:
+		if(current_target is Poop):
+			stop_chasing(false)
 		chase_poop(target)
 	else:
 		_poop_queue.append(target)
@@ -163,10 +202,12 @@ func on_poop_exited(target):
 func stop_chasing(queueTarget : bool) -> void:
 	if queueTarget and current_target != null:
 		if current_target is PlayerController:
+			print ("Adding queued player: ", current_target)
 			queued_player = current_target
 		elif current_target is Poop:
 			_poop_queue.append(current_target)
 		else:
+			print("Adding target to queue: ", current_target)
 			_target_queue.append(current_target)
 	current_target = null
 	_clear_act_callbacks()
@@ -178,6 +219,8 @@ func chase_character(target) -> void:
 	_remember_patrol_position()
 	current_target = target
 	acting_distance = target_stop_distance
+
+	print("Chasing target: ", target, " at distance: ", acting_distance)
 
 	movement_state = MovementState.CHASING
 	on_act.connect(attack_target)
@@ -192,6 +235,7 @@ func chase_poop(target) -> void:
 
 	on_act.connect(wait_near_poop)
 
+	print("Chasing poop: ", target)
 
 func wait_near_poop(_target: Node3D) -> void:
 	print("Waiting near poop: ", current_target)
@@ -218,26 +262,44 @@ func change_target_or_return(current_target: Node3D = null) -> void:
 	if _target_queue.size() > 0:
 		var next_target := _target_queue[0]
 		if is_instance_valid(next_target):
-			print("Enemy: Chasing next target in queue: ", next_target)
-			chase_character(next_target)
+			if can_see(next_target):
+				print("Enemy: Chasing next target in queue: ", next_target)
+				chase_character(next_target)
+				return
 		else:
 			_target_queue.remove_at(0)
 			change_target_or_return()
+			return
 	elif queued_player != null and is_instance_valid(queued_player):
-		print("Enemy: Chasing queued player: ", queued_player)
-		chase_character(queued_player)
-		queued_player = null
+		if can_see(queued_player):
+			print("Enemy: Chasing queued player: ", queued_player)
+			chase_character(queued_player)
+			queued_player = null
+			return
 	elif _poop_queue.size() > 0:
 		var next_poop := _poop_queue[0]
 		if is_instance_valid(next_poop):
-			print("Enemy: Chasing next poop in queue: ", next_poop)
-			chase_poop(next_poop)
+			if can_see(next_poop):
+				print("Enemy: Chasing next poop in queue: ", next_poop)
+				chase_poop(next_poop)
+				return
 		else:
 			_poop_queue.remove_at(0)
 			change_target_or_return()
-	else:
-		_begin_return()
+			return
 
+	_begin_return()
+
+func can_see(target: Node3D) -> bool:
+	if not is_instance_valid(target):
+		return false
+
+	var space_state := get_world_3d().direct_space_state
+	var from_position := global_position
+	var to_position := target.global_position
+	var query = PhysicsRayQueryParameters3D.create(from_position, to_position, collision_mask)
+	var result := space_state.intersect_ray(query)
+	return not result.has("collider") or result.collider == target
 
 func _remember_patrol_position() -> void:
 	if movement_state == MovementState.PATROLLING and _patrol_points.size() > 1:
@@ -248,6 +310,7 @@ func _remember_patrol_position() -> void:
 func _physics_process(_delta: float) -> void:
 	if Engine.is_editor_hint() or navigation_agent == null:
 		return
+	
 
 	match movement_state:
 		MovementState.PATROLLING:

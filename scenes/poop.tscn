@@ -1,19 +1,20 @@
 [gd_scene format=3 uid="uid://bmd43d4ba38a4"]
 
 [ext_resource type="Script" uid="uid://d1vyf14i0yrne" path="res://scripts/features/poop.gd" id="1_634gh"]
+[ext_resource type="Script" uid="uid://kntym1gy3oqm" path="res://scripts/rotator.gd" id="2_l3xhj"]
+[ext_resource type="Texture2D" uid="uid://6m00xvofpelr" path="res://sprites/environment/poop.png" id="3_aj47t"]
+[ext_resource type="Material" uid="uid://4fb5ayr76606" path="res://materials/poop_range.tres" id="4_aj47t"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_2d5gv"]
 radius = 3.0
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eh6rs"]
-albedo_color = Color(0.5550413, 0.16697818, 0, 1)
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_2d5gv"]
-material = SubResource("StandardMaterial3D_eh6rs")
-height = 0.1
+[sub_resource type="SphereMesh" id="SphereMesh_l3xhj"]
+material = ExtResource("4_aj47t")
+radius = 3.0
 
 [node name="Poop" type="Area3D" unique_id=826627101]
 collision_layer = 4
+collision_mask = 2
 script = ExtResource("1_634gh")
 metadata/_custom_type_script = "uid://d1vyf14i0yrne"
 
@@ -21,6 +22,15 @@ metadata/_custom_type_script = "uid://d1vyf14i0yrne"
 shape = SubResource("SphereShape3D_2d5gv")
 debug_color = Color(0.26666668, 0.62352943, 0.34117648, 1)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=228550757]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
-mesh = SubResource("CylinderMesh_2d5gv")
+[node name="Rotator" type="Node3D" parent="." unique_id=1651319724]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0, 0)
+script = ExtResource("2_l3xhj")
+metadata/_custom_type_script = "uid://kntym1gy3oqm"
+
+[node name="Sprite3D" type="Sprite3D" parent="Rotator" unique_id=599715968]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17629749, 0.1017854)
+pixel_size = 0.001
+texture = ExtResource("3_aj47t")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=64649629]
+mesh = SubResource("SphereMesh_l3xhj")

@@ -25,5 +25,8 @@ signal item_collected(item_id: StringName)
 ## Emitted after a level is completed. [code]level_path[/code] is its resource path.
 signal level_completed(level_path: String)
 
+signal poop_changed(poop_count: int)
+
+signal max_poops_changed(max_poops: int)
 # Replace or extend the starter signals above for your game, then emit them
 # with: EventBus.score_changed.emit(100)

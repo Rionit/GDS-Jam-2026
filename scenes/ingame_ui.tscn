@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://cvld68rvxp33a"]
+
+[ext_resource type="Script" uid="uid://545tcr106xo8" path="res://scripts/ui/ingame_ui.gd" id="1_031h6"]
+[ext_resource type="Texture2D" uid="uid://6m00xvofpelr" path="res://sprites/environment/poop.png" id="1_v3yap"]
+
+[node name="IngameUI" type="Control" unique_id=1030875066 node_paths=PackedStringArray("max_poops_label", "current_poops_label")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_031h6")
+max_poops_label = NodePath("PoopCounter/MaxPoops")
+current_poops_label = NodePath("PoopCounter/CurrentPoops")
+metadata/_custom_type_script = "uid://545tcr106xo8"
+
+[node name="PoopCounter" type="HBoxContainer" parent="." unique_id=1845918856]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -213.0
+offset_top = 20.0
+offset_right = -15.0
+offset_bottom = 120.0
+grow_horizontal = 0
+theme_override_constants/separation = 8
+alignment = 2
+
+[node name="PoopIcon" type="TextureRect" parent="PoopCounter" unique_id=1323413514]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("1_v3yap")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="CurrentPoops" type="RichTextLabel" parent="PoopCounter" unique_id=1289890962]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/normal_font_size = 36
+bbcode_enabled = true
+text = "0
+"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Separator" type="Label" parent="PoopCounter" unique_id=1520620242]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "/"
+vertical_alignment = 1
+
+[node name="MaxPoops" type="Label" parent="PoopCounter" unique_id=1710304573]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "3"
+vertical_alignment = 1
