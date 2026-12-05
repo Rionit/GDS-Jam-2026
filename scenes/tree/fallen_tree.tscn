@@ -23,8 +23,8 @@ branches = NodePath("Rotator/Branches")
 roots = NodePath("Rotator/Roots")
 
 [node name="Rotator" type="Node3D" parent="." unique_id=1490382674]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0.4000697, 0)
 script = ExtResource("2_ewdrg")
-rotate_in_editor = false
 metadata/_custom_type_script = "uid://kntym1gy3oqm"
 
 [node name="Log" type="Sprite3D" parent="Rotator" unique_id=1698954164]

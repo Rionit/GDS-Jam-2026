@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://dd5ivlb6mxvag"]
+
+[ext_resource type="Script" uid="uid://b6a7150cj1rfu" path="res://scripts/tree/tree_generator.gd" id="1_4uijn"]
+[ext_resource type="PackedScene" uid="uid://nfx0l5t5gd5j" path="res://scenes/tree/branch.tscn" id="2_3t4tl"]
+[ext_resource type="PackedScene" uid="uid://cwktg82jdi3n3" path="res://scenes/tree/leaves_2.tscn" id="3_x5b2k"]
+[ext_resource type="Script" uid="uid://kntym1gy3oqm" path="res://scripts/rotator.gd" id="4_4x7fd"]
+[ext_resource type="Texture2D" uid="uid://cajraronctu6p" path="res://sprites/trees/tree_2/tree_2.png" id="5_x5b2k"]
+[ext_resource type="Script" uid="uid://blytrwqui5syk" path="res://scripts/tree/leaf_position.gd" id="7_q6i65"]
+[ext_resource type="Script" uid="uid://cicsj5nvyijwj" path="res://scripts/occluder_fade.gd" id="8_i0tcu"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qaqv0"]
+size = Vector3(1, 2.7148438, 0.15991211)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_trunk"]
+height = 2.4776733
+radius = 0.49853516
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_x5b2k"]
+height = 1.7295593
+radius = 0.5571289
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_4uijn"]
+height = 1.7295593
+radius = 0.5571289
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_qaqv0"]
+radius = 1.1002368
+
+[node name="RedTree" type="Node3D" unique_id=125809201]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+script = ExtResource("1_4uijn")
+branch_scene = ExtResource("2_3t4tl")
+leaves_scene = ExtResource("3_x5b2k")
+seed = 1072247511
+max_branches = 4
+branch_side_z_offset = 0.075
+branch_z_offset_step = 0.05
+branch_z_jitter = 0.35
+leaves_z_jitter = 0.2
+
+[node name="Rotator" type="Node3D" parent="." unique_id=123804587]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 1.1746153, 0)
+script = ExtResource("4_4x7fd")
+metadata/_custom_type_script = "uid://kntym1gy3oqm"
+
+[node name="Generated" type="Node3D" parent="Rotator" unique_id=1823158184]
+
+[node name="Trunk" type="Sprite3D" parent="Rotator" unique_id=767185950]
+pixel_size = 0.001
+alpha_cut = 2
+texture = ExtResource("5_x5b2k")
+
+[node name="LeavesPositions" type="Node3D" parent="Rotator/Trunk" unique_id=1658884724]
+
+[node name="LeavesPosition" type="Marker3D" parent="Rotator/Trunk/LeavesPositions" unique_id=1897261585]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2292464, 0.09733653, 0)
+script = ExtResource("7_q6i65")
+spawn_chance = 0.5
+
+[node name="LeavesPosition2" type="Marker3D" parent="Rotator/Trunk/LeavesPositions" unique_id=1560561856]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0506077, 0.6471286, 0)
+script = ExtResource("7_q6i65")
+spawn_chance = 0.5
+
+[node name="LeavesPosition3" type="Marker3D" parent="Rotator/Trunk/LeavesPositions" unique_id=1525323229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.63983226, 1.1113768, 0)
+script = ExtResource("7_q6i65")
+spawn_chance = 0.5
+
+[node name="LeavesPosition4" type="Marker3D" parent="Rotator/Trunk/LeavesPositions" unique_id=1876193900]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016385078, 1.2922359, 0)
+script = ExtResource("7_q6i65")
+spawn_chance = 0.5
+
+[node name="LeavesPosition5" type="Marker3D" parent="Rotator/Trunk/LeavesPositions" unique_id=644245691]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12477088, 0.7621169, 0)
+script = ExtResource("7_q6i65")
+spawn_chance = 0.5
+
+[node name="LeavesPosition6" type="Marker3D" parent="Rotator/Trunk/LeavesPositions" unique_id=1622230594]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5872822, 0.944051, 0)
+script = ExtResource("7_q6i65")
+spawn_chance = 0.5
+
+[node name="LeavesPosition7" type="Marker3D" parent="Rotator/Trunk/LeavesPositions" unique_id=1284787780]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2271888, 0.78093743, 0)
+script = ExtResource("7_q6i65")
+spawn_chance = 0.5
+
+[node name="LeavesPosition8" type="Marker3D" parent="Rotator/Trunk/LeavesPositions" unique_id=409620779]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1456316, 0.06261122, 0)
+script = ExtResource("7_q6i65")
+spawn_chance = 0.5
+
+[node name="Collider" type="StaticBody3D" parent="Rotator" unique_id=640934442]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rotator/Collider" unique_id=164181396]
+shape = SubResource("BoxShape3D_qaqv0")
+
+[node name="Occluders" type="StaticBody3D" parent="Rotator" unique_id=22422568]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0198282, -0.0025381446)
+collision_layer = 128
+collision_mask = 0
+
+[node name="TrunkShape" type="CollisionShape3D" parent="Rotator/Occluders" unique_id=375691955]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.022396863, -0.14546514, -5.9604645e-08)
+shape = SubResource("CylinderShape3D_trunk")
+
+[node name="TrunkShape2" type="CollisionShape3D" parent="Rotator/Occluders" unique_id=692380715]
+transform = Transform3D(0.32488108, -0.9457549, 0, 0.9457549, 0.32488108, 0, 0, 0, 1, -0.5246787, -0.10772431, -5.9604645e-08)
+shape = SubResource("CylinderShape3D_x5b2k")
+
+[node name="TrunkShape3" type="CollisionShape3D" parent="Rotator/Occluders" unique_id=2020171025]
+transform = Transform3D(0.4187167, 0.90811694, 0, -0.90811694, 0.4187167, 0, 0, 0, 1, 0.57311034, 0.025944233, -5.9604645e-08)
+shape = SubResource("CylinderShape3D_4uijn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rotator/Occluders" unique_id=2032694495]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011607885, 0.5300875, 0)
+shape = SubResource("SphereShape3D_qaqv0")
+
+[node name="OccluderFade" type="Node" parent="." unique_id=2147260206]
+script = ExtResource("8_i0tcu")
+root = NodePath("../Rotator")
+metadata/_custom_type_script = "uid://cicsj5nvyijwj"
