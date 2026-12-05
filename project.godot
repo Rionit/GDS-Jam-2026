@@ -40,6 +40,7 @@ enabled=PackedStringArray("res://addons/audio_manager_editor/plugin.cfg", "res:/
 
 enemy_target=""
 player=""
+camera_crew=""
 
 [gui]
 

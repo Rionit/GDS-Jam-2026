@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://dwg8bcxpf7vfd"]
+
+[ext_resource type="Script" uid="uid://qy3l4rwdo5jj" path="res://scripts/camera/camera_crew.gd" id="1_56dco"]
+[ext_resource type="Texture2D" uid="uid://n5dcalulf67f" path="res://sprites/camera_crew/camera_crew.png" id="2_camera"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_enemy"]
+radius = 0.3
+height = 1.2
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_d8lsv"]
+radius = 3.5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_dmeuh"]
+radius = 1.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_repulsion"]
+radius = 3.0
+
+[node name="CameraCrew" type="CharacterBody3D" unique_id=307987959 node_paths=PackedStringArray("sprite", "repulsion_area", "navigation_agent", "_spotting_area", "_attack_area")]
+collision_layer = 2
+script = ExtResource("1_56dco")
+orbit_pause_duration = null
+sprite = NodePath("Sprite3D")
+repulsion_area = NodePath("RepulsionArea")
+patrol_path_open = false
+target_groups = Array[StringName]([&"player"])
+character_spotting_distance = 10.0
+poop_spotting_distance = 6.0
+poop_stop_distance = 0.1
+navigation_agent = NodePath("NavigationAgent3D")
+_spotting_area = NodePath("SpottingArea")
+_attack_area = NodePath("AttackArea")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1854010179]
+path_desired_distance = 0.25
+target_desired_distance = 0.25
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=683987076]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("CapsuleShape3D_enemy")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1657338064 groups=["camera_crew"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+pixel_size = 0.006
+texture = ExtResource("2_camera")
+
+[node name="SpottingArea" type="Area3D" parent="." unique_id=327944155]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SpottingArea" unique_id=1973823141]
+shape = SubResource("SphereShape3D_d8lsv")
+
+[node name="AttackArea" type="Area3D" parent="." unique_id=30308524]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AttackArea" unique_id=931111348]
+shape = SubResource("SphereShape3D_dmeuh")
+debug_color = Color(0.72, 0, 0.13200004, 1)
+
+[node name="RepulsionArea" type="Area3D" parent="." unique_id=184624771]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RepulsionArea" unique_id=340839713]
+shape = SubResource("SphereShape3D_repulsion")

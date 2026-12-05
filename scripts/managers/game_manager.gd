@@ -25,6 +25,8 @@ var _current_death_type: String = ""
 ## Stored per-instance (not per trap type) and persisted to disk.
 var _revealed_trap_ids: Dictionary = {}
 
+var escape_locations : Array[Vector3] = []
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_load_revealed_traps()

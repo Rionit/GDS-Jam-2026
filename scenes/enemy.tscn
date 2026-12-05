@@ -29,7 +29,6 @@ poop_spotting_distance = 6.0
 navigation_agent = NodePath("NavigationAgent3D")
 _spotting_area = NodePath("SpottingArea")
 _attack_area = NodePath("AttackArea")
-visibility_check_interval = null
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1854010179]
 path_desired_distance = 0.25

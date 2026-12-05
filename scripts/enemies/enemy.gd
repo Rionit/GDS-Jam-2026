@@ -8,7 +8,7 @@ signal target_in_range(target: Node3D)
 signal on_act(target: Node3D)
 signal on_act_finished(target: Node3D)
 
-enum MovementState { GUARDING, PATROLLING, CHASING, ACTING, RETURNING }
+enum MovementState { GUARDING, PATROLLING, CHASING, ACTING, RETURNING, FLEEING }
 enum TargetKind { POOP, PLAYER, NON_PLAYER }
 
 const PLAYER_GROUP: StringName = &"player"
@@ -40,6 +40,7 @@ const POOP_DETECTION_AREA_NAME: StringName = &"PoopDetectionArea"
 
 @export_category("Movement")
 @export_range(0.1, 30.0, 0.1) var movement_speed: float = 3.5
+@export_range(0.1, 50.0, 0.1) var fleeing_speed: float = 5.0
 ## Distance at which a chase target is considered reached and the range signal is emitted.
 @export_range(0.1, 5.0, 0.1) var target_stop_distance: float = 1.2
 @export_range(0.1, 5.0, 0.1) var poop_stop_distance: float = 0.6
@@ -72,6 +73,8 @@ var _return_to_guard: bool = true
 var _resume_patrol_after_chase: bool = false
 var _target_queue : Array[Node3D] = []
 var _poop_queue : Array[Poop] = []
+
+var _chased_poops : Array[Poop] = []
 
 var queued_player : PlayerController
 
@@ -200,19 +203,19 @@ func on_poop_exited(target):
 		_poop_queue.erase(target)
 
 func stop_chasing(queueTarget : bool) -> void:
-	if queueTarget and current_target != null:
-		if current_target is PlayerController:
-			print ("Adding queued player: ", current_target)
-			queued_player = current_target
-		elif current_target is Poop:
-			_poop_queue.append(current_target)
-		else:
-			print("Adding target to queue: ", current_target)
-			_target_queue.append(current_target)
+	if is_instance_valid(current_target):
+		if queueTarget and current_target != null:
+			if current_target is PlayerController:
+				print ("Adding queued player: ", current_target)
+				queued_player = current_target
+			elif current_target is Poop:
+				_poop_queue.append(current_target)
+			else:
+				print("Adding target to queue: ", current_target)
+				_target_queue.append(current_target)
 	current_target = null
 	_clear_act_callbacks()
 	#_clear_act_finished_callbacks()
-
 
 func chase_character(target) -> void:
 	_clear_act_callbacks()
@@ -225,10 +228,11 @@ func chase_character(target) -> void:
 	movement_state = MovementState.CHASING
 	on_act.connect(attack_target)
 
-
 func chase_poop(target) -> void:
 	_clear_act_callbacks()
 	_remember_patrol_position()
+	_chased_poops.append(target)
+	(target as Poop).destroyed.connect(_chased_poops.erase)
 	current_target = target
 	acting_distance = poop_stop_distance
 	movement_state = MovementState.CHASING
@@ -236,7 +240,7 @@ func chase_poop(target) -> void:
 	on_act.connect(wait_near_poop)
 
 	print("Chasing poop: ", target)
-
+	
 func wait_near_poop(_target: Node3D) -> void:
 	print("Waiting near poop: ", current_target)
 	await get_tree().create_timer(poop_wait_time).timeout
@@ -306,11 +310,9 @@ func _remember_patrol_position() -> void:
 		_last_patrol_position = global_position
 		_resume_patrol_after_chase = true
 
-
 func _physics_process(_delta: float) -> void:
 	if Engine.is_editor_hint() or navigation_agent == null:
 		return
-	
 
 	match movement_state:
 		MovementState.PATROLLING:
@@ -331,15 +333,17 @@ func _physics_process(_delta: float) -> void:
 					movement_state = MovementState.PATROLLING
 					_resume_patrol_after_chase = false
 					_set_navigation_target(_patrol_points[_patrol_index])
+		MovementState.FLEEING:
+			if _move_toward(navigation_agent.target_position, waypoint_stop_distance):
+				print("Enemy: Reached escape point at ", navigation_agent.target_position)
+				queue_free()
 		_:
 			velocity = Vector3.ZERO
 			move_and_slide()
 
-
 func _sync_path_closed_state() -> void:
 	if is_instance_valid(patrol_path) and patrol_path.curve != null:
 		patrol_path.curve.closed = not patrol_path_open
-
 
 func _build_patrol_points() -> void:
 	_patrol_points.clear()
@@ -351,7 +355,6 @@ func _build_patrol_points() -> void:
 		var point := patrol_path.to_global(patrol_path.curve.get_point_position(point_index))
 		if point.distance_to(_guard_position) > 0.01:
 			_patrol_points.append(point)
-
 
 func _setup_navigation_agent() -> void:
 	if navigation_agent == null:
@@ -374,7 +377,6 @@ func _begin_return() -> void:
 		print("Enemy: Returning to guard position at ", _guard_position)
 	movement_state = MovementState.RETURNING
 
-
 func _advance_patrol_index() -> void:
 	if patrol_path_open:
 		if _patrol_index >= _patrol_points.size() - 1:
@@ -384,7 +386,6 @@ func _advance_patrol_index() -> void:
 		_patrol_index += _patrol_direction
 	else:
 		_patrol_index = (_patrol_index + 1) % _patrol_points.size()
-
 
 func _chase_current_target() -> void:
 	if not is_instance_valid(current_target) or current_target.is_queued_for_deletion():
@@ -403,7 +404,6 @@ func _chase_current_target() -> void:
 
 	_set_navigation_target(target_position)
 	_move_toward(target_position, acting_distance)
-
 
 func _move_toward(destination: Vector3, stop_distance: float) -> bool:
 	if _horizontal_distance(global_position, destination) <= stop_distance:
@@ -434,3 +434,30 @@ func _set_navigation_target(destination: Vector3) -> void:
 
 func _horizontal_distance(first: Vector3, second: Vector3) -> float:
 	return Vector2(first.x - second.x, first.z - second.z).length()
+
+func get_repulsed(): 
+	if movement_state == MovementState.CHASING:
+		stop_chasing(true)
+	_target_queue.clear()
+	queued_player = null
+	_poop_queue.clear()
+
+	# TODO: Play repulsion animation and sound, wait for animation finish
+	 
+	detects_poop = false
+	_spotting_area.monitoring = false
+	var closest_point = _find_closest_escape_point()
+	movement_speed = fleeing_speed
+	_set_navigation_target(closest_point)
+	movement_state = MovementState.FLEEING
+	
+
+func _find_closest_escape_point() -> Vector3:
+	var closest_point := Vector3.ZERO
+	var closest_distance := INF
+	for escape_point in GameManager.escape_locations:
+		var distance := global_position.distance_to(escape_point)
+		if distance < closest_distance:
+			closest_distance = distance
+			closest_point = escape_point
+	return closest_point
