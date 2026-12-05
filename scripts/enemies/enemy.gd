@@ -91,7 +91,7 @@ const MAX_ANGER_LEVEL: int = 3
 @export var sprite_default_faces_right: bool = true
 
 @export_category("Repulsion")
-@export var repulsion_sprite : Sprite3D
+@export var repulsion_sprites : Array[Sprite3D]
 
 var movement_state: MovementState = MovementState.GUARDING
 var current_target: Node3D
@@ -628,6 +628,10 @@ func get_repulsed():
 	if movement_state == MovementState.CHASING:
 		_reset_anger_level()
 		stop_chasing(true)
+
+	for excl_mark in excl_marks:
+		excl_mark.visible = false
+
 	_target_queue.clear()
 	queued_player = null
 	_poop_queue.clear()
@@ -641,8 +645,11 @@ func get_repulsed():
 	_set_navigation_target(closest_point)
 	movement_state = MovementState.FLEEING
 
-	var repulsionTween = create_tween()
-	repulsionTween.tween_property(repulsion_sprite, "scale", Vector3.ONE, 0.5).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+	var repulsionTween = create_tween().set_parallel(true)
+	for repulsion_sprite in repulsion_sprites:
+		repulsion_sprite.visible = true
+		repulsion_sprite.scale = Vector3.ZERO
+		repulsionTween.tween_property(repulsion_sprite, "scale", Vector3.ONE, 0.5).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 
 func _find_closest_escape_point() -> Vector3:
 	var closest_point := Vector3.ZERO

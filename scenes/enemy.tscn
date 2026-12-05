@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://kntym1gy3oqm" path="res://scripts/rotator.gd" id="2_rotator"]
 [ext_resource type="Texture2D" uid="uid://bjunpbmyhjq0o" path="res://sprites/cat/cat_idle.png" id="3_cat_idle"]
 [ext_resource type="Texture2D" uid="uid://cp70n4e7ejhsv" path="res://sprites/cat/cat_walk.png" id="4_cat_walk"]
-[ext_resource type="Texture2D" uid="uid://fyvkv4pjmxos" path="res://sprites/bird/bird_mouth.png" id="6_xwavj"]
+[ext_resource type="Texture2D" uid="uid://duhsm4w8vk23n" path="res://sprites/bird/question_mark.png" id="6_xwavj"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_enemy"]
 radius = 0.3
@@ -61,7 +61,7 @@ radius = 3.5
 [sub_resource type="SphereShape3D" id="SphereShape3D_dmeuh"]
 radius = 1.0
 
-[node name="Enemy" type="CharacterBody3D" unique_id=307987959 node_paths=PackedStringArray("navigation_agent", "excl_marks", "_spotting_area", "_attack_area", "enemy_sprite", "repulsion_sprite")]
+[node name="Enemy" type="CharacterBody3D" unique_id=307987959 node_paths=PackedStringArray("navigation_agent", "excl_marks", "_spotting_area", "_attack_area", "enemy_sprite", "repulsion_sprites")]
 collision_layer = 2
 script = ExtResource("1_7p1mj")
 patrol_path_open = false
@@ -73,7 +73,7 @@ colors = Array[Color]([Color(1, 1, 1, 1), Color(1, 0.54901963, 0.54901963, 1), C
 _spotting_area = NodePath("SpottingArea")
 _attack_area = NodePath("AttackArea")
 enemy_sprite = NodePath("Rotator/CharacterSprite")
-repulsion_sprite = NodePath("Fear")
+repulsion_sprites = [NodePath("Rotator/Fear"), NodePath("Rotator/Fear2")]
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1854010179]
 path_desired_distance = 0.25
@@ -117,6 +117,18 @@ modulate = Color(1, 0.54901963, 0.54901963, 1)
 pixel_size = 0.003
 texture = ExtResource("2_md0e3")
 
+[node name="Fear" type="Sprite3D" parent="Rotator" unique_id=1200922281]
+transform = Transform3D(0.9717571, -0.20436762, -0.11799171, 0.20436762, 0.9788178, -0.012229502, 0.1179917, -0.012229532, 0.99293923, -0.2709766, 1.7130201, -0.0025333166)
+visible = false
+pixel_size = 0.003
+texture = ExtResource("6_xwavj")
+
+[node name="Fear2" type="Sprite3D" parent="Rotator" unique_id=1334756117]
+transform = Transform3D(0.9257656, 0.32744274, 0.18904912, -0.32744265, 0.944324, -0.032144517, -0.18904911, -0.032144427, 0.9814414, 0.22514737, 1.7427769, 0.014646769)
+visible = false
+pixel_size = 0.003
+texture = ExtResource("2_md0e3")
+
 [node name="SpottingArea" type="Area3D" parent="." unique_id=327944155]
 collision_layer = 4
 collision_mask = 2
@@ -131,7 +143,3 @@ collision_mask = 2
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AttackArea" unique_id=931111348]
 shape = SubResource("SphereShape3D_dmeuh")
 debug_color = Color(0.72, 0, 0.13200004, 1)
-
-[node name="Fear" type="Sprite3D" parent="." unique_id=1200922281]
-transform = Transform3D(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1.5166124, -0.858704)
-texture = ExtResource("6_xwavj")

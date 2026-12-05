@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bjunpbmyhjq0o" path="res://sprites/cat/cat_idle.png" id="3_7vi38"]
 [ext_resource type="Texture2D" uid="uid://cp70n4e7ejhsv" path="res://sprites/cat/cat_walk.png" id="4_cxap7"]
 [ext_resource type="Texture2D" uid="uid://4xl0an7xibte" path="res://sprites/bird/exclamation_mark.png" id="5_cxap7"]
-[ext_resource type="Texture2D" uid="uid://fyvkv4pjmxos" path="res://sprites/bird/bird_mouth.png" id="6_tol8a"]
+[ext_resource type="Texture2D" uid="uid://duhsm4w8vk23n" path="res://sprites/bird/question_mark.png" id="6_tol8a"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_enemy"]
 radius = 0.3
@@ -132,6 +132,14 @@ modulate = Color(1, 0.54901963, 0.54901963, 1)
 pixel_size = 0.003
 texture = ExtResource("5_cxap7")
 
-[node name="Fear" type="Sprite3D" parent="Rotator" unique_id=1845805013]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1309048, 1.395096, 0.52933156)
+[node name="Fear" type="Sprite3D" parent="Rotator" unique_id=16993405]
+transform = Transform3D(0.95488393, -0.29697934, 0, 0.29697934, 0.95488393, 0, 0, 0, 1, -0.2546357, 1.6984665, -0.010935798)
+visible = false
+pixel_size = 0.003
 texture = ExtResource("6_tol8a")
+
+[node name="Fear2" type="Sprite3D" parent="Rotator" unique_id=1611732162]
+transform = Transform3D(0.9782547, 0.20740733, 0, -0.20740733, 0.9782547, 0, 0, 0, 1, 0.20412767, 1.7427769, 0.014646769)
+visible = false
+pixel_size = 0.003
+texture = ExtResource("5_cxap7")
