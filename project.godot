@@ -42,6 +42,7 @@ enemy_target=""
 player=""
 camera_crew=""
 cat=""
+poacher=""
 
 [gui]
 

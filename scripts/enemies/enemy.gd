@@ -39,14 +39,14 @@ const MAX_ANGER_LEVEL: int = 3
 
 @export_category("Detection")
 ## Groups of enemy targets.
-@export var target_groups : Array[StringName] = []
+@export var target_groups: Array[StringName] = [&"player"]
 ## Whether this enemy creates a separate sensor for Poop bait.
 @export var detects_poop: bool = true
 ## Radius used to detect players and opted-in non-player targets.
 @export_range(0.1, 100.0, 0.1) var character_spotting_distance: float = 6.0
 ## Radius used to detect Poop bait.
 @export_range(0.1, 100.0, 0.1) var poop_spotting_distance: float = 10.0
-@export_range(0.1, 10, 0.1) var poop_wait_time = 5.0
+@export_range(0.1, 10, 0.1) var poop_wait_time: float = 5.0
 
 @export_category("Movement")
 @export_range(0.1, 30.0, 0.1) var movement_speed: float = 3.5
@@ -76,6 +76,18 @@ const MAX_ANGER_LEVEL: int = 3
 @export var _spotting_area: Area3D
 @export var _attack_area: Area3D
 
+@export_category("Visual")
+## Upright sprite used for the idle and walk animations.
+@export var enemy_sprite: AnimatedSprite3D
+## Animation played while the enemy is standing still or acting.
+@export var idle_animation: StringName = &"idle"
+## Animation played while the enemy is moving.
+@export var walk_animation: StringName = &"walk"
+## Minimum horizontal speed required to show the walk animation.
+@export var walk_speed_threshold: float = 0.15
+## Set false if the source art faces left by default.
+@export var sprite_default_faces_right: bool = true
+
 var movement_state: MovementState = MovementState.GUARDING
 var current_target: Node3D
 
@@ -86,12 +98,14 @@ var _patrol_index: int = 0
 var _patrol_direction: int = 1
 var _return_to_guard: bool = true
 var _resume_patrol_after_chase: bool = false
-var _target_queue : Array[Node3D] = []
-var _poop_queue : Array[Poop] = []
+var _target_queue: Array[Node3D] = []
+var _poop_queue: Array[Poop] = []
 
-var _chased_poops : Array[Poop] = []
+var _chased_poops: Array[Poop] = []
 
-var queued_player : PlayerController
+var _facing_left: bool = false
+
+var queued_player: PlayerController
 
 var anger_level : int = 0
 var _cuckoo_destination: Vector3 = Vector3.ZERO
@@ -101,8 +115,8 @@ var _checks_visibility: bool:
 	get:
 		return movement_state != MovementState.CHASING and movement_state != MovementState.ACTING
 
-@export var visibility_check_interval : float = 0.3
-var current_visiblity_time : float
+@export var visibility_check_interval: float = 0.3
+var current_visiblity_time: float
 
 func _add_anger_level():
 	anger_level = min(anger_level + 1, MAX_ANGER_LEVEL)
@@ -125,6 +139,8 @@ func _reset_anger_level():
 		excl_mark.visible = false
 		excl_mark.modulate = Color(1,1,1,1)
 
+
+
 func _ready() -> void:
 	_guard_position = global_position
 	_build_patrol_points()
@@ -143,6 +159,9 @@ func _ready() -> void:
 	for path_pt in _patrol_points:
 		print("Enemy: Patrol point at ", path_pt)
 	current_visiblity_time = visibility_check_interval
+
+	if not Engine.is_editor_hint():
+		_update_enemy_animation()
 
 func _process(delta: float) -> void:
 	if Engine.is_editor_hint():
@@ -171,8 +190,13 @@ func check_visibility() -> void:
 			print("Enemy: Poop ", poop, " is visible")
 			_poop_queue.erase(poop)
 			chase_poop(poop)
+			return
 
 func _valid_target(target) -> bool:
+	if target == null or not is_instance_valid(target):
+		return false
+	if target is PlayerController or target.is_in_group(PLAYER_GROUP):
+		return true
 	for group in target_groups:
 		print("Enemy: Checking if target ", target, " is in group ", group, " ... result: ", target.is_in_group(group))
 		if target.is_in_group(group):
@@ -203,7 +227,6 @@ func _on_spotting_area_entered(target):
 			_target_queue.append(target)
 		return
 	elif movement_state == MovementState.CHASING and current_target is Poop:
-		# Stop chasing poop
 		stop_chasing(true)
 	elif movement_state == MovementState.INVESTIGATING or movement_state == MovementState.WAITING_FOR_CUCKOO:
 		# Stop investigating cuckoo
@@ -242,11 +265,11 @@ func on_poop_exited(target):
 	elif _poop_queue.has(target):
 		_poop_queue.erase(target)
 
-func stop_chasing(queueTarget : bool) -> void:
+func stop_chasing(queueTarget: bool) -> void:
 	if is_instance_valid(current_target):
 		if queueTarget and current_target != null:
 			if current_target is PlayerController:
-				print ("Adding queued player: ", current_target)
+				print("Adding queued player: ", current_target)
 				queued_player = current_target
 			elif current_target is Poop:
 				_poop_queue.append(current_target)
@@ -255,7 +278,6 @@ func stop_chasing(queueTarget : bool) -> void:
 				_target_queue.append(current_target)
 	current_target = null
 	_clear_act_callbacks()
-	#_clear_act_finished_callbacks()
 
 func chase_character(target) -> void:
 	_clear_act_callbacks()
@@ -280,7 +302,7 @@ func chase_poop(target) -> void:
 	on_act.connect(wait_near_poop)
 
 	print("Chasing poop: ", target)
-	
+
 func wait_near_poop(_target: Node3D) -> void:
 	print("Waiting near poop: ", current_target)
 	await get_tree().create_timer(poop_wait_time).timeout
@@ -346,12 +368,25 @@ func can_see(target: Node3D) -> bool:
 		return false
 
 	var space_state := get_world_3d().direct_space_state
-	var from_position := global_position
-	var to_position := target.global_position
-	var query = PhysicsRayQueryParameters3D.create(from_position, to_position, 1)
+	var eye_offset := Vector3.UP * 1.0
+	var from_position := global_position + eye_offset
+	var to_position := target.global_position + eye_offset
+
+	var query := PhysicsRayQueryParameters3D.create(from_position, to_position, 1)
+	query.exclude = [self]
+	query.collide_with_areas = false
+	query.collide_with_bodies = true
+
 	var result := space_state.intersect_ray(query)
-	print("Enemy: Checking visibility from ", from_position, " to ", to_position, " - result: ", str(not result.has("collider") or result.collider == target))
-	return not result.has("collider") or result.collider == target
+	if result.is_empty():
+		return true
+
+	var collider: Object = result.get("collider")
+	if collider == target:
+		return true
+	if collider is Node and target.is_ancestor_of(collider):
+		return true
+	return false
 
 func _remember_patrol_position() -> void:
 	if movement_state == MovementState.PATROLLING and _patrol_points.size() > 1:
@@ -400,6 +435,9 @@ func _physics_process(_delta: float) -> void:
 		_:
 			velocity = Vector3.ZERO
 			move_and_slide()
+
+	_update_enemy_facing()
+	_update_enemy_animation()
 
 func _sync_path_closed_state() -> void:
 	if is_instance_valid(patrol_path) and patrol_path.curve != null:
@@ -457,7 +495,7 @@ func _chase_current_target() -> void:
 		velocity = Vector3.ZERO
 		move_and_slide()
 		movement_state = MovementState.ACTING
-		print("Enemy changed state to ACTING ? " , movement_state == MovementState.ACTING)
+		print("Enemy changed state to ACTING ? ", movement_state == MovementState.ACTING)
 		on_act.emit(current_target)
 
 		return
@@ -487,11 +525,9 @@ func _move_toward(destination: Vector3, stop_distance: float) -> bool:
 	move_and_slide()
 	return _horizontal_distance(global_position, destination) <= stop_distance
 
-
 func _set_navigation_target(destination: Vector3) -> void:
 	if navigation_agent != null and navigation_agent.target_position.distance_to(destination) > 0.1:
 		navigation_agent.target_position = destination
-
 
 func _horizontal_distance(first: Vector3, second: Vector3) -> float:
 	return Vector2(first.x - second.x, first.z - second.z).length()
@@ -504,8 +540,45 @@ func _get_effective_movement_speed() -> float:
 			return movement_speed * 4.0
 		_:
 			return movement_speed
+			
+# --- Presentation -----------------------------------------------------------
 
-func get_repulsed(): 
+func _update_enemy_facing() -> void:
+	if enemy_sprite == null:
+		return
+
+	var face_x := 0.0
+	if absf(velocity.x) > walk_speed_threshold:
+		face_x = velocity.x
+	elif movement_state == MovementState.ACTING and is_instance_valid(current_target):
+		face_x = current_target.global_position.x - global_position.x
+
+	if absf(face_x) <= 0.01:
+		return
+
+	var left := face_x < 0.0
+	if not sprite_default_faces_right:
+		left = not left
+
+	if left == _facing_left:
+		return
+
+	_facing_left = left
+	enemy_sprite.flip_h = _facing_left
+
+func _update_enemy_animation() -> void:
+	if enemy_sprite == null or enemy_sprite.sprite_frames == null:
+		return
+
+	var moving := Vector2(velocity.x, velocity.z).length() > walk_speed_threshold
+	var animation := walk_animation if moving else idle_animation
+
+	if animation == &"" or not enemy_sprite.sprite_frames.has_animation(animation):
+		return
+	if enemy_sprite.animation != animation:
+		enemy_sprite.play(animation)
+
+func get_repulsed():
 	if movement_state == MovementState.CHASING:
 		_reset_anger_level()
 		stop_chasing(true)
@@ -514,14 +587,13 @@ func get_repulsed():
 	_poop_queue.clear()
 
 	# TODO: Play repulsion animation and sound, wait for animation finish
-	 
+
 	detects_poop = false
 	_spotting_area.monitoring = false
 	var closest_point = _find_closest_escape_point()
 	movement_speed = fleeing_speed
 	_set_navigation_target(closest_point)
 	movement_state = MovementState.FLEEING
-	
 
 func _find_closest_escape_point() -> Vector3:
 	var closest_point := Vector3.ZERO

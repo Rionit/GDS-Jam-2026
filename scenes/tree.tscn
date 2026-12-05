@@ -13,13 +13,11 @@
 size = Vector3(0.6311035, 2.5288086, 0.15649414)
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_trunk"]
-height = 1.490332
+height = 2.1694825
 radius = 0.32421875
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_crown"]
-radius = 0.9934459
-
 [node name="Tree" type="Node3D" unique_id=125809201]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
 script = ExtResource("4_generator")
 branch_scene = ExtResource("5_branch")
 leaves_scene = ExtResource("6_leaves")
@@ -105,12 +103,8 @@ collision_layer = 128
 collision_mask = 0
 
 [node name="TrunkShape" type="CollisionShape3D" parent="Rotator/Occluders" unique_id=375691955]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09945649, -0.7048341, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09945649, -0.36525887, -5.9604645e-08)
 shape = SubResource("CylinderShape3D_trunk")
-
-[node name="CrownShape" type="CollisionShape3D" parent="Rotator/Occluders" unique_id=1151862638]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7819141, 0)
-shape = SubResource("SphereShape3D_crown")
 
 [node name="OccluderFade" type="Node" parent="." unique_id=2147260206]
 script = ExtResource("8_occluder")

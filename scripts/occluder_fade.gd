@@ -4,7 +4,7 @@ class_name OccluderFade
 const META_CONTROLLER: StringName = &"occluder_fade_controller"
 
 @export var root: NodePath = NodePath()
-@export var occluded_modulate: Color = Color(1.0, 1.0, 1.0, 0.25)
+@export var occluded_modulate: Color = Color(1.0, 1.0, 1.0, 0.125)
 @export var fade_duration: float = 0.12
 
 var _sprites: Array[SpriteBase3D] = []

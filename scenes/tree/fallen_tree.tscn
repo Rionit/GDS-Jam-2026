@@ -11,10 +11,10 @@
 size = Vector3(1.4638672, 0.68322754, 0.17382813)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_gsyc7"]
-size = Vector3(2.4317017, 2.8690643, 0.17480469)
+size = Vector3(2.4317017, 2.0828476, 0.17480469)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mdxqn"]
-size = Vector3(1.128418, 2.8761597, 0.18261719)
+size = Vector3(1.128418, 1.5348816, 0.18261719)
 
 [node name="FallenTree" type="Node3D" unique_id=1497478950 node_paths=PackedStringArray("log", "branches", "roots")]
 script = ExtResource("1_g2vw8")
@@ -49,7 +49,7 @@ texture = ExtResource("4_gj1e3")
 collision_layer = 129
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Rotator/Branches/Collider" unique_id=382285073]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08895874, 0.4677353, -0.047685802)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08895874, 0.07462692, -0.047685802)
 shape = SubResource("BoxShape3D_gsyc7")
 
 [node name="Roots" type="Sprite3D" parent="Rotator" unique_id=202608149]
@@ -62,7 +62,7 @@ texture = ExtResource("5_rkslg")
 collision_layer = 129
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Rotator/Roots/Collider" unique_id=2045391951]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.064208984, 0.7071228, -0.047685802)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.064208984, 0.036483794, -0.047685802)
 shape = SubResource("BoxShape3D_mdxqn")
 
 [node name="OccluderFade" type="Node" parent="." unique_id=886811476]

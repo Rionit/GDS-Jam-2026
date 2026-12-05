@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://fyvkv4pjmxos" path="res://sprites/bird/bird_mouth.png" id="7_fjrip"]
 [ext_resource type="Texture2D" uid="uid://4xl0an7xibte" path="res://sprites/bird/exclamation_mark.png" id="8_ur7pv"]
 [ext_resource type="Script" uid="uid://j8c4pp8swkgj" path="res://scripts/camera/camera_occlusion_ray.gd" id="9_occlusion"]
+[ext_resource type="Texture2D" uid="uid://b267yc4gqla3x" path="res://sprites/poacher/cage.png" id="11_f1ej7"]
 [ext_resource type="PackedScene" uid="uid://cvld68rvxp33a" path="res://scenes/ingame_ui.tscn" id="13_jej6c"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ofe37"]
@@ -166,6 +167,13 @@ far = 100.0
 script = ExtResource("9_occlusion")
 target = NodePath("..")
 target_offset = Vector3(0, 0, 0)
+
+[node name="Cage" type="Sprite3D" parent="." unique_id=151783898]
+transform = Transform3D(2.1546452, 0, 0, 0, 1.1790068, 0.83700633, 0, -1.8034518, 0.54719305, 0.014129639, 0.53035915, -0.04124192)
+visible = false
+pixel_size = 0.001
+alpha_cut = 2
+texture = ExtResource("11_f1ej7")
 
 [node name="Rotator" type="Node3D" parent="." unique_id=485889691]
 transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0, 0)
