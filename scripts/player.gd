@@ -127,6 +127,10 @@ func _ready() -> void:
 	_update_trap_warning()
 	free_poops = max_poop
 
+	EventBus.max_poops_changed.emit(max_poop)
+	EventBus.poop_changed.emit(free_poops)
+	
+
 func refill_poops():
 	free_poops = max_poop
 
@@ -134,6 +138,7 @@ func refill_poops():
 		if is_instance_valid(poop):
 			poop.queue_free()
 	current_poops.clear()
+	EventBus.poop_changed.emit(free_poops)
 
 func poop_removed_callback(poop: Poop) -> void:
 	current_poops.erase(poop)
@@ -215,7 +220,7 @@ func _try_spawn_poop() -> void:
 	free_poops -= 1
 	can_poop = false
 	_cooldown_on_poop()
-
+	EventBus.poop_changed.emit(free_poops)
 
 func _cooldown_on_poop() -> void:
 	await get_tree().create_timer(poop_cooldown).timeout
