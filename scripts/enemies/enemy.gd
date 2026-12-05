@@ -8,6 +8,8 @@ signal target_in_range(target: Node3D)
 signal on_act(target: Node3D)
 signal on_act_finished(target: Node3D)
 
+signal reset_tween_stopped()
+
 enum MovementState {
 	GUARDING,
 	PATROLLING,
@@ -111,12 +113,17 @@ var anger_level : int = 0
 var _cuckoo_destination: Vector3 = Vector3.ZERO
 var _cuckoo_wait_remaining: float = 0.0
 
+var reset_tween : Tween
+
 var _checks_visibility: bool:
 	get:
 		return movement_state != MovementState.CHASING and movement_state != MovementState.ACTING
 
 @export var visibility_check_interval: float = 0.3
 var current_visiblity_time: float
+
+func stop_reset_tween():
+	reset_tween_stopped.emit()
 
 func _add_anger_level():
 	anger_level = min(anger_level + 1, MAX_ANGER_LEVEL)
@@ -134,12 +141,25 @@ func _add_anger_level():
 		tween.tween_property(excl_marks[i], "modulate", colors[index], 0.5).set_trans(Tween.TRANS_CUBIC)
 
 func _reset_anger_level():
+	if reset_tween and reset_tween.is_valid():
+		reset_tween.kill()
+
+		for excl_mark in excl_marks:
+			excl_mark.visible = true
+			excl_mark.scale = Vector3.ONE
+			excl_mark.modulate = Color(1,1,1,1)
+
+	reset_tween = create_tween().set_parallel(true)
 	anger_level = 0
+
+	for excl_mark in excl_marks:
+		excl_mark.modulate = Color(1,1,1,1)
+		reset_tween.tween_property(excl_mark, "scale", Vector3.ZERO, 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+	reset_tween.finished.connect(stop_reset_tween)
+	await reset_tween_stopped
+
 	for excl_mark in excl_marks:
 		excl_mark.visible = false
-		excl_mark.modulate = Color(1,1,1,1)
-
-
 
 func _ready() -> void:
 	_guard_position = global_position
