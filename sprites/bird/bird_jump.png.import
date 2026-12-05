@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://fyvkv4pjmxos"
-path.s3tc="res://.godot/imported/bird_mouth.png-a59ffbbdf7b3f1416dd4309ac8d28ca4.s3tc.ctex"
+uid="uid://cqt8aagl2iws5"
+path.s3tc="res://.godot/imported/bird_jump.png-ac5ef0bbc38cef9b20e040c3d0bbc837.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://sprites/bird_mouth.png"
-dest_files=["res://.godot/imported/bird_mouth.png-a59ffbbdf7b3f1416dd4309ac8d28ca4.s3tc.ctex"]
+source_file="res://sprites/bird/bird_jump.png"
+dest_files=["res://.godot/imported/bird_jump.png-ac5ef0bbc38cef9b20e040c3d0bbc837.s3tc.ctex"]
 
 [params]
 
