@@ -41,6 +41,7 @@ enabled=PackedStringArray("res://addons/audio_manager_editor/plugin.cfg", "res:/
 enemy_target=""
 player=""
 camera_crew=""
+cat=""
 
 [gui]
 
@@ -106,6 +107,10 @@ poop={
 [layer_names]
 
 3d_physics/layer_8="Occluders"
+
+[navigation]
+
+3d/warnings/navmesh_cell_size_mismatch=false
 
 [physics]
 

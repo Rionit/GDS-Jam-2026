@@ -7,7 +7,10 @@
 [ext_resource type="PackedScene" uid="uid://nfx0l5t5gd5j" path="res://scenes/tree/branch.tscn" id="5_branch"]
 [ext_resource type="PackedScene" path="res://scenes/tree/leaves.tscn" id="6_leaves"]
 [ext_resource type="Script" uid="uid://blytrwqui5syk" path="res://scripts/tree/leaf_position.gd" id="7_leaf"]
-[ext_resource type="Script" uid="uid://cicsj5nvyijwj" path="res://scripts/tree/tree_occluder.gd" id="8_occluder"]
+[ext_resource type="Script" uid="uid://cicsj5nvyijwj" path="res://scripts/occluder_fade.gd" id="8_occluder"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u75mb"]
+size = Vector3(0.6311035, 2.5288086, 0.15649414)
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_trunk"]
 height = 1.490332
@@ -16,19 +19,16 @@ radius = 0.32421875
 [sub_resource type="SphereShape3D" id="SphereShape3D_crown"]
 radius = 0.9934459
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_m26wl"]
-radius = 0.37767497
-
 [node name="Tree" type="Node3D" unique_id=125809201]
 script = ExtResource("4_generator")
 branch_scene = ExtResource("5_branch")
 leaves_scene = ExtResource("6_leaves")
 seed = 572702153
 max_branches = 4
-branch_side_z_offset = 0.025
-branch_z_offset_step = 0.025
-branch_z_jitter = 0.1
-leaves_z_jitter = 0.1
+branch_side_z_offset = 0.075
+branch_z_offset_step = 0.05
+branch_z_jitter = 0.35
+leaves_z_jitter = 0.2
 
 [node name="Rotator" type="Node3D" parent="." unique_id=123804587]
 transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 1.225826, 0)
@@ -49,13 +49,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.114222765, -7.498264e-05, 
 script = ExtResource("3_viusy")
 side = 0
 
-[node name="BranchPosition2" type="Marker3D" parent="Rotator/Trunk/BranchPositions" unique_id=445918516]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18778062, 0.2537353, 0)
-script = ExtResource("3_viusy")
-side = 0
-
 [node name="BranchPosition3" type="Marker3D" parent="Rotator/Trunk/BranchPositions" unique_id=75058593]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.27513766, 0.5094043, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26986837, 0.42773008, 0)
 script = ExtResource("3_viusy")
 
 [node name="BranchPosition4" type="Marker3D" parent="Rotator/Trunk/BranchPositions" unique_id=364475875]
@@ -67,13 +62,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20984101, -0.031615973, 0)
 script = ExtResource("3_viusy")
 side = 1
 
-[node name="BranchPosition6" type="Marker3D" parent="Rotator/Trunk/BranchPositions" unique_id=1734955098]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30093408, 0.2382276, 0)
-script = ExtResource("3_viusy")
-side = 1
-
 [node name="BranchPosition7" type="Marker3D" parent="Rotator/Trunk/BranchPositions" unique_id=2018241059]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34924054, 0.49260116, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35187507, 0.39511907, 0)
 script = ExtResource("3_viusy")
 side = 1
 
@@ -103,10 +93,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54023004, 1.3800663, 0)
 script = ExtResource("7_leaf")
 spawn_chance = 0.5
 
-[node name="Occluders" type="StaticBody3D" parent="Rotator" unique_id=22422567]
+[node name="Collider" type="StaticBody3D" parent="Rotator" unique_id=640934442]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rotator/Collider" unique_id=224115966]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16430664, 0)
+shape = SubResource("BoxShape3D_u75mb")
+
+[node name="Occluders" type="StaticBody3D" parent="Rotator" unique_id=22422568]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0198282, -0.0025381446)
 collision_layer = 128
 collision_mask = 0
-script = ExtResource("8_occluder")
 
 [node name="TrunkShape" type="CollisionShape3D" parent="Rotator/Occluders" unique_id=375691955]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09945649, -0.7048341, 0)
@@ -116,8 +112,7 @@ shape = SubResource("CylinderShape3D_trunk")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7819141, 0)
 shape = SubResource("SphereShape3D_crown")
 
-[node name="Collider" type="StaticBody3D" parent="." unique_id=640934442]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Collider" unique_id=224115966]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07409668, 0.24853516, 0.6437106)
-shape = SubResource("SphereShape3D_m26wl")
+[node name="OccluderFade" type="Node" parent="." unique_id=2147260206]
+script = ExtResource("8_occluder")
+root = NodePath("../Rotator")
+metadata/_custom_type_script = "uid://cicsj5nvyijwj"
