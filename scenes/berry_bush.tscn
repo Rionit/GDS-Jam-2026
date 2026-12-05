@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://kntym1gy3oqm" path="res://scripts/rotator.gd" id="1_2f0f0"]
 [ext_resource type="Script" uid="uid://bsn1v0f2c5d6v" path="res://scripts/berry_bush.gd" id="1_johh4"]
-[ext_resource type="Texture2D" uid="uid://bmxx6n076bkge" path="res://sprites/traps/bush.png" id="2_xykto"]
+[ext_resource type="Texture2D" uid="uid://b8p1neen13tlu" path="res://sprites/environment/bush_with_berries.png" id="3_johh4"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qaqv0"]
 size = Vector3(1, 0.635437, 0.13671875)
@@ -15,14 +15,16 @@ radius = 0.8647461
 script = ExtResource("1_johh4")
 
 [node name="Rotator" type="Node3D" parent="." unique_id=1542169339]
-transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0.39229468, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39229468, 0)
 script = ExtResource("1_2f0f0")
+rotate_in_editor = false
 metadata/_custom_type_script = "uid://kntym1gy3oqm"
 
 [node name="Bush" type="Sprite3D" parent="Rotator" unique_id=824846427]
+unique_name_in_owner = true
 pixel_size = 0.001
 alpha_cut = 2
-texture = ExtResource("2_xykto")
+texture = ExtResource("3_johh4")
 
 [node name="Collider" type="StaticBody3D" parent="Rotator" unique_id=368618157]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.39229468, 0)
