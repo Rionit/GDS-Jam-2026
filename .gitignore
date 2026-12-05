@@ -28,5 +28,8 @@ mono_crash.*.json
 # *.pck
 
 # Godot & GUT documentation
-./docs/godot/*
-./docs/gut/*
+docs/godot/*
+docs/gut/*
+
+# Drawio backup files
+**/*.drawio-bkp*

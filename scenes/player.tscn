@@ -1,0 +1,183 @@
+[gd_scene format=3 uid="uid://djfagpi4wf30r"]
+
+[ext_resource type="Script" uid="uid://b266amk8an5ei" path="res://scripts/player.gd" id="1_qlg0r"]
+[ext_resource type="Script" uid="uid://kntym1gy3oqm" path="res://scripts/rotator.gd" id="2_smehm"]
+[ext_resource type="Texture2D" uid="uid://j0biowg8wxqx" path="res://icon.svg" id="2_tuyoq"]
+[ext_resource type="Texture2D" uid="uid://dacewrjbqwleh" path="res://sprites/bird/bird_idle.png" id="3_fjrip"]
+[ext_resource type="Texture2D" uid="uid://b5eryutm1douj" path="res://sprites/bird/bird_fall.png" id="3_tuyoq"]
+[ext_resource type="Texture2D" uid="uid://cmahlwij5yi5r" path="res://sprites/bird/bird_dead_spritesheet.png" id="3_y4r1p"]
+[ext_resource type="Texture2D" uid="uid://cqt8aagl2iws5" path="res://sprites/bird/bird_jump.png" id="4_smehm"]
+[ext_resource type="Texture2D" uid="uid://bw3cdlixkgpfq" path="res://sprites/bird/bird_move_spritesheet.png" id="5_ur7pv"]
+[ext_resource type="Texture2D" uid="uid://fyvkv4pjmxos" path="res://sprites/bird/bird_mouth.png" id="7_fjrip"]
+[ext_resource type="Texture2D" uid="uid://4xl0an7xibte" path="res://sprites/bird/exclamation_mark.png" id="8_ur7pv"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ofe37"]
+radius = 0.35
+height = 0.8678711
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d2wvv"]
+atlas = ExtResource("3_y4r1p")
+region = Rect2(0, 0, 1265, 653)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3v2ag"]
+atlas = ExtResource("3_y4r1p")
+region = Rect2(1265, 0, 1265, 653)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jej6c"]
+atlas = ExtResource("3_y4r1p")
+region = Rect2(2530, 0, 1265, 653)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fjrip"]
+atlas = ExtResource("5_ur7pv")
+region = Rect2(0, 0, 1044, 778)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smehm"]
+atlas = ExtResource("5_ur7pv")
+region = Rect2(1044, 0, 1044, 778)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ur7pv"]
+atlas = ExtResource("5_ur7pv")
+region = Rect2(2088, 0, 1044, 778)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y4r1p"]
+atlas = ExtResource("5_ur7pv")
+region = Rect2(3132, 0, 1044, 778)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_player"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d2wvv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3v2ag")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jej6c")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_tuyoq")
+}],
+"loop": 0,
+"name": &"fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_fjrip")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_smehm")
+}],
+"loop": 0,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fjrip")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_smehm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ur7pv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y4r1p")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 8.0
+}]
+
+[node name="Player" type="CharacterBody3D" unique_id=752721606 node_paths=PackedStringArray("camera_rig", "sprite", "exclamation_mark")]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_qlg0r")
+camera_rig = NodePath("CameraRig")
+sprite = NodePath("Rotator/CharacterSprite")
+exclamation_mark = NodePath("Rotator/ExclamationMark")
+
+[node name="Collider" type="CollisionShape3D" parent="." unique_id=992260533]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43393555, 0)
+shape = SubResource("CapsuleShape3D_ofe37")
+
+[node name="CameraRig" type="Node3D" parent="." unique_id=347107271]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+top_level = true
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig" unique_id=1008336844]
+transform = Transform3D(1, 0, 0, 0, 0.76604444, 0.6427876, 0, -0.6427876, 0.76604444, 0, 7.7134514, 9.1925335)
+current = true
+fov = 35.0
+
+[node name="Rotator" type="Node3D" parent="." unique_id=485889691]
+script = ExtResource("2_smehm")
+metadata/_custom_type_script = "uid://kntym1gy3oqm"
+
+[node name="CharacterSprite" type="AnimatedSprite3D" parent="Rotator" unique_id=1921476786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3774147, 0)
+pixel_size = 0.001
+alpha_cut = 2
+sprite_frames = SubResource("SpriteFrames_player")
+animation = &"death"
+autoplay = "idle"
+
+[node name="ExclamationMark" type="Sprite3D" parent="Rotator" unique_id=56918576]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.001992464, 0.92347085, 0)
+visible = false
+pixel_size = 0.001
+texture = ExtResource("8_ur7pv")
+
+[node name="BeakLocations" type="Node3D" parent="Rotator" unique_id=761173187]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.025)
+
+[node name="Idle" type="Sprite3D" parent="Rotator/BeakLocations" unique_id=1544341343]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26864243, 0.5791491, 0)
+visible = false
+pixel_size = 0.001
+alpha_cut = 2
+texture = ExtResource("7_fjrip")
+
+[node name="Jump" type="Sprite3D" parent="Rotator/BeakLocations" unique_id=439654137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2820667, 0.71453667, 0)
+visible = false
+pixel_size = 0.001
+alpha_cut = 2
+texture = ExtResource("7_fjrip")
+
+[node name="Fall" type="Sprite3D" parent="Rotator/BeakLocations" unique_id=1510869802]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2522657, 0.6476389, 0)
+visible = false
+pixel_size = 0.001
+alpha_cut = 2
+texture = ExtResource("7_fjrip")
+
+[node name="Walk" type="Sprite3D" parent="Rotator/BeakLocations" unique_id=1871846286]
+transform = Transform3D(0.9047682, 0.4259043, 0, -0.4259043, 0.9047682, 0, 0, 0, 1, 0.36371815, 0.50970876, 0)
+visible = false
+pixel_size = 0.001
+alpha_cut = 2
+texture = ExtResource("7_fjrip")
+
+[node name="HoldPoint" type="Marker3D" parent="Rotator" unique_id=246810121]
+unique_name_in_owner = true
+visible = false
+
+[node name="ItemPreview" type="Sprite3D" parent="Rotator/HoldPoint" unique_id=135792468]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.01)
+pixel_size = 0.001
+alpha_cut = 2
+texture = ExtResource("2_tuyoq")

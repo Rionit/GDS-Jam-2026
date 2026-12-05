@@ -13,6 +13,9 @@ extends Node
 
 ## Emitted when the player dies. [code]player[/code] is the dying player node.
 signal player_died(player: Node)
+## Emitted when any source kills the player. [code]death_type[/code] is the
+## message fragment shown on the death screen (e.g. "don't fall in the trap next time...").
+signal player_killed(death_type: String, source: Node)
 ## Emitted when current or maximum health changes (damage, healing, upgrades).
 signal health_changed(current: int, maximum: int)
 ## Emitted whenever the score changes.
@@ -21,9 +24,6 @@ signal score_changed(score: int)
 signal item_collected(item_id: StringName)
 ## Emitted after a level is completed. [code]level_path[/code] is its resource path.
 signal level_completed(level_path: String)
-## Emitted when the player's head-bob preference changes in Settings.
-## The active player controller applies it immediately.
-signal headbob_setting_changed(enabled: bool)
 
 # Replace or extend the starter signals above for your game, then emit them
 # with: EventBus.score_changed.emit(100)

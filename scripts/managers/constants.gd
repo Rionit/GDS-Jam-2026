@@ -17,6 +17,8 @@ const MAIN_GAME_SCENE: String = "res://scenes/main.tscn"
 const AUDIO_TEST_SCENE: String = "res://scenes/demo_scenes/audio_test.tscn"
 ## Shared pause menu instanced once by [code]GameManager[/code].
 const PAUSE_MENU_SCENE: String = "res://scenes/pause_menu.tscn"
+## Shared death/game-over screen instanced once by [code]GameManager[/code].
+const DEATH_SCREEN_SCENE: String = "res://scenes/death_screen.tscn"
 ## Optional shader warmup/loading scene shown once before [code]MAIN_GAME_SCENE[/code].
 const SHADER_WARMUP_SCENE: String = "res://scenes/shader_warmup.tscn"
 
@@ -31,15 +33,13 @@ const AUDIO_LIBRARY_PATH: String = "res://resources/audio_library.tres"
 const AUDIO_SETTINGS_PATH: String = "user://audio_settings.cfg"
 ## File where the settings panel stores video options.
 const VIDEO_SETTINGS_PATH: String = "user://video_settings.cfg"
-## File where the settings panel stores player preferences such as head bobbing.
-const PLAYER_SETTINGS_PATH: String = "user://player_settings.cfg"
+## File where known/revealed trap instances are stored (persists across crashes/restarts).
+const TRAP_KNOWLEDGE_PATH: String = "user://trap_knowledge.cfg"
 
 # --- Settings defaults ---
 
 ## Linear volume used for every bus when settings are reset.
 const DEFAULT_VOLUME: float = 1.0
-## Head bobbing default on a fresh install.
-const DEFAULT_HEADBOB: bool = true
 ## Fullscreen default on a fresh install.
 const DEFAULT_FULLSCREEN: bool = false
 ## VSync default on a fresh install.

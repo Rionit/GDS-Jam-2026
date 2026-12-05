@@ -10,10 +10,10 @@ config_version=5
 
 [application]
 
-config/name="GEJMR"
+config/name="Kākāpō"
 run/main_scene="res://scenes/main_menu.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="uid://dacewrjbqwleh"
 
 [audio]
 
@@ -34,7 +34,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/audio_manager_editor/plugin.cfg", "res://addons/gut/plugin.cfg")
+enabled=PackedStringArray("res://addons/audio_manager_editor/plugin.cfg", "res://addons/gut/plugin.cfg", "res://addons/tilemap_layer_3d_cpp/plugin.cfg")
 
 [global_group]
 
