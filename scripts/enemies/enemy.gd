@@ -203,8 +203,11 @@ func wait_near_poop(_target: Node3D) -> void:
 
 func attack_target(_target: Node3D) -> void:
 	## Plays attack animation and waits for it to finish
-	print("Attacking target: ", current_target)
-	_target.queue_free() # Placeholder
+	print("Attacking target: ", _target)
+	if _target is PlayerController:
+		GameManager.kill_player("[color=red][wave amp=40 freq=2 connected =1]would avoid hunters[/wave][/color]")
+	else:
+		_target.queue_free() # Placeholder
 
 	await get_tree().create_timer(5.0).timeout
 	on_act_finished.emit(current_target)

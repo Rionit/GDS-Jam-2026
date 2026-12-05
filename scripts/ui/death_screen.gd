@@ -7,7 +7,7 @@ extends CanvasLayer
 
 const DEFAULT_DEATH_TYPE: String = "you are more careful next time..."
 
-@onready var _message_label: Label = %MessageLabel
+@onready var _message_label: RichTextLabel = %MessageLabel
 @onready var _retry_button: Button = %RetryButton
 @onready var _dim: ColorRect = $Dim
 @onready var _panel: PanelContainer = $Panel
@@ -26,8 +26,9 @@ func show_death(death_type: String) -> void:
 	var fragment := death_type.strip_edges()
 	if fragment.is_empty():
 		fragment = DEFAULT_DEATH_TYPE
+	print("fragment: ", fragment)
 	_message_label.text = "Everything will be OK... If you %s" % fragment
-
+	print("Death screen: ", _message_label.text)
 	_prepare_show_visuals()
 	show()
 	_play_show_tween()
