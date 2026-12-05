@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://diacp3wqnbixt"]
+
+[ext_resource type="Script" uid="uid://kntym1gy3oqm" path="res://scripts/rotator.gd" id="1_vplca"]
+[ext_resource type="Texture2D" uid="uid://sox75ty5g7vx" path="res://sprites/trees/tree_1/tree_1.png" id="2_viusy"]
+[ext_resource type="Script" uid="uid://cnm3xq5xmndaw" path="res://scripts/tree/branch_position.gd" id="3_viusy"]
+[ext_resource type="Script" uid="uid://b6a7150cj1rfu" path="res://scripts/tree/tree_generator.gd" id="4_generator"]
+[ext_resource type="PackedScene" uid="uid://nfx0l5t5gd5j" path="res://scenes/tree/branch.tscn" id="5_branch"]
+[ext_resource type="PackedScene" path="res://scenes/tree/leaves.tscn" id="6_leaves"]
+[ext_resource type="Script" uid="uid://blytrwqui5syk" path="res://scripts/tree/leaf_position.gd" id="7_leaf"]
+
+[node name="Tree" type="Node3D" unique_id=125809201]
+script = ExtResource("4_generator")
+branch_scene = ExtResource("5_branch")
+leaves_scene = ExtResource("6_leaves")
+seed = 572702153
+max_branches = 4
+branch_side_z_offset = 0.025
+branch_z_offset_step = 0.025
+branch_z_jitter = 0.1
+leaves_z_jitter = 0.1
+
+[node name="Rotator" type="Node3D" parent="." unique_id=123804587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2697152, 0)
+script = ExtResource("1_vplca")
+rotate_in_editor = false
+metadata/_custom_type_script = "uid://kntym1gy3oqm"
+
+[node name="Generated" type="Node3D" parent="Rotator" unique_id=1823158184]
+
+[node name="Trunk" type="Sprite3D" parent="Rotator" unique_id=767185950]
+pixel_size = 0.001
+alpha_cut = 2
+texture = ExtResource("2_viusy")
+
+[node name="BranchPositions" type="Node3D" parent="Rotator/Trunk" unique_id=783205967]
+
+[node name="BranchPosition" type="Marker3D" parent="Rotator/Trunk/BranchPositions" unique_id=18504637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.114222765, -7.498264e-05, 0)
+script = ExtResource("3_viusy")
+side = 0
+
+[node name="BranchPosition2" type="Marker3D" parent="Rotator/Trunk/BranchPositions" unique_id=445918516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18778062, 0.2537353, 0)
+script = ExtResource("3_viusy")
+side = 0
+
+[node name="BranchPosition3" type="Marker3D" parent="Rotator/Trunk/BranchPositions" unique_id=75058593]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.27513766, 0.5094043, 0)
+script = ExtResource("3_viusy")
+
+[node name="BranchPosition4" type="Marker3D" parent="Rotator/Trunk/BranchPositions" unique_id=364475875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.30964482, 0.8126098, 0)
+script = ExtResource("3_viusy")
+
+[node name="BranchPosition5" type="Marker3D" parent="Rotator/Trunk/BranchPositions" unique_id=1604421498]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20984101, -0.031615973, 0)
+script = ExtResource("3_viusy")
+side = 1
+
+[node name="BranchPosition6" type="Marker3D" parent="Rotator/Trunk/BranchPositions" unique_id=1734955098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30093408, 0.2382276, 0)
+script = ExtResource("3_viusy")
+side = 1
+
+[node name="BranchPosition7" type="Marker3D" parent="Rotator/Trunk/BranchPositions" unique_id=2018241059]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34924054, 0.49260116, 0)
+script = ExtResource("3_viusy")
+side = 1
+
+[node name="BranchPosition8" type="Marker3D" parent="Rotator/Trunk/BranchPositions" unique_id=1828643430]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3105278, 0.7429005, 0)
+script = ExtResource("3_viusy")
+
+[node name="LeavesPositions" type="Node3D" parent="Rotator/Trunk" unique_id=1658884724]
+
+[node name="LeavesPosition" type="Marker3D" parent="Rotator/Trunk/LeavesPositions" unique_id=1897261585]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.67717004, 1.2642246, 0)
+script = ExtResource("7_leaf")
+spawn_chance = 0.5
+
+[node name="LeavesPosition2" type="Marker3D" parent="Rotator/Trunk/LeavesPositions" unique_id=1560561856]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.29777658, 1.4595588, 0)
+script = ExtResource("7_leaf")
+spawn_chance = 0.5
+
+[node name="LeavesPosition3" type="Marker3D" parent="Rotator/Trunk/LeavesPositions" unique_id=1525323229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09104109, 1.4564246, 0)
+script = ExtResource("7_leaf")
+spawn_chance = 0.5
+
+[node name="LeavesPosition4" type="Marker3D" parent="Rotator/Trunk/LeavesPositions" unique_id=1876193900]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54023004, 1.3800663, 0)
+script = ExtResource("7_leaf")
+spawn_chance = 0.5

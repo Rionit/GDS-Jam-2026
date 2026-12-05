@@ -5,6 +5,7 @@ enum State {
 	MENU, ## No gameplay scene is active.
 	PLAYING, ## A gameplay scene is active and the scene tree is running.
 	PAUSED, ## Gameplay is paused and the shared pause menu is visible.
+	GAME_OVER, ## The player died and the death screen is visible.
 }
 
 ## Emitted after [code]state[/code] changes.
@@ -14,17 +15,29 @@ signal state_changed(state: State)
 var state: State = State.MENU
 ## The shared pause menu instance. Do not instance [code]pause_menu.tscn[/code] in game scenes.
 var pause_menu: CanvasLayer
+## The shared death screen instance. Do not instance [code]death_screen.tscn[/code] in game scenes.
+var death_screen: CanvasLayer
 var _mouse_mode_before_pause: int = Input.MOUSE_MODE_VISIBLE
 var _shader_warmup_done: bool = false
 var _pending_game_scene_path: String = ""
+var _current_death_type: String = ""
+## Stable IDs of trap instances the player has already triggered/died to.
+## Stored per-instance (not per trap type) and persisted to disk.
+var _revealed_trap_ids: Dictionary = {}
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	_load_revealed_traps()
 
 	pause_menu = load(Constants.PAUSE_MENU_SCENE).instantiate() as CanvasLayer
 	pause_menu.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(pause_menu)
 	pause_menu.hide()
+
+	death_screen = load(Constants.DEATH_SCREEN_SCENE).instantiate() as CanvasLayer
+	death_screen.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(death_screen)
+	death_screen.hide()
 
 func _unhandled_input(event: InputEvent) -> void:
 	# TODO: REMOVE ME OR USE ME FOR TESTING PURPOSES
@@ -35,6 +48,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 
 	if event.is_action_pressed("ui_cancel"):
+		if state == State.GAME_OVER:
+			return
 		if _hide_visible_overlay():
 			get_viewport().set_input_as_handled()
 			return
@@ -110,6 +125,57 @@ func resume_game() -> void:
 	Input.set_mouse_mode(_mouse_mode_before_pause)
 	_set_state(State.PLAYING)
 
+## Kills the player and shows the game-over screen.
+##
+## [code]death_type[/code] is the message fragment appended to
+## "Everything will be OK... If you ". Any lethal system (trap, enemy, hazard)
+## can call this.
+func kill_player(death_type: String, source: Node = null) -> void:
+	if state == State.GAME_OVER:
+		return
+
+	_current_death_type = death_type
+	_set_state(State.GAME_OVER)
+
+	var player := _resolve_player(source)
+	if player and player.has_method("die"):
+		player.die()
+	else:
+		EventBus.player_died.emit(player)
+
+	EventBus.player_killed.emit(death_type, source)
+
+	# Let the death animation play before freezing/showing the menu.
+	await get_tree().create_timer(1.0).timeout
+	if state != State.GAME_OVER:
+		return
+
+	get_tree().paused = true
+	_mouse_mode_before_pause = Input.get_mouse_mode()
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	if pause_menu:
+		pause_menu.hide()
+	_hide_all_overlays()
+	if death_screen and death_screen.has_method("show_death"):
+		death_screen.show_death(death_type)
+
+## Returns true if this trap instance was revealed in a previous death.
+func is_trap_revealed(trap_id: StringName) -> bool:
+	return _revealed_trap_ids.has(String(trap_id))
+
+## Marks a trap instance as revealed and persists it to disk.
+func mark_trap_revealed(trap_id: StringName) -> void:
+	var key := String(trap_id)
+	if key.is_empty() or _revealed_trap_ids.has(key):
+		return
+	_revealed_trap_ids[key] = true
+	_save_revealed_traps()
+
+## Clears persisted trap knowledge. Useful for a fresh playthrough.
+func clear_revealed_traps() -> void:
+	_revealed_trap_ids.clear()
+	_save_revealed_traps()
+
 ## Quits the game.
 func quit_game() -> void:
 	get_tree().quit()
@@ -135,8 +201,13 @@ func get_state() -> State:
 
 func _prepare_scene_change() -> void:
 	get_tree().paused = false
+	if state == State.PAUSED or state == State.GAME_OVER:
+		Input.set_mouse_mode(_mouse_mode_before_pause)
+	_current_death_type = ""
 	if pause_menu:
 		pause_menu.hide()
+	if death_screen:
+		death_screen.hide()
 	_hide_all_overlays()
 
 func _hide_visible_overlay() -> bool:
@@ -150,6 +221,29 @@ func _hide_all_overlays() -> void:
 	for panel in get_tree().get_nodes_in_group(Constants.OVERLAY_PANEL_GROUP):
 		if panel is Control:
 			panel.hide()
+
+func _resolve_player(source: Node) -> Node:
+	if source and source.is_in_group("player"):
+		return source
+	return get_tree().get_first_node_in_group("player")
+
+func _load_revealed_traps() -> void:
+	_revealed_trap_ids.clear()
+	var config := ConfigFile.new()
+	if config.load(Constants.TRAP_KNOWLEDGE_PATH) != OK:
+		return
+	var ids: Array = config.get_value("traps", "revealed_ids", [])
+	for id in ids:
+		var key := String(id)
+		if not key.is_empty():
+			_revealed_trap_ids[key] = true
+
+func _save_revealed_traps() -> void:
+	var config := ConfigFile.new()
+	config.set_value("traps", "revealed_ids", _revealed_trap_ids.keys())
+	var err := config.save(Constants.TRAP_KNOWLEDGE_PATH)
+	if err != OK:
+		push_warning("GameManager: failed to save trap knowledge (%s)." % err)
 
 func _set_state(next: State) -> void:
 	state = next

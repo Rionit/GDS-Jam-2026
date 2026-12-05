@@ -194,79 +194,69 @@ for WebGL exports where first-use shader compilation can cause stutter.
 
 This warmup is intentionally not used for other scene transitions.
 
-## Optional first-person controller
+## Optional 2.5D player controller
 
-The template ships with a reusable FPS controller copied in from the MSI Game
-Jam 2026 project and decoupled from that game's systems.
+The template ships with a reusable Cult of the Lamb-style controller for 2D
+sprites in a 3D level.
 
 | File | Purpose |
 | --- | --- |
-| `scenes/first_person_player.tscn` | Ready-to-instance `CharacterBody3D` with capsule, camera rig, interaction raycast and crosshair. |
-| `scripts/first_person_player.gd` | `PlayerController` movement, look, jump, head bob and interaction logic. |
-| `sprites/dot.png`, `sprites/dot_hole.png` | Focused / unfocused crosshair textures. |
-| `scenes/fps_demo.tscn` | Small standalone demo with a floor, light and a test interactable. |
-| `scripts/fps_demo_interactable.gd` | Duck-typed demo target used by the demo scene. |
+| `scenes/player.tscn` | Ready-to-instance `CharacterBody3D` with a capsule, upright `AnimatedSprite3D` and fixed-angle follow camera. |
+| `scripts/player.gd` | `PlayerController` movement, jump, sprite animation/flip and camera follow logic. |
 
-Instance `scenes/first_person_player.tscn` in any 3D level. It joins the
-`player` group automatically, so room tone areas and other systems find it
-without extra setup. Mouse capture follows `GameManager`: the cursor is hidden
-while playing and released on pause/menu; the controller does not handle Escape
-itself. The demo scene sets `ignore_game_manager_state = true` so it also works
-when launched directly from the editor with F6.
+Instance `scenes/player.tscn` in any 3D level. It joins the `player` group
+automatically, so room tone areas and other systems find it without extra setup.
+The `SpriteFrames` resource contains the idle, walk, jump, fall and death
+animations; replace those frames without touching the controller script.
 
 ### Required input actions
 
-Add these in **Project Settings → Input Map** (the source jam project used the
-same names):
+The controller uses these actions from **Project Settings → Input Map**:
 
-| Action | Suggested key |
+| Action | Key |
 | --- | --- |
 | `move_left` | A |
 | `move_right` | D |
 | `move_forward` | W |
 | `move_back` | S |
 | `jump` | Space |
-| `run` | Shift |
-| `dash` | Q |
-| `zoom` | Right Mouse Button (optional) |
 
-`interact` (E / left mouse) is already defined. Do not add `escape` or
-`exit_minigame`; those were game-specific and are no longer used. Missing
-movement actions make the controller stand still rather than error, and a
-missing `zoom` action simply disables FOV zoom.
+Missing movement actions make the controller stand still rather than error.
 
 ### Tuning and API
 
-Tune movement in the Inspector: `speed`, `run_multiplier`,
-`ground_acceleration`, `ground_deceleration`, `air_control` and `sprint_ramp`.
-Dash defaults to 15 units/second for 0.75 seconds, traveling in the direction
-the player faces; tune `dash_speed` and `dash_duration` in the Inspector. Player
-controls are locked during a dash, while the pause/menu shortcut, gravity and
-collision handling remain active.
-Jump feel has `jump_force`, `coyote_time` and `jump_buffer_time`. Camera polish
-is under `Head Bob` and `Polish`: `headbob_enabled`, `headbob_frequency`,
-`headbob_vertical`, `headbob_lateral`, `headbob_roll`, `headbob_blend_time`,
-`landing_dip`, `sprint_fov_kick` and `fov_smoothing`.
+WASD moves on the horizontal XZ plane. Tune `speed`, `acceleration`,
+`deceleration` and `air_control` in the Inspector. Jump feel uses
+`jump_velocity`, `gravity_multiplier`, `coyote_time` and `jump_buffer_time`.
 
-The **Settings → Head Bob** checkbox overrides `headbob_enabled` at runtime and
-is saved in `user://player_settings.cfg`. The controller also emits
-`EventBus.headbob_setting_changed(enabled)`, so a fork can drive the toggle
-from its own UI.
+The camera keeps a fixed downward angle (`camera_pitch_degrees`, default 40°)
+and distance (`camera_distance`). `camera_target_offset` sets its look-at point,
+`camera_follow_speed` controls the smooth follow, and `follow_vertical` makes
+the camera track jumps when enabled. The rig is top-level so it never inherits
+the player's rotation.
 
-Public methods: `set_camera_fov()`, `zoom_camera()`, `enable_zoom()`,
-`disable_zoom()`, `show_mouse()` and `check_interactions()`. Set
-`receives_input = false` or `can_move = false` to freeze the player without
-freeing it. For a camera takeover, reparent the exported `camera_pivot`; the
-controller keeps yaw/pitch working from either parent.
+The sprite stays upright in 3D space and is not billboarded. `flip_h` mirrors it
+when moving left or right, while pure vertical movement keeps the last facing.
+Animation names are exported (`idle_animation`, `walk_animation`,
+`jump_animation`, `fall_animation`, `death_animation`) and default to the names
+in `SpriteFrames`.
 
-Interactions are duck-typed: any collider with `interact(player)`,
-`highlight()` and `unhighlight()` is highlighted by the raycast. The controller
-emits `interaction_target_changed(target)` (null when focus is lost),
-`footstep()` and `landed(impact_speed)`. Optional `footstep_tag` / `land_tag`
-exports play tagged SFX through `AudioManager` only when a tag is set.
+The scene has one beak `Sprite3D` per animation under `Rotator/BeakLocations`
+(`Idle`, `Walk`, `Jump`, `Fall`). The controller shows only the beak matching
+the current animation, hides all beaks during death, and mirrors the active beak
+when the player faces left. `get_hold_position()` returns the world position of
+the active beak's bottom center; `get_hold_transform()` also includes the beak's
+rotation, which matters for the slightly tilted walk beak. The
+`Rotator/HoldPoint` marker follows that transform automatically, so parent a
+held item `Sprite3D` to it to make the item follow the beak.
 
-The VHS shader and minigame hooks from the source project are intentionally not
-included. Add your own post-processing or camera-takeover logic in the fork.
+Public methods: `die()` stops movement, plays the death animation once and emits
+`EventBus.player_died`; `snap_camera()` instantly recenters the camera after a
+teleport. Set `can_move = false` to freeze the player without freeing it.
+
+There is no interaction raycast or crosshair. The player body is on collision
+layer 2 and in the `player` group, so item and trap `Area3D` nodes can detect it
+by including layer 2 in their collision mask or by checking the group.
 
 To remove the controller, delete the files listed above and the corresponding
 input actions; nothing else in the template depends on them.
@@ -321,5 +311,5 @@ automatically.
 - [ ] Update `Constants` paths and defaults if you rename scenes, resources, or settings files.
 - [ ] Confirm `Audio Manager Editor` is enabled in **Project Settings → Plugins**.
 - [ ] Wire your UI callbacks to `GameManager.start_game()`, `pause_game()`, `resume_game()`, `back_to_menu()`, `restart_game()`, and `quit_game()`.
-- [ ] If using the FPS controller, add its input actions and check `scenes/fps_demo.tscn`; otherwise delete the controller files listed above.
+- [ ] If using the 2.5D player controller, add its input actions and replace the placeholder `SpriteFrames` frames; otherwise delete the controller files listed above.
 - [ ] Test: menu → Play, `Esc` pause/resume, Settings sliders, `F10`, Back to Menu and volume persistence after restarting the project.
