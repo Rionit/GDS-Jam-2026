@@ -11,7 +11,8 @@
 [ext_resource type="Texture2D" uid="uid://bw3cdlixkgpfq" path="res://sprites/bird/bird_move_spritesheet.png" id="5_ur7pv"]
 [ext_resource type="Texture2D" uid="uid://fyvkv4pjmxos" path="res://sprites/bird/bird_mouth.png" id="7_fjrip"]
 [ext_resource type="Texture2D" uid="uid://4xl0an7xibte" path="res://sprites/bird/exclamation_mark.png" id="8_ur7pv"]
-[ext_resource type="Script" path="res://scripts/camera/camera_occlusion_ray.gd" id="9_occlusion"]
+[ext_resource type="Script" uid="uid://j8c4pp8swkgj" path="res://scripts/camera/camera_occlusion_ray.gd" id="9_occlusion"]
+[ext_resource type="PackedScene" uid="uid://cvld68rvxp33a" path="res://scenes/ingame_ui.tscn" id="13_jej6c"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ofe37"]
 radius = 0.35
@@ -192,3 +193,7 @@ texture = ExtResource("2_tuyoq")
 
 [node name="PoopSpawn" type="Marker3D" parent="." unique_id=311562449]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05111237, 0.12040055)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=890176594]
+
+[node name="IngameUI" parent="CanvasLayer" unique_id=1030875066 instance=ExtResource("13_jej6c")]
