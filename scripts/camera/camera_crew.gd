@@ -37,6 +37,14 @@ func chase_character(target) -> void:
 		_orbit_retry_remaining = 0.0
 	super.chase_character(target)
 
+func get_cucked(player: PlayerController) -> void:
+	if is_instance_valid(player):
+		if movement_state == MovementState.PATROLLING or movement_state == MovementState.GUARDING \
+		or movement_state == MovementState.INVESTIGATING or movement_state == MovementState.WAITING_FOR_CUCKOO:
+			if movement_state == MovementState.PATROLLING:
+				super._remember_patrol_position()
+			_cuckoo_destination = player.global_position
+			movement_state = MovementState.INVESTIGATING
 
 func _physics_process(delta: float) -> void:
 	if not Engine.is_editor_hint() and movement_state == MovementState.CHASING and current_target is PlayerController:

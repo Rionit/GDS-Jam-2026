@@ -11,21 +11,21 @@ height = 1.2
 radius = 3.5
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_dmeuh"]
-radius = 1.0
+radius = 0.25
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_repulsion"]
 radius = 3.0
 
-[node name="CameraCrew" type="CharacterBody3D" unique_id=307987959 node_paths=PackedStringArray("sprite", "repulsion_area", "navigation_agent", "_spotting_area", "_attack_area")]
+[node name="CameraCrew" type="CharacterBody3D" unique_id=307987959 node_paths=PackedStringArray("sprite", "repulsion_area", "navigation_agent", "_spotting_area", "_attack_area") groups=["camera_crew"]]
 collision_layer = 2
 script = ExtResource("1_56dco")
-orbit_pause_duration = null
 sprite = NodePath("Sprite3D")
 repulsion_area = NodePath("RepulsionArea")
 patrol_path_open = false
 target_groups = Array[StringName]([&"player"])
 character_spotting_distance = 10.0
 poop_spotting_distance = 6.0
+cuckoo_wait_time = null
 poop_stop_distance = 0.1
 navigation_agent = NodePath("NavigationAgent3D")
 _spotting_area = NodePath("SpottingArea")

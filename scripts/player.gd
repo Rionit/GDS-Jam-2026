@@ -69,6 +69,15 @@ enum BeakState { NONE, IDLE, WALK, JUMP, FALL }
 ## When false, the camera stays at the player's ground height during jumps.
 @export var follow_vertical: bool = false
 
+@export_category("Sound feature")
+@export var cuckoo_vfx_spawn : Marker3D
+@export var cuckoo_scene : PackedScene
+@export_range(0.1, 30.0, 0.1) var cuckoo_radius : float = 2.0
+@export var cuckoo_area : Area3D
+@export var can_cuckoo : bool = true
+@export_range(0.1, 10.0, 0.1) var cuckoo_cooldown : float = 2.0
+@export var cuckoo_targets : Array[StringName]
+
 @export_category("Animation")
 ## Animation played while standing still on the floor.
 @export var idle_animation: StringName = &"idle"
@@ -114,7 +123,6 @@ var _trap_warning_sources: Dictionary = {}
 var _trap_warning_tween: Tween
 var _trap_warning_hide_tween: Tween
 
-
 func _ready() -> void:
 	_cache_beaks()
 	_update_beak_facing()
@@ -126,6 +134,15 @@ func _ready() -> void:
 	_set_trap_warning_visible(false)
 	_update_trap_warning()
 	free_poops = max_poop
+
+	if cuckoo_area != null:
+		var collision_shape := cuckoo_area.get_node_or_null("CollisionShape3D") as CollisionShape3D
+		if collision_shape != null and collision_shape.shape is SphereShape3D:
+			var sphere := collision_shape.shape as SphereShape3D
+			sphere.radius = maxf(cuckoo_radius, 0.1)
+			print("Sphere radius: ", sphere.radius)
+	cuckoo_area.body_entered.connect(_on_cuckoo_area_body_entered)
+
 
 	EventBus.max_poops_changed.emit(max_poop)
 	EventBus.poop_changed.emit(free_poops)
@@ -173,6 +190,7 @@ func _physics_process(delta: float) -> void:
 		return
 
 	_try_spawn_poop()
+	_try_cuckoo()
 
 	var input := _read_move_input()
 	_update_jump_timers(delta)
@@ -186,6 +204,17 @@ func _physics_process(delta: float) -> void:
 	_update_facing(input)
 	_update_animation()
 	_update_camera(delta)
+
+func _try_cuckoo() -> void:
+	if not InputMap.has_action(&"cuckoo") or not Input.is_action_just_pressed(&"cuckoo") or not can_cuckoo:
+		return
+	_play_cuckoo()
+	can_cuckoo = false
+	await _cuckoo_cooldown()
+
+func _cuckoo_cooldown() -> void:
+	await get_tree().create_timer(cuckoo_cooldown).timeout
+	can_cuckoo = true
 
 
 func _try_spawn_poop() -> void:
@@ -660,3 +689,50 @@ func _apply_beak_facing(beak: Sprite3D, facing_left: bool) -> void:
 		mirror * origin.basis * mirror,
 		Vector3(-origin.origin.x, origin.origin.y, origin.origin.z)
 	)
+
+func _play_cuckoo() -> void:
+	print("Cuckooing")
+	cuckoo_area.monitoring = true
+	_cuckoo_animation()
+	await get_tree().create_timer(.1).timeout
+	cuckoo_area.monitoring = false
+
+func _cuckoo_animation() -> void:
+	var cuckoo_vfx = cuckoo_scene.instantiate() as MeshInstance3D
+	# TODO: Change to cuckoo sound, add fart to poop if you so desire
+	AudioManager.play_sfx("fart")
+	get_tree().current_scene.add_child(cuckoo_vfx)
+	cuckoo_vfx.global_transform.origin = cuckoo_vfx_spawn.global_transform.origin
+
+	var cuckoo_mesh = cuckoo_vfx.mesh as TorusMesh
+
+	cuckoo_mesh.inner_radius = 0.2
+	cuckoo_mesh.outer_radius = 0.3
+	#reset the material's alpha:
+	cuckoo_mesh.material.set("albedo_color", Color(1, 1, 1, 1))
+
+	var tween = create_tween()
+	tween.set_parallel(true)
+	tween.tween_property(cuckoo_mesh, "inner_radius", cuckoo_radius, 1.25).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
+	tween.tween_property(cuckoo_mesh, "outer_radius", cuckoo_radius + 0.1, 1.25).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
+	tween.tween_property(cuckoo_mesh.material, "albedo_color:a", 0.0, 1.25).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_IN)
+	await tween.finished
+	print("Cuckooing finished")
+	cuckoo_vfx.visible = false
+	cuckoo_vfx.queue_free()
+
+func is_cuckoo_target(enemy: Enemy) -> bool:
+	if enemy == null or cuckoo_targets.is_empty():
+		return false
+	for target in cuckoo_targets:
+		if enemy.is_in_group(target):
+			return true
+	return false
+
+func _on_cuckoo_area_body_entered(body: Node3D) -> void:
+	print("Player: Cuckoo found body ", body.name, "... is enemy? " , body is Enemy)
+	if body is Enemy:
+		print("Player: Cuckoo found enemy ", body.name, "... is cuckoo target? " , is_cuckoo_target(body))
+	if body is Enemy and is_cuckoo_target(body):
+		print("Player: Cucking enemy", body.name)
+		(body as Enemy).get_cucked(self)
