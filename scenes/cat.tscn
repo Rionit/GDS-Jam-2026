@@ -59,7 +59,7 @@ animations = [{
 "speed": 8.0
 }]
 
-[node name="Enemy" type="CharacterBody3D" unique_id=307987959 node_paths=PackedStringArray("navigation_agent", "_spotting_area", "_attack_area") groups=["cat"]]
+[node name="Cat" type="CharacterBody3D" unique_id=307987959 node_paths=PackedStringArray("navigation_agent", "_spotting_area", "_attack_area", "enemy_sprite") groups=["cat"]]
 collision_layer = 2
 script = ExtResource("1_myi5k")
 patrol_path_open = false
@@ -69,6 +69,7 @@ poop_spotting_distance = 6.0
 navigation_agent = NodePath("NavigationAgent3D")
 _spotting_area = NodePath("SpottingArea")
 _attack_area = NodePath("AttackArea")
+enemy_sprite = NodePath("Rotator/CharacterSprite")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1854010179]
 path_desired_distance = 0.25
@@ -103,7 +104,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3774147, 0)
 pixel_size = 0.001
 alpha_cut = 2
 sprite_frames = SubResource("SpriteFrames_sjxxq")
-animation = &"walk"
+animation = &"idle"
 autoplay = "idle"
-frame = 3
-frame_progress = 0.36894265

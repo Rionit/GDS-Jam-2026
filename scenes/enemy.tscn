@@ -1,17 +1,57 @@
 [gd_scene format=3 uid="uid://l8ph4hahhouk"]
 
 [ext_resource type="Script" uid="uid://2rdxsmk5lgot" path="res://scripts/enemies/enemy.gd" id="1_7p1mj"]
+[ext_resource type="Script" uid="uid://kntym1gy3oqm" path="res://scripts/rotator.gd" id="2_rotator"]
+[ext_resource type="Texture2D" uid="uid://bjunpbmyhjq0o" path="res://sprites/cat/cat_idle.png" id="3_cat_idle"]
+[ext_resource type="Texture2D" uid="uid://cp70n4e7ejhsv" path="res://sprites/cat/cat_walk.png" id="4_cat_walk"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_enemy"]
 radius = 0.3
 height = 1.2
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_enemy"]
-radius = 0.3
-height = 1.2
+[sub_resource type="AtlasTexture" id="AtlasTexture_cat_walk_0"]
+atlas = ExtResource("4_cat_walk")
+region = Rect2(0, 0, 1871, 1278)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_enemy"]
-albedo_color = Color(0.7, 0.08, 0.06, 1)
+[sub_resource type="AtlasTexture" id="AtlasTexture_cat_walk_1"]
+atlas = ExtResource("4_cat_walk")
+region = Rect2(1871, 0, 1871, 1278)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cat_walk_2"]
+atlas = ExtResource("4_cat_walk")
+region = Rect2(3742, 0, 1871, 1278)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cat_walk_3"]
+atlas = ExtResource("4_cat_walk")
+region = Rect2(5613, 0, 1872, 1278)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cat"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_cat_idle")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cat_walk_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cat_walk_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cat_walk_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cat_walk_3")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 8.0
+}]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_d8lsv"]
 radius = 3.5
@@ -19,7 +59,7 @@ radius = 3.5
 [sub_resource type="SphereShape3D" id="SphereShape3D_dmeuh"]
 radius = 1.0
 
-[node name="Enemy" type="CharacterBody3D" unique_id=307987959 node_paths=PackedStringArray("navigation_agent", "_spotting_area", "_attack_area")]
+[node name="Enemy" type="CharacterBody3D" unique_id=307987959 node_paths=PackedStringArray("navigation_agent", "_spotting_area", "_attack_area", "enemy_sprite")]
 collision_layer = 2
 script = ExtResource("1_7p1mj")
 patrol_path_open = false
@@ -29,6 +69,7 @@ poop_spotting_distance = 6.0
 navigation_agent = NodePath("NavigationAgent3D")
 _spotting_area = NodePath("SpottingArea")
 _attack_area = NodePath("AttackArea")
+enemy_sprite = NodePath("Rotator/CharacterSprite")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1854010179]
 path_desired_distance = 0.25
@@ -38,10 +79,18 @@ target_desired_distance = 0.25
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 shape = SubResource("CapsuleShape3D_enemy")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1657338064]
-transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0.6, 0)
-mesh = SubResource("CapsuleMesh_enemy")
-surface_material_override/0 = SubResource("StandardMaterial3D_enemy")
+[node name="Rotator" type="Node3D" parent="." unique_id=485889692]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0, 0)
+script = ExtResource("2_rotator")
+metadata/_custom_type_script = "uid://kntym1gy3oqm"
+
+[node name="CharacterSprite" type="AnimatedSprite3D" parent="Rotator" unique_id=1921476787]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.64, 0)
+pixel_size = 0.001
+alpha_cut = 2
+sprite_frames = SubResource("SpriteFrames_cat")
+animation = &"idle"
+autoplay = "idle"
 
 [node name="SpottingArea" type="Area3D" parent="." unique_id=327944155]
 collision_layer = 4

@@ -61,6 +61,18 @@ const POOP_DETECTION_AREA_NAME: StringName = &"PoopDetectionArea"
 @export var _spotting_area: Area3D
 @export var _attack_area: Area3D
 
+@export_category("Visual")
+## Upright sprite used for the idle and walk animations.
+@export var enemy_sprite: AnimatedSprite3D
+## Animation played while the enemy is standing still or acting.
+@export var idle_animation: StringName = &"idle"
+## Animation played while the enemy is moving.
+@export var walk_animation: StringName = &"walk"
+## Minimum horizontal speed required to show the walk animation.
+@export var walk_speed_threshold: float = 0.15
+## Set false if the source art faces left by default.
+@export var sprite_default_faces_right: bool = true
+
 var movement_state: MovementState = MovementState.GUARDING
 var current_target: Node3D
 
@@ -75,6 +87,8 @@ var _target_queue : Array[Node3D] = []
 var _poop_queue : Array[Poop] = []
 
 var _chased_poops : Array[Poop] = []
+
+var _facing_left: bool = false
 
 var queued_player : PlayerController
 
@@ -106,6 +120,9 @@ func _ready() -> void:
 	for path_pt in _patrol_points:
 		print("Enemy: Patrol point at ", path_pt)
 	current_visiblity_time = visibility_check_interval
+
+	if not Engine.is_editor_hint():
+		_update_enemy_animation()
 
 func _process(delta: float) -> void:
 	if Engine.is_editor_hint():
@@ -341,6 +358,9 @@ func _physics_process(_delta: float) -> void:
 			velocity = Vector3.ZERO
 			move_and_slide()
 
+	_update_enemy_facing()
+	_update_enemy_animation()
+
 func _sync_path_closed_state() -> void:
 	if is_instance_valid(patrol_path) and patrol_path.curve != null:
 		patrol_path.curve.closed = not patrol_path_open
@@ -434,6 +454,46 @@ func _set_navigation_target(destination: Vector3) -> void:
 
 func _horizontal_distance(first: Vector3, second: Vector3) -> float:
 	return Vector2(first.x - second.x, first.z - second.z).length()
+
+
+# --- Presentation -----------------------------------------------------------
+
+func _update_enemy_facing() -> void:
+	if enemy_sprite == null:
+		return
+
+	var face_x := 0.0
+	if absf(velocity.x) > walk_speed_threshold:
+		face_x = velocity.x
+	elif movement_state == MovementState.ACTING and is_instance_valid(current_target):
+		face_x = current_target.global_position.x - global_position.x
+
+	if absf(face_x) <= 0.01:
+		return
+
+	var left := face_x < 0.0
+	if not sprite_default_faces_right:
+		left = not left
+
+	if left == _facing_left:
+		return
+
+	_facing_left = left
+	enemy_sprite.flip_h = _facing_left
+
+
+func _update_enemy_animation() -> void:
+	if enemy_sprite == null or enemy_sprite.sprite_frames == null:
+		return
+
+	var moving := Vector2(velocity.x, velocity.z).length() > walk_speed_threshold
+	var animation := walk_animation if moving else idle_animation
+
+	if animation == &"" or not enemy_sprite.sprite_frames.has_animation(animation):
+		return
+	if enemy_sprite.animation != animation:
+		enemy_sprite.play(animation)
+
 
 func get_repulsed(): 
 	if movement_state == MovementState.CHASING:
