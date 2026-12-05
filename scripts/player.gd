@@ -34,6 +34,8 @@ enum BeakState { NONE, IDLE, WALK, JUMP, FALL }
 @export var sprite: AnimatedSprite3D
 ## Sprite used for warning player about nearby trap.
 @export var exclamation_mark: Sprite3D
+## Cage sprite for capturing by poacher.
+@onready var cage: Sprite3D = $Cage
 
 @export_category("Movement")
 ## Freeze input and movement for cutscenes or respawns without freeing the player.
@@ -129,6 +131,9 @@ func _ready() -> void:
 
 	EventBus.max_poops_changed.emit(max_poop)
 	EventBus.poop_changed.emit(free_poops)
+	
+	if cage != null:
+		cage.visible = false
 	
 
 func refill_poops():
@@ -226,12 +231,14 @@ func _cooldown_on_poop() -> void:
 	await get_tree().create_timer(poop_cooldown).timeout
 	can_poop = true
 
+func set_cage_visible():
+	cage.visible = true
 
 ## Stops movement and plays the death animation. Safe to call more than once.
 func die() -> void:
 	if is_dead:
 		return
-
+		
 	is_dead = true
 	velocity = Vector3.ZERO
 	_update_animation()
