@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://nfx0l5t5gd5j"]
+
+[ext_resource type="Texture2D" uid="uid://64wemfpbmtm1" path="res://sprites/trees/tree_1/branch_1.png" id="1_sf4ov"]
+[ext_resource type="Script" uid="uid://blytrwqui5syk" path="res://scripts/tree/leaf_position.gd" id="2_leaf"]
+
+[node name="Branch" type="Node3D" unique_id=348813266]
+
+[node name="BranchSprite" type="Sprite3D" parent="." unique_id=1899655302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35437393, 0.2722364, 0)
+pixel_size = 0.001
+alpha_cut = 2
+texture = ExtResource("1_sf4ov")
+
+[node name="LeavesPosition" type="Marker3D" parent="BranchSprite" unique_id=2084295953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.30985695, 0.12928817, 0)
+script = ExtResource("2_leaf")
+spawn_chance = 0.5
+
+[node name="LeavesPosition2" type="Marker3D" parent="BranchSprite" unique_id=1851042931]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06995952, 0.292633, 0)
+script = ExtResource("2_leaf")
+spawn_chance = 0.5
+
+[node name="LeavesPosition3" type="Marker3D" parent="BranchSprite" unique_id=1371286563]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15656078, 0.36174673, 0)
+script = ExtResource("2_leaf")
+spawn_chance = 0.5
+
+[node name="LeavesPosition4" type="Marker3D" parent="BranchSprite" unique_id=124657607]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3229884, 0.2986259, 0)
+script = ExtResource("2_leaf")
+spawn_chance = 0.5
+
+[node name="LeavesPosition5" type="Marker3D" parent="BranchSprite" unique_id=1905816513]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.40087783, 0.08902946, 0)
+script = ExtResource("2_leaf")
+spawn_chance = 0.5
