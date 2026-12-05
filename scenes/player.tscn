@@ -57,6 +57,33 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_jej6c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d2wvv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3v2ag")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jej6c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d2wvv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3v2ag")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jej6c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d2wvv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3v2ag")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jej6c")
 }],
 "loop": 0,
 "name": &"death",
@@ -126,6 +153,8 @@ top_level = true
 transform = Transform3D(1, 0, 0, 0, 0.76604444, 0.6427876, 0, -0.6427876, 0.76604444, 0, 7.7134514, 9.1925335)
 current = true
 fov = 35.0
+near = 1.0
+far = 100.0
 script = ExtResource("9_occlusion")
 target = NodePath("..")
 target_offset = Vector3(0, 0, 0)
@@ -142,6 +171,8 @@ alpha_cut = 2
 sprite_frames = SubResource("SpriteFrames_player")
 animation = &"death"
 autoplay = "idle"
+frame = 11
+frame_progress = 1.0
 
 [node name="ExclamationMark" type="Sprite3D" parent="Rotator" unique_id=56918576]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.001992464, 0.92347085, 0)

@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://bqprqloi4ogup"]
+
+[ext_resource type="Script" uid="uid://kntym1gy3oqm" path="res://scripts/rotator.gd" id="1_2f0f0"]
+[ext_resource type="Script" uid="uid://bsn1v0f2c5d6v" path="res://scripts/berry_bush.gd" id="1_johh4"]
+[ext_resource type="Texture2D" uid="uid://b8p1neen13tlu" path="res://sprites/environment/bush_with_berries.png" id="3_johh4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qaqv0"]
+size = Vector3(1, 0.635437, 0.13671875)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_gsyc7"]
+height = 1.0043945
+radius = 0.8647461
+
+[node name="BerryBush" type="Node3D" unique_id=998236040]
+script = ExtResource("1_johh4")
+
+[node name="Rotator" type="Node3D" parent="." unique_id=1542169339]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39229468, 0)
+script = ExtResource("1_2f0f0")
+rotate_in_editor = false
+metadata/_custom_type_script = "uid://kntym1gy3oqm"
+
+[node name="Bush" type="Sprite3D" parent="Rotator" unique_id=824846427]
+unique_name_in_owner = true
+pixel_size = 0.001
+alpha_cut = 2
+texture = ExtResource("3_johh4")
+
+[node name="Collider" type="StaticBody3D" parent="Rotator" unique_id=368618157]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.39229468, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rotator/Collider" unique_id=1690977615]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32846066, 1.4901161e-08)
+shape = SubResource("BoxShape3D_qaqv0")
+
+[node name="InteractArea" type="Area3D" parent="." unique_id=1988731360]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractArea" unique_id=198663128]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49780273, 0)
+shape = SubResource("CylinderShape3D_gsyc7")
+
+[connection signal="body_entered" from="InteractArea" to="." method="_on_interact_area_body_entered"]
+[connection signal="body_exited" from="InteractArea" to="." method="_on_interact_area_body_exited"]

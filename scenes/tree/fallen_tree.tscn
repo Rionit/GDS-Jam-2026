@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://c0ui42onxdpsd" path="res://sprites/environment/log.png" id="3_gj1e3"]
 [ext_resource type="Texture2D" uid="uid://clivcca4jjrvo" path="res://sprites/environment/log_branches.png" id="4_gj1e3"]
 [ext_resource type="Texture2D" uid="uid://xampjcgw2um5" path="res://sprites/environment/log_roots.png" id="5_rkslg"]
+[ext_resource type="Script" uid="uid://cicsj5nvyijwj" path="res://scripts/occluder_fade.gd" id="6_kkcm7"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qaqv0"]
 size = Vector3(1.4638672, 0.68322754, 0.17382813)
@@ -32,6 +33,7 @@ alpha_cut = 2
 texture = ExtResource("3_gj1e3")
 
 [node name="Collision" type="StaticBody3D" parent="Rotator/Log" unique_id=98382438]
+collision_layer = 129
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Rotator/Log/Collision" unique_id=1096883881]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1227417, 0)
@@ -44,6 +46,7 @@ alpha_cut = 2
 texture = ExtResource("4_gj1e3")
 
 [node name="Collider" type="StaticBody3D" parent="Rotator/Branches" unique_id=732121955]
+collision_layer = 129
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Rotator/Branches/Collider" unique_id=382285073]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08895874, 0.4677353, -0.047685802)
@@ -56,7 +59,13 @@ alpha_cut = 2
 texture = ExtResource("5_rkslg")
 
 [node name="Collider" type="StaticBody3D" parent="Rotator/Roots" unique_id=788330574]
+collision_layer = 129
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Rotator/Roots/Collider" unique_id=2045391951]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.064208984, 0.7071228, -0.047685802)
 shape = SubResource("BoxShape3D_mdxqn")
+
+[node name="OccluderFade" type="Node" parent="." unique_id=886811476]
+script = ExtResource("6_kkcm7")
+root = NodePath("../Rotator")
+metadata/_custom_type_script = "uid://cicsj5nvyijwj"
