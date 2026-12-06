@@ -102,7 +102,8 @@ enum BeakState { NONE, IDLE, WALK, JUMP, FALL }
 @export var max_poop : int = 3
 @export var poop_cooldown : float = 1.0
 @export var poop_spawn_point : Marker3D
-
+## Set to 0 or higher to override starting poop count; -1 uses max_poop.
+@export var override_start_poop : int = -1
 
 var current_poops : Array[Poop] = []
 var free_poops : int
@@ -146,7 +147,8 @@ func _ready() -> void:
 	_update_trap_warning()
 	if question_mark != null:
 		question_mark.visible = false
-	free_poops = max_poop
+
+	_apply_starting_poops()
 
 	if cuckoo_area != null:
 		var collision_shape := cuckoo_area.get_node_or_null("CollisionShape3D") as CollisionShape3D
@@ -154,17 +156,27 @@ func _ready() -> void:
 			var sphere := collision_shape.shape as SphereShape3D
 			sphere.radius = maxf(cuckoo_radius, 0.1)
 			print("Sphere radius: ", sphere.radius)
-	cuckoo_area.body_entered.connect(_on_cuckoo_area_body_entered)
-
+	if cuckoo_area != null:
+		cuckoo_area.body_entered.connect(_on_cuckoo_area_body_entered)
 
 	EventBus.max_poops_changed.emit(max_poop)
 	EventBus.poop_changed.emit(free_poops)
-	
+
 	if cage != null:
 		cage.visible = false
-	
 
-func refill_poops():
+func _apply_starting_poops() -> void:
+	var start_poops := max_poop
+	if override_start_poop >= 0:
+		start_poops = mini(override_start_poop, max_poop)
+	free_poops = maxi(start_poops, 0)
+
+func set_starting_poops(count: int) -> void:
+	override_start_poop = count
+	_apply_starting_poops()
+	EventBus.poop_changed.emit(free_poops)
+
+func refill_poops() -> void:
 	free_poops = max_poop
 
 	for poop in current_poops:
@@ -278,7 +290,7 @@ func set_cage_visible():
 func die() -> void:
 	if is_dead:
 		return
-		
+
 	is_dead = true
 	velocity = Vector3.ZERO
 	_update_animation()
@@ -470,7 +482,6 @@ func _move(input: Vector2, delta: float) -> void:
 
 	velocity.x = move_toward(velocity.x, target_velocity.x, rate * delta)
 	velocity.z = move_toward(velocity.z, target_velocity.z, rate * delta)
-	
 
 
 # --- Presentation -----------------------------------------------------------
@@ -531,7 +542,6 @@ func _play_animation(animation: StringName) -> void:
 
 	if sprite.animation != animation:
 		sprite.play(animation)
-		
 
 
 # --- Beaks / held item -------------------------------------------------------
@@ -649,13 +659,11 @@ func _set_trap_warning_visible(visible_value: bool) -> void:
 	if exclamation_mark.visible and _trap_warning_tween and _trap_warning_tween.is_running():
 		return
 	if exclamation_mark.visible and _trap_warning_hide_tween == null:
-		# Already shown; don't restart the pop-in.
 		if _trap_warning_tween == null:
 			_start_trap_warning_loop()
 		return
 
 	_show_trap_warning()
-	
 
 
 func _show_trap_warning() -> void:

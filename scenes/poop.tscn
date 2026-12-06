@@ -16,6 +16,7 @@ radius = 3.0
 collision_layer = 4
 collision_mask = 2
 script = ExtResource("1_634gh")
+duration = 20.0
 metadata/_custom_type_script = "uid://d1vyf14i0yrne"
 
 [node name="Range" type="CollisionShape3D" parent="." unique_id=1155495265]
