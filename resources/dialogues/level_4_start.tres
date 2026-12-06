@@ -5,17 +5,17 @@
 
 [sub_resource type="Resource" id="Resource_bahl2"]
 script = ExtResource("1_xg3u6")
-text = "A kākāpō has many enemies. Sometimes they even block his way."
+text = "A [shake][color=#8fed39]kākāpō[/color][/shake] has many enemies. Sometimes they even block his way."
 metadata/_custom_type_script = "uid://dconrhkxmexch"
 
 [sub_resource type="Resource" id="Resource_2pukq"]
 script = ExtResource("1_xg3u6")
-text = "However, our brave little bird has a plan of himself. He uses his special [shake]\"diversionary maneuver\"[/shake]."
+text = "However, our brave little bird has a plan of himself. He uses his special [shake][color=#8fed39]diversionary maneuver[/color][/shake]."
 metadata/_custom_type_script = "uid://dconrhkxmexch"
 
 [sub_resource type="Resource" id="Resource_np2pn"]
 script = ExtResource("1_xg3u6")
-text = "After eating red berries, he produces a natural fertilizer that attracts other animals! 
+text = "After eating [shake][color=#8fed39]red berries[/color][/shake], he produces a natural fertilizer that attracts other animals! [color=#BDBDBD](Q button)[/color]
 "
 metadata/_custom_type_script = "uid://dconrhkxmexch"
 
