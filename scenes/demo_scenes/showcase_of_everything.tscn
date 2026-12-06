@@ -44,7 +44,7 @@ size = Vector3(7.0322266, 1, 7.4019775)
 [sub_resource type="Curve3D" id="Curve3D_0l0mq"]
 closed = true
 _data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 6.547435, 0, -1.1275434, 0, 0, 0, 0, 0, 0, 2.1129155, -4.7683716e-07, 4.5893774, 0, 0, 0, 0, 0, 0, -3.1729817, 0, 4.4002237, 0, 0, 0, 0, 0, 0, 2.1690478, 0, 2.5496635),
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 11.66791, 0, 0.9454994, 0, 0, 0, 0, 0, 0, 14.509062, -4.7683716e-07, 2.5542803, 0, 0, 0, 0, 0, 0, -2.9883595, 0, 2.5163603, 0, 0, 0, 0, 0, 0, -7.48217, -4.7683716e-07, 2.712593),
 "tilts": PackedFloat32Array(0, 0, 0, 0)
 }
 point_count = 4
@@ -174,6 +174,7 @@ transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 6.4459395, 0.060152292, 17.29
 
 [node name="NormalBush" parent="NavigationRegion3D" unique_id=1537702825 instance=ExtResource("15_vhbbu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.7177567, 0.015186906, 9.3208065)
+flip_h_chance = 0.3
 
 [node name="BushTrap" parent="NavigationRegion3D" unique_id=1226719528 instance=ExtResource("16_teqvb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.304568, 0.013738364, 9.471628)

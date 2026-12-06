@@ -54,7 +54,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if Time.get_ticks_msec() / 1000.0 < _input_lockout_until:
 		return
-	if event.is_action_pressed(skip_action, false) and (_paused_tree or get_tree().paused):
+	if (event.is_action_pressed(skip_action) or event.is_action_pressed("left_click")) and (_paused_tree or get_tree().paused):
 		get_viewport().set_input_as_handled()
 		if _waiting_for_input:
 			_waiting_for_input = false

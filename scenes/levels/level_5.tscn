@@ -1372,6 +1372,11 @@ texture = ExtResource("27_lolfx")
 
 [node name="Graphics" parent="." unique_id=1622395327 instance=ExtResource("28_004to")]
 
+[node name="DirectionalLight3D" parent="Graphics" index="1" unique_id=1434334524]
+light_energy = 1.845
+shadow_opacity = 0.95
+
 [editable path="WaterFallKillZone"]
 [editable path="FallKillZone"]
 [editable path="FinishLine"]
+[editable path="Graphics"]
