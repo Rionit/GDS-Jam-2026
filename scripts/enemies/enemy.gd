@@ -79,6 +79,7 @@ const MAX_ANGER_LEVEL: int = 3
 @export var _attack_area: Area3D
 
 @export_category("Visual")
+@export var flips : bool = true
 ## Upright sprite used for the idle and walk animations.
 @export var enemy_sprite: AnimatedSprite3D
 ## Animation played while the enemy is standing still or acting.
@@ -590,7 +591,7 @@ func _get_effective_movement_speed() -> float:
 # --- Presentation -----------------------------------------------------------
 
 func _update_enemy_facing() -> void:
-	if enemy_sprite == null:
+	if enemy_sprite == null or not flips:
 		return
 
 	var face_x := 0.0

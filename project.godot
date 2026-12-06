@@ -43,6 +43,7 @@ player=""
 camera_crew=""
 cat=""
 poacher=""
+snake=""
 
 [gui]
 

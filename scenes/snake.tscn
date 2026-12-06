@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://d1rw6ddw5v5rx"]
+
+[ext_resource type="Script" uid="uid://b16cdegrp24df" path="res://scripts/enemies/snake.gd" id="1_1p8c4"]
+[ext_resource type="Script" uid="uid://kntym1gy3oqm" path="res://scripts/rotator.gd" id="2_oj63r"]
+[ext_resource type="Texture2D" uid="uid://bpyvnt6uie4ai" path="res://sprites/snake/snake_sprite_1.png" id="3_1p8c4"]
+[ext_resource type="Texture2D" uid="uid://c42hx44txkj7m" path="res://sprites/snake/snake_sprite_2.png" id="4_oj63r"]
+[ext_resource type="Texture2D" uid="uid://4xl0an7xibte" path="res://sprites/bird/exclamation_mark.png" id="5_uotcb"]
+[ext_resource type="Texture2D" uid="uid://duhsm4w8vk23n" path="res://sprites/bird/question_mark.png" id="6_21w4a"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_enemy"]
+radius = 0.3
+height = 1.0013672
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_d8lsv"]
+radius = 3.5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_dmeuh"]
+radius = 1.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sjxxq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_1p8c4")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_oj63r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_1p8c4")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 4.0
+}]
+
+[node name="Snake" type="CharacterBody3D" unique_id=1162126943 node_paths=PackedStringArray("navigation_agent", "excl_marks", "_spotting_area", "_attack_area", "enemy_sprite") groups=["snake"]]
+collision_layer = 2
+script = ExtResource("1_1p8c4")
+patrol_path_open = false
+character_spotting_distance = 10.0
+poop_spotting_distance = 6.0
+navigation_agent = NodePath("NavigationAgent3D")
+excl_marks = [NodePath("Rotator/Anger1"), NodePath("Rotator/Anger2"), NodePath("Rotator/Anger3")]
+colors = Array[Color]([Color(1, 1, 1, 1), Color(1, 0.54901963, 0.54901963, 1), Color(1, 0, 0, 1)])
+_spotting_area = NodePath("SpottingArea")
+_attack_area = NodePath("AttackArea")
+enemy_sprite = NodePath("Rotator/CharacterSprite")
+metadata/_custom_type_script = "uid://b16cdegrp24df"
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1854010179]
+path_desired_distance = 0.25
+target_desired_distance = 0.25
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=683987076]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5006836, 0)
+shape = SubResource("CapsuleShape3D_enemy")
+
+[node name="SpottingArea" type="Area3D" parent="." unique_id=327944155]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SpottingArea" unique_id=1973823141]
+shape = SubResource("SphereShape3D_d8lsv")
+
+[node name="AttackArea" type="Area3D" parent="." unique_id=30308524]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AttackArea" unique_id=931111348]
+shape = SubResource("SphereShape3D_dmeuh")
+debug_color = Color(0.72, 0, 0.13200004, 1)
+
+[node name="Rotator" type="Node3D" parent="." unique_id=1654393384]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0.23418489, 0)
+script = ExtResource("2_oj63r")
+metadata/_custom_type_script = "uid://kntym1gy3oqm"
+
+[node name="CharacterSprite" type="AnimatedSprite3D" parent="Rotator" unique_id=2023408215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.015210152, 0.1726463, 0.082735494)
+pixel_size = 0.001
+alpha_cut = 2
+sprite_frames = SubResource("SpriteFrames_sjxxq")
+animation = &"walk"
+autoplay = "idle"
+frame_progress = 0.42263404
+
+[node name="Anger1" type="Sprite3D" parent="Rotator" unique_id=808409624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3719597, 1.3950961, 0.52933156)
+visible = false
+modulate = Color(1, 0.54901963, 0.54901963, 1)
+pixel_size = 0.003
+texture = ExtResource("5_uotcb")
+
+[node name="Anger2" type="Sprite3D" parent="Rotator" unique_id=1348853551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1309048, 1.3950961, 0.52933156)
+visible = false
+modulate = Color(1, 0.54901963, 0.54901963, 1)
+pixel_size = 0.003
+texture = ExtResource("5_uotcb")
+
+[node name="Anger3" type="Sprite3D" parent="Rotator" unique_id=1942558703]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62714565, 1.3950961, 0.52933156)
+visible = false
+modulate = Color(1, 0.54901963, 0.54901963, 1)
+pixel_size = 0.003
+texture = ExtResource("5_uotcb")
+
+[node name="Fear" type="Sprite3D" parent="Rotator" unique_id=16993405]
+transform = Transform3D(0.95488393, -0.29697934, 0, 0.29697934, 0.95488393, 0, 0, 0, 1, -0.2546357, 1.6984665, -0.010935798)
+visible = false
+pixel_size = 0.003
+texture = ExtResource("6_21w4a")
+
+[node name="Fear2" type="Sprite3D" parent="Rotator" unique_id=1611732162]
+transform = Transform3D(0.9782547, 0.20740733, 0, -0.20740733, 0.9782547, 0, 0, 0, 1, 0.20412767, 1.7427769, 0.014646769)
+visible = false
+pixel_size = 0.003
+texture = ExtResource("5_uotcb")
