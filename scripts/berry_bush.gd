@@ -20,7 +20,7 @@ func _on_max_poops_changed(new_max: int):
 	max_poops = new_max
 
 func _on_poop_changed(poop_count: int):
-	if poop_count < max_poops:
+	if poop_count < max_poops and bush:
 		bush.texture = BUSH_WITH_BERRIES
 
 func _on_interact_area_body_entered(body: Node3D) -> void:
