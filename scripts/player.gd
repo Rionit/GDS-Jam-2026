@@ -102,6 +102,7 @@ enum BeakState { NONE, IDLE, WALK, JUMP, FALL }
 var can_poop : bool = true
 var current_poops : Array[Poop] = []
 var free_poops : int
+var held_berry: BeakBerryItem = null
 
 ## True after [method die] is called. The controller stops accepting movement.
 var is_dead: bool = false
@@ -128,6 +129,7 @@ var _trap_warning_hide_tween: Tween
 func _ready() -> void:
 	_cache_beaks()
 	_update_beak_facing()
+	clear_beak_item()
 
 	add_to_group("player")
 	_configure_camera()
@@ -509,6 +511,54 @@ func _play_animation(animation: StringName) -> void:
 
 
 # --- Beaks / held item -------------------------------------------------------
+
+func has_beak_berry() -> bool:
+	return is_instance_valid(held_berry)
+
+
+func give_beak_berry(berry_scene: PackedScene) -> bool:
+	if has_beak_berry() or _hold_point == null:
+		return false
+
+	var berry: BeakBerryItem
+	if berry_scene != null:
+		var inst := berry_scene.instantiate()
+		berry = inst as BeakBerryItem
+		if berry == null:
+			inst.free()
+			return false
+	else:
+		berry = BeakBerryItem.new()
+		var s := Sprite3D.new()
+		s.name = "Sprite3D"
+		s.texture = preload("res://icon.svg")
+		s.pixel_size = 0.002
+		s.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		berry.add_child(s)
+		berry.sprite = s
+
+	_hold_point.add_child(berry)
+	berry.position = Vector3.ZERO
+	berry.consumed.connect(_on_held_berry_consumed, CONNECT_ONE_SHOT)
+	held_berry = berry
+	_update_hold_point()
+	return true
+
+
+func consume_beak_berry() -> void:
+	if has_beak_berry():
+		held_berry.consume()
+
+func clear_beak_item() -> void:
+	if has_beak_berry():
+		held_berry.queue_free()
+	held_berry = null
+	if _hold_point != null:
+		for child in _hold_point.get_children():
+			child.queue_free()
+
+func _on_held_berry_consumed() -> void:
+	held_berry = null
 
 func _cache_beaks() -> void:
 	_beaks.clear()

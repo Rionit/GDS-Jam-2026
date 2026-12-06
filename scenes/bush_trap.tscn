@@ -21,6 +21,7 @@ death_type = "don't mess with the bush next time..."
 hidden_texture = ExtResource("2_bush")
 revealed_texture = ExtResource("3_ferret")
 defused_texture = ExtResource("2_bush")
+defuse_item_group = &"ferret_defuse_item"
 
 [node name="Rotator" parent="." index="0" unique_id=1828165465]
 transform = Transform3D(1.25, 0, 0, 0, 1.0825317, 0.625, 0, -0.625, 1.0825317, 0, 0.20286837, 0)
