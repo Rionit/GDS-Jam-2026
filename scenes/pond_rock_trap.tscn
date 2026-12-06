@@ -12,7 +12,7 @@ radius = 0.59814453
 height = 0.9259766
 radius = 1.5322266
 
-[node name="PondRock" type="Node3D" unique_id=1140301179 node_paths=PackedStringArray("sprite", "kill_area", "defuse_area")]
+[node name="PondRockTrap" type="Node3D" unique_id=1140301179 node_paths=PackedStringArray("sprite", "kill_area", "defuse_area")]
 script = ExtResource("1_j1hv4")
 death_type = "don't trust any stone next time..."
 hidden_texture = ExtResource("1_p4tmc")
