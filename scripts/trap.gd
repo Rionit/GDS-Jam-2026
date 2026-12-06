@@ -45,6 +45,7 @@ var is_defused: bool = false
 var is_revealed: bool = false
 var _triggered: bool = false
 var _warning_bodies: Dictionary = {}
+var _players_in_defuse_zone: Dictionary = {}
 
 
 func _ready() -> void:
@@ -57,6 +58,49 @@ func _ready() -> void:
 	_refresh_visual()
 	_refresh_areas()
 	call_deferred("_sync_warning_overlaps")
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if is_defused or _players_in_defuse_zone.is_empty():
+		return
+	if not _is_interact_pressed(event):
+		return
+
+	for id in _players_in_defuse_zone.keys():
+		var player: Node = _players_in_defuse_zone[id]
+		if player == null or not is_instance_valid(player):
+			continue
+		var item := _find_player_defuse_item(player)
+		if item != null:
+			if player.has_method("consume_beak_berry"):
+				player.call("consume_beak_berry")
+			elif item.has_method("consume"):
+				item.call("consume")
+			elif item is Node:
+				item.queue_free()
+			defuse(item)
+			return
+
+
+func _is_interact_pressed(event: InputEvent) -> bool:
+	if event.is_action_pressed(&"interact"):
+		return true
+	return false
+
+func _find_player_defuse_item(player: Node) -> Node:
+	if "held_berry" in player and player.held_berry is Node and is_instance_valid(player.held_berry):
+		if can_defuse_with(player.held_berry):
+			return player.held_berry
+
+	var hold_point := player.get_node_or_null("%HoldPoint")
+	if hold_point == null:
+		hold_point = player.find_child("HoldPoint", true, false)
+	if hold_point != null:
+		for child in hold_point.get_children():
+			if child is Node and can_defuse_with(child):
+				return child
+
+	return null
 
 
 func trigger(victim: Node) -> void:
@@ -82,6 +126,7 @@ func defuse(by: Node = null) -> void:
 	if is_defused:
 		return
 	is_defused = true
+	_players_in_defuse_zone.clear()
 	_refresh_visual()
 	_refresh_areas()
 	trap_defused.emit(self, by)
@@ -130,16 +175,27 @@ func _on_kill_area_body_entered(body: Node3D) -> void:
 
 
 func _on_defuse_area_body_entered(body: Node3D) -> void:
+	_set_player_in_defuse_zone(body, true)
 	_update_warning_for_body(body, true)
-	_try_defuse(body)
 
 
 func _on_defuse_area_body_exited(body: Node3D) -> void:
+	_set_player_in_defuse_zone(body, false)
 	_update_warning_for_body(body, false)
 
 
 func _on_defuse_area_area_entered(area: Area3D) -> void:
 	_try_defuse(area)
+
+
+func _set_player_in_defuse_zone(body: Node, entered: bool) -> void:
+	if body == null or not body.is_in_group("player"):
+		return
+	var id := body.get_instance_id()
+	if entered:
+		_players_in_defuse_zone[id] = body
+	else:
+		_players_in_defuse_zone.erase(id)
 
 
 func _try_defuse(node: Node) -> void:
@@ -179,6 +235,7 @@ func _sync_warning_overlaps() -> void:
 	if defuse_area == null or is_defused:
 		return
 	for body in defuse_area.get_overlapping_bodies():
+		_set_player_in_defuse_zone(body, true)
 		_update_warning_for_body(body, true)
 
 
