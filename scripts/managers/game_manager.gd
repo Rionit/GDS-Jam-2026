@@ -32,6 +32,8 @@ var _current_death_type: String = ""
 ## Stable IDs of trap instances the player has already triggered/died to.
 ## Stored per-instance (not per trap type) and persisted to disk.
 var _revealed_trap_ids: Dictionary = {}
+var level_load_counts: Dictionary = {}
+var last_death_type: StringName = StringName("")
 
 var escape_locations : Array[Vector3] = []
 
@@ -168,7 +170,7 @@ func resume_game() -> void:
 		_set_state(State.PLAYING)
 
 ## Kills the player and shows the game-over screen.
-func kill_player(death_type: String, source: Node = null) -> void:
+func kill_player(death_message: String, death_type: StringName, source: Node = null) -> void:
 	if state == State.GAME_OVER or state == State.LEVEL_COMPLETE:
 		return
 
@@ -185,7 +187,8 @@ func kill_player(death_type: String, source: Node = null) -> void:
 	else:
 		EventBus.player_died.emit(player)
 
-	EventBus.player_killed.emit(death_type, source)
+	EventBus.player_killed.emit(death_message, source)
+	record_death(death_type)
 
 	await get_tree().create_timer(1.0).timeout
 	if state != State.GAME_OVER:
@@ -245,6 +248,17 @@ func consume_pending_game_scene_path() -> String:
 	var path := _pending_game_scene_path
 	_pending_game_scene_path = ""
 	return path
+
+func record_death(death_type: StringName) -> void:
+	last_death_type = death_type
+
+func record_level_load(level_key: StringName) -> int:
+	var count: int = int(level_load_counts.get(level_key, 0)) + 1
+	level_load_counts[level_key] = count
+	return count
+
+func get_level_load_count(level_key: StringName) -> int:
+	return int(level_load_counts.get(level_key, 0))
 
 func _should_run_shader_warmup(target_path: String) -> bool:
 	return not _shader_warmup_done \

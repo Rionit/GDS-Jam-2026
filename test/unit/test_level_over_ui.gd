@@ -77,9 +77,9 @@ func test_kill_player_increments_death_count_only_once() -> void:
 	GameManager.deaths_this_run = 2
 	GameManager._set_state(GameManager.State.PLAYING)
 
-	GameManager.kill_player("unit test")
+	GameManager.kill_player("unit test", "test")
 	assert_eq(GameManager.deaths_this_run, 3)
-	GameManager.kill_player("duplicate call")
+	GameManager.kill_player("duplicate call", "dup")
 	assert_eq(GameManager.deaths_this_run, 3)
 
 	await get_tree().create_timer(1.1, true).timeout

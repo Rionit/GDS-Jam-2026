@@ -15,8 +15,9 @@ signal trap_defused(trap: Trap, by: Node)
 @export_group("Identity")
 ## Optional stable per-instance ID. Leave empty to auto-generate from scene/path.
 @export var trap_id: StringName = &""
+@export var death_type: StringName = &""
 ## Message fragment appended to "Everything will be OK... If you ".
-@export_multiline var death_type: String = "don't fall in the trap next time..."
+@export_multiline var death_message: String = "don't fall in the trap next time..."
 
 @export_group("Visuals")
 ## Sprite shown before this trap instance has ever killed the player.
@@ -119,7 +120,7 @@ func trigger(victim: Node) -> void:
 
 ## Hook for trap-specific kill behavior. Default: kill immediately via GameManager.
 func _on_triggered(victim: Node) -> void:
-	GameManager.kill_player(death_type, victim)
+	GameManager.kill_player(death_message, death_type, victim)
 
 
 func defuse(by: Node = null) -> void:

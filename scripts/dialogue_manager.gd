@@ -1,6 +1,7 @@
 extends CanvasLayer
 
 signal monologue_finished
+signal dialogue_finished(dialogue_id: StringName)
 signal _advance_requested
 
 @export var line_delay: float = 1.5
@@ -16,7 +17,12 @@ signal _advance_requested
 @onready var background_box: TextureRect = %BackgroundBox
 @onready var speaker: TextureRect = %Speaker
 
+var played_dialogues: Dictionary = {}
+
+var _queue: Array[DialogueData] = []
+var _current_dialogue: DialogueData = null
 var _is_playing: bool = false
+var _is_processing_queue: bool = false
 var _is_paused_by_menu: bool = false
 var _paused_tree: bool = false
 var _play_token: int = 0
@@ -56,7 +62,52 @@ func _unhandled_input(event: InputEvent) -> void:
 		else:
 			_skip_typewriter = true
 
-func play_monologue(lines: Array[MonologueLine], freeze_game: bool = false, delay_override: float = -1.0) -> void:
+func add_dialogue_to_queue(dialogue: DialogueData) -> void:
+	if dialogue == null:
+		return
+	if dialogue.play_once and has_played_dialogue(dialogue.dialogue_id):
+		return
+	_queue.append(dialogue)
+	if not _is_processing_queue:
+		_process_queue()
+
+func clear_queue() -> void:
+	_queue.clear()
+
+func has_played_dialogue(dialogue_id: StringName) -> bool:
+	if dialogue_id == &"":
+		return false
+	return bool(played_dialogues.get(dialogue_id, false))
+
+func mark_dialogue_played(dialogue_id: StringName, played: bool = true) -> void:
+	if dialogue_id == &"":
+		return
+	played_dialogues[dialogue_id] = played
+
+func _process_queue() -> void:
+	_is_processing_queue = true
+	while not _queue.is_empty():
+		var next_dialogue: DialogueData = _queue.pop_front()
+		if next_dialogue == null:
+			continue
+		if next_dialogue.play_once and has_played_dialogue(next_dialogue.dialogue_id):
+			continue
+		_current_dialogue = next_dialogue
+		await play_monologue(
+			next_dialogue.lines,
+			next_dialogue.freeze_game,
+			next_dialogue.delay_override,
+			next_dialogue.dialogue_id
+		)
+		_current_dialogue = null
+	_is_processing_queue = false
+
+func play_monologue(
+	lines: Array[MonologueLine],
+	freeze_game: bool = false,
+	delay_override: float = -1.0,
+	dialogue_id: StringName = &""
+) -> void:
 	_play_token += 1
 	var token := _play_token
 
@@ -66,7 +117,7 @@ func play_monologue(lines: Array[MonologueLine], freeze_game: bool = false, dela
 	_skip_typewriter = false
 
 	if lines.is_empty():
-		await _finish_monologue(token, false)
+		await _finish_monologue(token, false, dialogue_id, true)
 		return
 
 	_is_playing = true
@@ -141,14 +192,19 @@ func play_monologue(lines: Array[MonologueLine], freeze_game: bool = false, dela
 			if token != _play_token:
 				return
 
-	await _finish_monologue(token, false)
+	await _finish_monologue(token, false, dialogue_id, true)
 
-func stop_dialogue() -> void:
-	stop_monologue()
+func stop_dialogue(clear_queued: bool = false) -> void:
+	if clear_queued:
+		clear_queue()
+	stop_monologue(false, clear_queued)
 
-func stop_monologue(immediate: bool = false) -> void:
+func stop_monologue(immediate: bool = false, clear_queued: bool = false) -> void:
+	if clear_queued:
+		clear_queue()
+	_current_dialogue = null
 	_play_token += 1
-	_finish_monologue(_play_token, immediate)
+	_finish_monologue(_play_token, immediate, &"", false)
 
 func is_playing() -> bool:
 	return _is_playing
@@ -159,6 +215,8 @@ func _connect_game_events() -> void:
 		if gm:
 			if gm.has_signal("state_changed") and not gm.state_changed.is_connected(_on_game_state_changed):
 				gm.state_changed.connect(_on_game_state_changed)
+			if gm.has_signal("level_completed") and not gm.level_completed.is_connected(_on_level_completed):
+				gm.level_completed.connect(_on_level_completed)
 			_on_game_state_changed(gm.get("state"))
 
 	if Engine.has_singleton("EventBus") or has_node("/root/EventBus"):
@@ -168,17 +226,22 @@ func _connect_game_events() -> void:
 				eb.player_died.connect(_on_player_death.unbind(1))
 			if eb.has_signal("player_killed") and not eb.player_killed.is_connected(_on_player_death):
 				eb.player_killed.connect(_on_player_death.unbind(2))
+			if eb.has_signal("level_completed") and not eb.level_completed.is_connected(_on_level_completed):
+				eb.level_completed.connect(_on_level_completed)
 
 func _on_game_state_changed(new_state: Variant) -> void:
 	var gm := get_node_or_null("/root/GameManager")
 	if gm and "State" in gm:
-		if new_state == gm.State.GAME_OVER:
-			stop_monologue(true)
+		if new_state == gm.State.GAME_OVER or ("LEVEL_COMPLETE" in gm.State and new_state == gm.State.LEVEL_COMPLETE):
+			stop_monologue(true, true)
 			return
 	_refresh_pause_state()
 
 func _on_player_death() -> void:
-	stop_monologue(true)
+	stop_monologue(true, true)
+
+func _on_level_completed(_level) -> void:
+	stop_monologue(true, true)
 
 func _is_menu_pausing() -> bool:
 	var gm := get_node_or_null("/root/GameManager")
@@ -249,7 +312,12 @@ func _tween_show(token: int) -> void:
 	if token != _play_token:
 		return
 
-func _finish_monologue(token: int, immediate: bool = false) -> void:
+func _finish_monologue(
+	token: int,
+	immediate: bool = false,
+	dialogue_id: StringName = &"",
+	completed_naturally: bool = false
+) -> void:
 	if token != _play_token:
 		return
 	_is_playing = false
@@ -287,6 +355,11 @@ func _finish_monologue(token: int, immediate: bool = false) -> void:
 	_set_layer_alpha(0.0)
 	_reset_visuals_to_hidden()
 	hide()
+
+	if completed_naturally and dialogue_id != &"":
+		mark_dialogue_played(dialogue_id, true)
+		dialogue_finished.emit(dialogue_id)
+
 	monologue_finished.emit()
 
 func _reset_visuals_to_hidden() -> void:

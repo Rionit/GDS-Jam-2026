@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://c0ou5piubx0ql"]
+
+[ext_resource type="Script" uid="uid://dconrhkxmexch" path="res://scripts/monologue_line.gd" id="1_63aq7"]
+[ext_resource type="Script" uid="uid://hnyoy4rqksvp" path="res://scripts/dialogue_data.gd" id="2_vn8yb"]
+
+[sub_resource type="Resource" id="Resource_bahl2"]
+script = ExtResource("1_63aq7")
+text = "Here, in the ancient forests of New Zealand, we can spot one of the most extraordinary birds on Earth."
+metadata/_custom_type_script = "uid://dconrhkxmexch"
+
+[sub_resource type="Resource" id="Resource_np2pn"]
+script = ExtResource("1_63aq7")
+text = "This is the [shake][color=#8fed39]kākāpō[/color][/shake], sometimes known as the owl-parrot."
+metadata/_custom_type_script = "uid://dconrhkxmexch"
+
+[sub_resource type="Resource" id="Resource_v6ha0"]
+script = ExtResource("1_63aq7")
+text = "Unlike any other parrot, it has abandoned the skies entirely."
+metadata/_custom_type_script = "uid://dconrhkxmexch"
+
+[sub_resource type="Resource" id="Resource_gmpev"]
+script = ExtResource("1_63aq7")
+text = "[shake]Heavy, flightless[/shake] and draped in the [color=#8fed39]shade of its surroundings[/color], it moves with its almost commical [shake]waddle[/shake], jumping over obstacles."
+metadata/_custom_type_script = "uid://dconrhkxmexch"
+
+[resource]
+script = ExtResource("2_vn8yb")
+dialogue_id = &"level_1_start"
+lines = Array[ExtResource("1_63aq7")]([SubResource("Resource_bahl2"), SubResource("Resource_np2pn"), SubResource("Resource_v6ha0"), SubResource("Resource_gmpev")])
+freeze_game = true
+play_once = true
+metadata/_custom_type_script = "uid://hnyoy4rqksvp"

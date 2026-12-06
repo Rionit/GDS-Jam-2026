@@ -6,7 +6,7 @@
 
 [node name="WaterFallKillZone" type="Node3D" unique_id=1870466519 node_paths=PackedStringArray("kill_area")]
 script = ExtResource("1_05iln")
-death_type = "don't fall in the deep water next time..."
+death_message = "don't fall in the deep water next time..."
 kill_area = NodePath("KillArea")
 
 [node name="KillArea" type="Area3D" parent="." unique_id=427736522]

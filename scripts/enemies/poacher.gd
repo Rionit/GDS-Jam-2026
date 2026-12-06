@@ -15,7 +15,7 @@ func attack_target(_target: Node3D) -> void:
 		var player := _target as PlayerController
 		player.set_cage_visible()
 		_play_captured_animation()
-		GameManager.kill_player("[color=red][wave amp=40 freq=2 connected =1]would avoid hunters[/wave][/color]")
+		GameManager.kill_player(death_message, death_type, self)
 	else:
 		_target.queue_free() # Placeholder
 
