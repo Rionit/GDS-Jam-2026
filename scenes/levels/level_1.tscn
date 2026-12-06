@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://tb8jsrrbkens"]
 
+[ext_resource type="PackedScene" uid="uid://dxhwlok7hkaan" path="res://scenes/fall_killzone.tscn" id="2_qxy0u"]
 [ext_resource type="TileSet" uid="uid://b3gom5fhs3lkv" path="res://resources/ground_tileset.res" id="3_k0eno"]
 [ext_resource type="Texture2D" uid="uid://bfvbewkj2d63l" path="res://sprites/ground_tileset.png" id="4_wsb4q"]
 [ext_resource type="PackedScene" uid="uid://bms567wa6bkrm" path="res://scenes/tree/fallen_tree.tscn" id="6_sk5k4"]
@@ -8,7 +9,6 @@
 [ext_resource type="PackedScene" uid="uid://kokiyg1fljhx" path="res://scenes/normal_bush.tscn" id="9_qxy0u"]
 [ext_resource type="PackedScene" uid="uid://cb4pywpdevq1r" path="res://scenes/finish_line.tscn" id="11_dnkej"]
 [ext_resource type="PackedScene" uid="uid://djfagpi4wf30r" path="res://scenes/player.tscn" id="11_excbq"]
-[ext_resource type="PackedScene" uid="uid://di51xut5816e8" path="res://scenes/water_fall_killzone.tscn" id="11_iav0o"]
 [ext_resource type="PackedScene" uid="uid://ccgcmutl7o053" path="res://scenes/big_bush.tscn" id="12_iav0o"]
 [ext_resource type="Script" uid="uid://baqsq4ftn8iav" path="res://scripts/managers/level_data.gd" id="15_pb76t"]
 
@@ -26,8 +26,8 @@ sky = SubResource("Sky_8mfl5")
 ambient_light_source = 3
 glow_enabled = true
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_dnkej"]
-size = Vector3(36.544678, 1, 57.17285)
+[sub_resource type="BoxShape3D" id="BoxShape3D_excbq"]
+size = Vector3(22.390625, 1, 36.54077)
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_qaqv0"]
 geometry_parsed_geometry_type = 1
@@ -93,12 +93,15 @@ shadow_enabled = true
 [node name="Player" parent="." unique_id=752721606 instance=ExtResource("11_excbq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.47766912, 0, 2.9527903)
 
-[node name="WaterFallKillZone" parent="." unique_id=1870466519 instance=ExtResource("11_iav0o")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9667773, 0)
+[node name="FallKillZone" parent="." unique_id=1870466519 instance=ExtResource("2_qxy0u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.679794e-05, 0)
 
-[node name="CollisionShape3D" parent="WaterFallKillZone/KillArea" parent_id_path=PackedInt32Array(1870466519, 427736522) index="0" unique_id=364299796]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6.677246)
-shape = SubResource("BoxShape3D_dnkej")
+[node name="KillArea" parent="FallKillZone" index="0" unique_id=427736522]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.53471917, 0)
+
+[node name="CollisionShape3D" parent="FallKillZone/KillArea" index="0" unique_id=364299796]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8.884155)
+shape = SubResource("BoxShape3D_excbq")
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=2108827634]
 navigation_mesh = SubResource("NavigationMesh_qaqv0")
@@ -225,5 +228,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0456483, 0, -19.47534)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9903259, 1.4724617)
 shape = SubResource("BoxShape3D_excbq")
 
-[editable path="WaterFallKillZone"]
+[editable path="FallKillZone"]
 [editable path="FinishLine"]
