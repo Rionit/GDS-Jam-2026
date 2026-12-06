@@ -92,6 +92,8 @@ shadow_enabled = true
 
 [node name="Player" parent="." unique_id=752721606 instance=ExtResource("1_4wsov")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.47766912, 0, 2.9527903)
+can_poop = true
+max_poop = 3
 
 [node name="FallKillZone" type="Node3D" parent="." unique_id=1870466519 node_paths=PackedStringArray("kill_area")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.679794e-05, 0)

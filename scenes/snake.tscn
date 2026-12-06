@@ -51,7 +51,7 @@ colors = Array[Color]([Color(1, 1, 1, 1), Color(1, 0.54901963, 0.54901963, 1), C
 _spotting_area = NodePath("SpottingArea")
 _attack_area = NodePath("AttackArea")
 flips = false
-enemy_sprite = NodePath("Rotator/CharacterSprite")
+enemy_sprite = NodePath("CharacterSprite")
 repulsion_sprites = [NodePath("Rotator/Fear"), NodePath("Rotator/Fear2")]
 metadata/_custom_type_script = "uid://b16cdegrp24df"
 
@@ -80,19 +80,20 @@ collision_mask = 2
 shape = SubResource("SphereShape3D_dmeuh")
 debug_color = Color(0.72, 0, 0.13200004, 1)
 
-[node name="Rotator" type="Node3D" parent="." unique_id=1654393384]
-transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0.23418489, 0.19630897)
-script = ExtResource("2_oj63r")
-metadata/_custom_type_script = "uid://kntym1gy3oqm"
-
-[node name="CharacterSprite" type="AnimatedSprite3D" parent="Rotator" unique_id=2023408215]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.015210152, 0.1726463, 0.082735494)
+[node name="CharacterSprite" type="AnimatedSprite3D" parent="." unique_id=2023408215]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.015210152, 0.31692037, 0.023662671)
+gi_mode = 0
 pixel_size = 0.0015
 alpha_cut = 2
 sprite_frames = SubResource("SpriteFrames_sjxxq")
 animation = &"walk"
 autoplay = "idle"
 frame_progress = 0.42263404
+
+[node name="Rotator" type="Node3D" parent="." unique_id=1654393384]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0.23418489, 0.19630897)
+script = ExtResource("2_oj63r")
+metadata/_custom_type_script = "uid://kntym1gy3oqm"
 
 [node name="Anger1" type="Sprite3D" parent="Rotator" unique_id=808409624]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3719597, 1.3950961, 0.52933156)
