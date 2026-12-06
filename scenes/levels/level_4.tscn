@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bwevboydsyupg" path="res://scripts/level_logic.gd" id="1_beuva"]
 [ext_resource type="PackedScene" uid="uid://bc7aggsca5opu" path="res://scenes/graphics.tscn" id="1_xt2o7"]
 [ext_resource type="PackedScene" uid="uid://di51xut5816e8" path="res://scenes/water_fall_killzone.tscn" id="2_4wsov"]
+[ext_resource type="Resource" uid="uid://bo25m5afik6sf" path="res://resources/dialogues/level_4_start.tres" id="2_05se8"]
 [ext_resource type="Script" uid="uid://dxax1uef8isyo" path="res://scripts/kill_zone.gd" id="2_qvnao"]
 [ext_resource type="TileSet" uid="uid://b3gom5fhs3lkv" path="res://resources/ground_tileset.res" id="3_hsvsk"]
 [ext_resource type="Texture2D" uid="uid://bfvbewkj2d63l" path="res://sprites/ground_tileset.png" id="4_fcb7b"]
@@ -132,6 +133,8 @@ point_count = 2
 
 [node name="Level4" type="Node3D" unique_id=2146865985]
 script = ExtResource("1_beuva")
+level_id = &"level_4"
+first_load_dialogue = ExtResource("2_05se8")
 
 [node name="Graphics" parent="." unique_id=1622395327 instance=ExtResource("1_xt2o7")]
 
