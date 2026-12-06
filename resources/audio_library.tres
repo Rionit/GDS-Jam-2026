@@ -17,6 +17,7 @@
 [ext_resource type="AudioStream" uid="uid://6mwlsa252l73" path="res://audio/sfx/fart5.mp3" id="14_ban20"]
 [ext_resource type="AudioStream" uid="uid://btjfgghjlq4do" path="res://audio/sfx/wow.mp3" id="15_o5540"]
 [ext_resource type="Script" uid="uid://b8tq3vn6xk2m0" path="res://scripts/audio/room_tone.gd" id="15_roomtone"]
+[ext_resource type="AudioStream" uid="uid://c3n85gxi78mkx" path="res://audio/tsk.mp3" id="18_n52gk"]
 
 [sub_resource type="Resource" id="Resource_w3w2s"]
 script = ExtResource("1_q7acc")
@@ -85,9 +86,18 @@ tag = "stone"
 keywords = PackedStringArray()
 streams = Array[AudioStream]([ExtResource("5_n52gk")])
 
+[sub_resource type="Resource" id="Resource_wpbyn"]
+script = ExtResource("5_jgf1q")
+tag = "tsk"
+keywords = PackedStringArray()
+streams = Array[AudioStream]([ExtResource("18_n52gk")])
+pitch_randomness = 0.18
+pitch_scale = 0.55
+volume_db = -3.5
+
 [resource]
 script = ExtResource("4_qmcs3")
-sound_effects = Array[ExtResource("5_jgf1q")]([SubResource("Resource_dk7ao"), SubResource("Resource_oasep"), SubResource("Resource_o5540"), SubResource("Resource_ikubc"), SubResource("Resource_q7acc")])
+sound_effects = Array[ExtResource("5_jgf1q")]([SubResource("Resource_dk7ao"), SubResource("Resource_oasep"), SubResource("Resource_o5540"), SubResource("Resource_ikubc"), SubResource("Resource_q7acc"), SubResource("Resource_wpbyn")])
 music_tracks = Array[ExtResource("1_q7acc")]([SubResource("Resource_w3w2s"), SubResource("Resource_3753a")])
 room_tones = Array[ExtResource("15_roomtone")]([SubResource("Resource_rt1"), SubResource("Resource_rt2")])
 metadata/_custom_type_script = "uid://csbfdp27g53sv"

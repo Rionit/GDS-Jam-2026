@@ -4,6 +4,7 @@ extends Node
 enum State {
 	MENU, ## No gameplay scene is active.
 	PLAYING, ## A gameplay scene is active and the scene tree is running.
+	DIALOGUE_PAUSE, ## Gameplay is frozen for dialogue/monologue.
 	PAUSED, ## Gameplay is paused and the shared pause menu is visible.
 	GAME_OVER, ## The player died and the death screen is visible.
 	LEVEL_COMPLETE, ## Gameplay is paused and the level-complete screen is visible.
@@ -23,6 +24,8 @@ var pause_menu: CanvasLayer
 ## The shared death screen instance. Do not instance [code]death_screen.tscn[/code] in game scenes.
 var death_screen: CanvasLayer
 var _mouse_mode_before_pause: int = Input.MOUSE_MODE_VISIBLE
+var _state_before_pause: State = State.PLAYING
+var _dialogue_freeze_active: bool = false
 var _shader_warmup_done: bool = false
 var _pending_game_scene_path: String = ""
 var _current_death_type: String = ""
@@ -60,20 +63,42 @@ func _unhandled_input(event: InputEvent) -> void:
 		if _hide_visible_overlay():
 			get_viewport().set_input_as_handled()
 			return
-		if state == State.PLAYING:
+		if state == State.PLAYING or state == State.DIALOGUE_PAUSE:
 			pause_game()
 			get_viewport().set_input_as_handled()
 		elif state == State.PAUSED:
 			resume_game()
 			get_viewport().set_input_as_handled()
 
+## Enables or disables gameplay freeze for dialogue/monologue.
+func set_dialogue_pause(enabled: bool) -> void:
+	if enabled:
+		if _dialogue_freeze_active:
+			return
+		if state != State.PLAYING and state != State.PAUSED:
+			return
+		_dialogue_freeze_active = true
+		if not get_tree().paused:
+			get_tree().paused = true
+		if state == State.PLAYING:
+			_set_state(State.DIALOGUE_PAUSE)
+		elif state == State.PAUSED:
+			_state_before_pause = State.DIALOGUE_PAUSE
+		return
+
+	if not _dialogue_freeze_active:
+		return
+	_dialogue_freeze_active = false
+
+	if state == State.PAUSED and _state_before_pause == State.DIALOGUE_PAUSE:
+		_state_before_pause = State.PLAYING
+		return
+
+	if state == State.DIALOGUE_PAUSE:
+		get_tree().paused = false
+		_set_state(State.PLAYING)
+
 ## Starts the game by loading [code]scene_path[/code].
-##
-## Unpauses the tree, hides the pause menu and any overlay panels, changes
-## state to [code]State.PLAYING[/code], then changes the current scene.
-## An empty [code]scene_path[/code] loads [code]Constants.MAIN_GAME_SCENE[/code].
-## The first time the main game scene starts, the optional shader warmup scene
-## may be shown once to precompile shaders/materials before gameplay.
 func start_game(scene_path: String = "") -> void:
 	var path := scene_path if not scene_path.is_empty() else Constants.MAIN_GAME_SCENE
 	if _should_run_shader_warmup(path):
@@ -98,8 +123,6 @@ func back_to_menu() -> void:
 	get_tree().change_scene_to_file(Constants.MAIN_MENU_SCENE)
 
 ## Reloads the current scene from its path to restart gameplay.
-##
-## Does nothing and prints a warning if the current scene has no file path.
 func restart_game() -> void:
 	var current := get_tree().current_scene
 	if not current or current.scene_file_path.is_empty():
@@ -113,37 +136,44 @@ func open_audio_test() -> void:
 
 ## Pauses the tree, reveals the mouse cursor, and shows the shared pause menu.
 ##
-## Only works from [code]State.PLAYING[/code].
+## Works from [code]State.PLAYING[/code] or [code]State.DIALOGUE_PAUSE[/code].
 func pause_game() -> void:
-	if state != State.PLAYING:
+	if state != State.PLAYING and state != State.DIALOGUE_PAUSE:
 		return
+	_state_before_pause = state
 	get_tree().paused = true
 	_mouse_mode_before_pause = Input.get_mouse_mode()
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	pause_menu.show()
 	_set_state(State.PAUSED)
 
-## Hides overlay panels and the pause menu, then unpauses the tree.
+## Hides overlay panels and the pause menu, then restores the previous active state.
 ##
-## Only works from [code]State.PAUSED[/code].
+## Only works from [code]State.PAUSED[/code]. Keeps the game paused if returning to
+## [code]State.DIALOGUE_PAUSE[/code].
 func resume_game() -> void:
 	if state != State.PAUSED:
 		return
 	_hide_all_overlays()
 	pause_menu.hide()
-	get_tree().paused = false
 	Input.set_mouse_mode(_mouse_mode_before_pause)
-	_set_state(State.PLAYING)
+
+	if _state_before_pause == State.DIALOGUE_PAUSE and _dialogue_freeze_active:
+		get_tree().paused = true
+		_state_before_pause = State.PLAYING
+		_set_state(State.DIALOGUE_PAUSE)
+	else:
+		get_tree().paused = false
+		_state_before_pause = State.PLAYING
+		_set_state(State.PLAYING)
 
 ## Kills the player and shows the game-over screen.
-##
-## [code]death_type[/code] is the message fragment appended to
-## "Everything will be OK... If you ". Any lethal system (trap, enemy, hazard)
-## can call this.
 func kill_player(death_type: String, source: Node = null) -> void:
 	if state == State.GAME_OVER or state == State.LEVEL_COMPLETE:
 		return
 
+	_dialogue_freeze_active = false
+	_state_before_pause = State.PLAYING
 	deaths_this_run += 1
 	death_count_changed.emit(deaths_this_run)
 	_current_death_type = death_type
@@ -157,7 +187,6 @@ func kill_player(death_type: String, source: Node = null) -> void:
 
 	EventBus.player_killed.emit(death_type, source)
 
-	# Let the death animation play before freezing/showing the menu.
 	await get_tree().create_timer(1.0).timeout
 	if state != State.GAME_OVER:
 		return
@@ -172,13 +201,9 @@ func kill_player(death_type: String, source: Node = null) -> void:
 		death_screen.show_death(death_type)
 
 ## Pauses gameplay and transitions into the level-complete state.
-##
-## Returns false if the game is not currently playing.
 func complete_level() -> bool:
-	# if state != State.PLAYING:
-	# 	print("Current state: ", state)
-	# 	return false
-
+	_dialogue_freeze_active = false
+	_state_before_pause = State.PLAYING
 	_hide_all_overlays()
 	if pause_menu:
 		pause_menu.hide()
@@ -231,8 +256,10 @@ func get_state() -> State:
 	return state
 
 func _prepare_scene_change() -> void:
+	_dialogue_freeze_active = false
+	_state_before_pause = State.PLAYING
 	get_tree().paused = false
-	if state == State.PAUSED or state == State.GAME_OVER or state == State.LEVEL_COMPLETE:
+	if state == State.PAUSED or state == State.DIALOGUE_PAUSE or state == State.GAME_OVER or state == State.LEVEL_COMPLETE:
 		Input.set_mouse_mode(_mouse_mode_before_pause)
 	_current_death_type = ""
 	if pause_menu:

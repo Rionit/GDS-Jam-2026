@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://bsxafksuok83k"]
+
+[ext_resource type="Script" uid="uid://bg3jjb7440gi2" path="res://scripts/dialogue_manager.gd" id="1_jbixp"]
+[ext_resource type="Texture2D" uid="uid://c5sbphk4a2xdc" path="res://sprites/bg_text.png" id="2_516v5"]
+[ext_resource type="Texture2D" uid="uid://3q612cb8pwv5" path="res://sprites/narrator.png" id="3_smvbx"]
+
+[sub_resource type="Theme" id="Theme_qaqv0"]
+default_font_size = 32
+
+[node name="DialogueManager" type="CanvasLayer" unique_id=551898399]
+process_mode = 3
+script = ExtResource("1_jbixp")
+show_duration = 1.0
+hide_duration = 0.2
+
+[node name="DialogueBox" type="Control" parent="." unique_id=966102923]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="DialogueBox" unique_id=89990258]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.17600001
+anchor_top = -0.49800003
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.07998657
+offset_top = -32.399994
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="BackgroundBox" type="TextureRect" parent="DialogueBox/MarginContainer" unique_id=690251012]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("2_516v5")
+expand_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="DialogueBox/MarginContainer" unique_id=1189944995]
+layout_mode = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 70
+theme_override_constants/margin_bottom = 40
+
+[node name="DialogueLable" type="RichTextLabel" parent="DialogueBox/MarginContainer/MarginContainer" unique_id=1171975079]
+unique_name_in_owner = true
+layout_mode = 2
+theme = SubResource("Theme_qaqv0")
+theme_override_font_sizes/normal_font_size = 42
+theme_override_font_sizes/bold_font_size = 42
+bbcode_enabled = true
+text = "[shake rate=5.0 level=10]Hello, I am Damon Otterborrow[/shake]
+DOUBLE LINEEE!!!!"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="." unique_id=809770938]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 470.0
+offset_top = -96.0
+offset_right = 789.0
+offset_bottom = -57.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 28
+text = "Sir Damon Otterborrow"
+
+[node name="Speaker" type="TextureRect" parent="." unique_id=1949060261]
+unique_name_in_owner = true
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -922.0
+offset_top = -548.0
+offset_right = -318.0
+offset_bottom = -27.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("3_smvbx")
+expand_mode = 1
+stretch_mode = 4

@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://cnxl6q4i78plg"]
 
 [ext_resource type="PackedScene" uid="uid://djfagpi4wf30r" path="res://scenes/player.tscn" id="1_qsp8v"]
+[ext_resource type="Script" uid="uid://bwevboydsyupg" path="res://scripts/level_logic.gd" id="1_v8d84"]
+[ext_resource type="Script" uid="uid://dconrhkxmexch" path="res://scripts/monologue_line.gd" id="2_gw1l3"]
 [ext_resource type="PackedScene" uid="uid://di51xut5816e8" path="res://scenes/water_fall_killzone.tscn" id="2_nt80m"]
 [ext_resource type="PackedScene" uid="uid://dxhwlok7hkaan" path="res://scenes/fall_killzone.tscn" id="2_tv7cl"]
 [ext_resource type="TileSet" uid="uid://b3gom5fhs3lkv" path="res://resources/ground_tileset.res" id="3_brxtv"]
@@ -16,6 +18,10 @@
 [ext_resource type="PackedScene" uid="uid://brqfv3kq8jscb" path="res://scenes/leaf_pile_normal.tscn" id="14_1yj8c"]
 [ext_resource type="PackedScene" uid="uid://brtnjufl6fd00" path="res://scenes/vertical_normal_leaf_pile.tscn" id="15_ndlae"]
 [ext_resource type="PackedScene" uid="uid://cb4pywpdevq1r" path="res://scenes/finish_line.tscn" id="16_ndlae"]
+
+[sub_resource type="Resource" id="Resource_gw1l3"]
+script = ExtResource("2_gw1l3")
+metadata/_custom_type_script = "uid://dconrhkxmexch"
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_eulb4"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -104,6 +110,8 @@ backface_collision = true
 size = Vector3(11.0373535, 2.9806519, 7.2656555)
 
 [node name="TestGround" type="Node3D" unique_id=2146865985]
+script = ExtResource("1_v8d84")
+level_start_monologue = Array[ExtResource("2_gw1l3")]([SubResource("Resource_gw1l3")])
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1931063715]
 environment = SubResource("Environment_lcice")
