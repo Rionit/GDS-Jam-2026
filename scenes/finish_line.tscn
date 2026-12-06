@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cb4pywpdevq1r"]
+
+[ext_resource type="Script" uid="uid://b0fx2latu476t" path="res://scripts/finish_line.gd" id="1_ojfi3"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2d5gv"]
+size = Vector3(8.252197, 2.9806519, 3.734253)
+
+[node name="FinishLine" type="Area3D" unique_id=55808778]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_ojfi3")
+metadata/_custom_type_script = "uid://b0fx2latu476t"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1129903089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9903259, 0.6980171)
+shape = SubResource("BoxShape3D_2d5gv")

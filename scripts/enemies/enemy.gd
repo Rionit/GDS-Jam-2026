@@ -204,6 +204,10 @@ func check_visibility() -> void:
 			_target_queue.erase(target)
 			chase_character(target)
 			return
+
+	if queued_player != null and is_instance_valid(queued_player):
+		print("Enemy: Can see player? ", can_see(queued_player))
+
 	if queued_player != null and is_instance_valid(queued_player) and can_see(queued_player):
 		print("Enemy: Queued player ", queued_player, " is visible")
 		chase_character(queued_player)
@@ -341,7 +345,9 @@ func attack_target(_target: Node3D) -> void:
 	if _target is PlayerController:
 		GameManager.kill_player("[color=red][wave amp=40 freq=2 connected =1]would avoid hunters[/wave][/color]")
 	else:
-		_target.queue_free() # Placeholder
+		# Placeholder .. TODO add fighting anim, during which both the attacker and the victim become invisible
+		# ... during the animation the target gets destroyed. After the animation ends, on_act_finished() will be invoked
+		_target.queue_free() 
 
 	await get_tree().create_timer(5.0).timeout
 	on_act_finished.emit(current_target)
@@ -353,7 +359,6 @@ func change_if_acting(current_target: Node3D = null) -> void:
 		change_target_or_return(current_target)
 
 func change_target_or_return(current_target: Node3D = null) -> void:
-
 	print("Enemy: Changing target or returning to guard position")
 	_clear_act_callbacks()
 	if _target_queue.size() > 0:
@@ -409,6 +414,8 @@ func can_see(target: Node3D) -> bool:
 		return true
 	if collider is Node and target.is_ancestor_of(collider):
 		return true
+
+	print("Cannot see, query result: ", result)
 	return false
 
 func _remember_patrol_state() -> void:

@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://biv28thbvlpkp"]
+
+[ext_resource type="Script" uid="uid://cy1u6gjlc8tnc" path="res://scripts/ui/level_over_ui.gd" id="1_2wier"]
+
+[node name="LevelOverUI" type="Control" unique_id=916016865 node_paths=PackedStringArray("times_died_label", "times_died_header", "next_level_button", "main_menu_button", "exit_game_button")]
+visible = false
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2wier")
+times_died_label = NodePath("Panel/Margin/VBox/TimesDied")
+times_died_header = NodePath("Panel/Margin/VBox/TimesDiedHeader")
+next_level_button = NodePath("Panel/Margin/VBox/NextLevelButton")
+main_menu_button = NodePath("Panel/Margin/VBox/MainMenuButton")
+exit_game_button = NodePath("Panel/Margin/VBox/ExitGameButton")
+metadata/_custom_type_script = "uid://cy1u6gjlc8tnc"
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.72)
+
+[node name="Panel" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -230.0
+offset_top = -170.0
+offset_right = 230.0
+offset_bottom = 170.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="CompletionHeader" type="Label" parent="Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "LEVEL COMPLETED!"
+horizontal_alignment = 1
+
+[node name="TimesDiedHeader" type="Label" parent="Panel/Margin/VBox"]
+layout_mode = 2
+text = "Times extinct:"
+horizontal_alignment = 1
+
+[node name="TimesDied" type="RichTextLabel" parent="Panel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+bbcode_enabled = true
+text = "0"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="NextLevelButton" type="Button" parent="Panel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Next level"
+
+[node name="MainMenuButton" type="Button" parent="Panel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Return to main menu"
+
+[node name="ExitGameButton" type="Button" parent="Panel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Exit game"
+
+[connection signal="pressed" from="Panel/Margin/VBox/NextLevelButton" to="." method="_on_next_level_pressed"]
+[connection signal="pressed" from="Panel/Margin/VBox/MainMenuButton" to="." method="_on_main_menu_pressed"]
+[connection signal="pressed" from="Panel/Margin/VBox/ExitGameButton" to="." method="_on_exit_game_pressed"]

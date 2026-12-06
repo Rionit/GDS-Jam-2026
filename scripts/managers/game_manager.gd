@@ -6,13 +6,18 @@ enum State {
 	PLAYING, ## A gameplay scene is active and the scene tree is running.
 	PAUSED, ## Gameplay is paused and the shared pause menu is visible.
 	GAME_OVER, ## The player died and the death screen is visible.
+	LEVEL_COMPLETE, ## Gameplay is paused and the level-complete screen is visible.
 }
 
 ## Emitted after [code]state[/code] changes.
 signal state_changed(state: State)
+## Emitted when the current run's death count changes.
+signal death_count_changed(death_count: int)
 
 ## Current state. Read it with [code]get_state()[/code] from other scripts.
 var state: State = State.MENU
+## Deaths accumulated during the current run, including retries and level transitions.
+var deaths_this_run: int = 0
 ## The shared pause menu instance. Do not instance [code]pause_menu.tscn[/code] in game scenes.
 var pause_menu: CanvasLayer
 ## The shared death screen instance. Do not instance [code]death_screen.tscn[/code] in game scenes.
@@ -50,7 +55,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 
 	if event.is_action_pressed("ui_cancel"):
-		if state == State.GAME_OVER:
+		if state == State.GAME_OVER or state == State.LEVEL_COMPLETE:
 			return
 		if _hide_visible_overlay():
 			get_viewport().set_input_as_handled()
@@ -85,6 +90,9 @@ func start_game(scene_path: String = "") -> void:
 
 ## Returns to [code]Constants.MAIN_MENU_SCENE[/code] and sets the state to [code]State.MENU[/code].
 func back_to_menu() -> void:
+	if deaths_this_run > 0:
+		deaths_this_run = 0
+		death_count_changed.emit(deaths_this_run)
 	_prepare_scene_change()
 	_set_state(State.MENU)
 	get_tree().change_scene_to_file(Constants.MAIN_MENU_SCENE)
@@ -133,9 +141,11 @@ func resume_game() -> void:
 ## "Everything will be OK... If you ". Any lethal system (trap, enemy, hazard)
 ## can call this.
 func kill_player(death_type: String, source: Node = null) -> void:
-	if state == State.GAME_OVER:
+	if state == State.GAME_OVER or state == State.LEVEL_COMPLETE:
 		return
 
+	deaths_this_run += 1
+	death_count_changed.emit(deaths_this_run)
 	_current_death_type = death_type
 	_set_state(State.GAME_OVER)
 
@@ -160,6 +170,25 @@ func kill_player(death_type: String, source: Node = null) -> void:
 	_hide_all_overlays()
 	if death_screen and death_screen.has_method("show_death"):
 		death_screen.show_death(death_type)
+
+## Pauses gameplay and transitions into the level-complete state.
+##
+## Returns false if the game is not currently playing.
+func complete_level() -> bool:
+	# if state != State.PLAYING:
+	# 	print("Current state: ", state)
+	# 	return false
+
+	_hide_all_overlays()
+	if pause_menu:
+		pause_menu.hide()
+	if death_screen:
+		death_screen.hide()
+	_mouse_mode_before_pause = Input.get_mouse_mode()
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	get_tree().paused = true
+	_set_state(State.LEVEL_COMPLETE)
+	return true
 
 ## Returns true if this trap instance was revealed in a previous death.
 func is_trap_revealed(trap_id: StringName) -> bool:
@@ -203,7 +232,7 @@ func get_state() -> State:
 
 func _prepare_scene_change() -> void:
 	get_tree().paused = false
-	if state == State.PAUSED or state == State.GAME_OVER:
+	if state == State.PAUSED or state == State.GAME_OVER or state == State.LEVEL_COMPLETE:
 		Input.set_mouse_mode(_mouse_mode_before_pause)
 	_current_death_type = ""
 	if pause_menu:

@@ -94,12 +94,14 @@ enum BeakState { NONE, IDLE, WALK, JUMP, FALL }
 ## Minimum horizontal speed required to show the walk animation.
 @export var walk_speed_threshold: float = 0.15
 
+@export_category("Poop")
+@export var can_poop : bool = true
 @export var poop_scene: PackedScene
 @export var max_poop : int = 3
 @export var poop_cooldown : float = 1.0
 @export var poop_spawn_point : Marker3D
 
-var can_poop : bool = true
+
 var current_poops : Array[Poop] = []
 var free_poops : int
 var held_berry: BeakBerryItem = null

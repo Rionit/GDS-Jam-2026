@@ -39,7 +39,7 @@ animations = [{
 "speed": 4.0
 }]
 
-[node name="Snake" type="CharacterBody3D" unique_id=1162126943 node_paths=PackedStringArray("navigation_agent", "excl_marks", "_spotting_area", "_attack_area", "enemy_sprite") groups=["snake"]]
+[node name="Snake" type="CharacterBody3D" unique_id=1162126943 node_paths=PackedStringArray("navigation_agent", "excl_marks", "_spotting_area", "_attack_area", "enemy_sprite", "repulsion_sprites") groups=["snake"]]
 collision_layer = 2
 script = ExtResource("1_1p8c4")
 patrol_path_open = false
@@ -50,7 +50,9 @@ excl_marks = [NodePath("Rotator/Anger1"), NodePath("Rotator/Anger2"), NodePath("
 colors = Array[Color]([Color(1, 1, 1, 1), Color(1, 0.54901963, 0.54901963, 1), Color(1, 0, 0, 1)])
 _spotting_area = NodePath("SpottingArea")
 _attack_area = NodePath("AttackArea")
+flips = false
 enemy_sprite = NodePath("Rotator/CharacterSprite")
+repulsion_sprites = [NodePath("Rotator/Fear"), NodePath("Rotator/Fear2")]
 metadata/_custom_type_script = "uid://b16cdegrp24df"
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1854010179]
@@ -62,6 +64,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5006836, 0)
 shape = SubResource("CapsuleShape3D_enemy")
 
 [node name="SpottingArea" type="Area3D" parent="." unique_id=327944155]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3216529, 0)
 collision_layer = 4
 collision_mask = 2
 
@@ -69,6 +72,7 @@ collision_mask = 2
 shape = SubResource("SphereShape3D_d8lsv")
 
 [node name="AttackArea" type="Area3D" parent="." unique_id=30308524]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3216529, 0)
 collision_layer = 4
 collision_mask = 2
 
@@ -77,13 +81,13 @@ shape = SubResource("SphereShape3D_dmeuh")
 debug_color = Color(0.72, 0, 0.13200004, 1)
 
 [node name="Rotator" type="Node3D" parent="." unique_id=1654393384]
-transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0.23418489, 0)
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0.23418489, 0.19630897)
 script = ExtResource("2_oj63r")
 metadata/_custom_type_script = "uid://kntym1gy3oqm"
 
 [node name="CharacterSprite" type="AnimatedSprite3D" parent="Rotator" unique_id=2023408215]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.015210152, 0.1726463, 0.082735494)
-pixel_size = 0.001
+pixel_size = 0.0015
 alpha_cut = 2
 sprite_frames = SubResource("SpriteFrames_sjxxq")
 animation = &"walk"

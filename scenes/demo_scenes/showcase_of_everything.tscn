@@ -16,7 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://brtnjufl6fd00" path="res://scenes/vertical_normal_leaf_pile.tscn" id="14_b0m0n"]
 [ext_resource type="PackedScene" uid="uid://cuwnb7arjosa3" path="res://scenes/pond_rock_trap.tscn" id="14_o3vbe"]
 [ext_resource type="PackedScene" uid="uid://kokiyg1fljhx" path="res://scenes/normal_bush.tscn" id="15_vhbbu"]
-[ext_resource type="PackedScene" uid="uid://bga3ct1yqhg4i" path="res://scenes/bush_trap.tscn" id="16_teqvb"]
+[ext_resource type="PackedScene" path="res://scenes/bush_trap.tscn" id="16_teqvb"]
 [ext_resource type="PackedScene" uid="uid://ccgcmutl7o053" path="res://scenes/big_bush.tscn" id="17_qwwqv"]
 [ext_resource type="PackedScene" uid="uid://csca27jnohuyw" path="res://scenes/pond_rock.tscn" id="18_l7r1m"]
 [ext_resource type="PackedScene" uid="uid://cntnk5pofmv7v" path="res://scenes/poison_berry_bush.tscn" id="19_fj5ep"]
@@ -185,6 +185,7 @@ death_type = "I AM A HINT!!!"
 
 [node name="PondRock" parent="NavigationRegion3D" unique_id=1140301179 instance=ExtResource("14_o3vbe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.404906, 0, 2.6914368)
+trap_id = &"hint"
 
 [node name="CameraCrew" parent="." unique_id=321621029 instance=ExtResource("11_fskiw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4390383, 0.075100124, 1.5409555)

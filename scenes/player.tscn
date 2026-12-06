@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://j8c4pp8swkgj" path="res://scripts/camera/camera_occlusion_ray.gd" id="9_occlusion"]
 [ext_resource type="Texture2D" uid="uid://b267yc4gqla3x" path="res://sprites/poacher/cage.png" id="11_f1ej7"]
 [ext_resource type="PackedScene" uid="uid://cvld68rvxp33a" path="res://scenes/ingame_ui.tscn" id="13_jej6c"]
+[ext_resource type="PackedScene" uid="uid://biv28thbvlpkp" path="res://scenes/level_over_ui.tscn" id="16_a8ls1"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ofe37"]
 radius = 0.35
@@ -146,8 +147,11 @@ cuckoo_vfx_spawn = NodePath("CuckooSpawn")
 cuckoo_scene = ExtResource("2_f1ej7")
 cuckoo_radius = 3.5
 cuckoo_area = NodePath("CuckooArea")
+can_cuckoo = false
 cuckoo_targets = Array[StringName]([&"camera_crew", &"enemy_target"])
+can_poop = false
 poop_scene = ExtResource("2_d2wvv")
+max_poop = 0
 poop_spawn_point = NodePath("PoopSpawn")
 
 [node name="Collider" type="CollisionShape3D" parent="." unique_id=992260533]
@@ -247,6 +251,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14283511, 0)
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=890176594]
 
 [node name="IngameUI" parent="CanvasLayer" unique_id=1030875066 instance=ExtResource("13_jej6c")]
+
+[node name="LevelOverUI" parent="CanvasLayer" unique_id=916016865 instance=ExtResource("16_a8ls1")]
 
 [node name="CuckooArea" type="Area3D" parent="." unique_id=1740952439]
 collision_layer = 4

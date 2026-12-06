@@ -65,6 +65,7 @@ animations = [{
 collision_layer = 2
 script = ExtResource("1_myi5k")
 patrol_path_open = false
+target_groups = Array[StringName]([&"player", &"snake", &"poacher", &"camera_crew"])
 character_spotting_distance = 10.0
 poop_spotting_distance = 6.0
 navigation_agent = NodePath("NavigationAgent3D")
