@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://wbufwyxlnw16"]
+
+[ext_resource type="Script" uid="uid://bd3jo28f7ssvf" path="res://scripts/features/beak_berry_item.gd" id="1_spqsq"]
+[ext_resource type="Texture2D" uid="uid://b54iiytic6mnt" path="res://sprites/items/poison_berry.png" id="2_0drek"]
+
+[node name="BeakBerryItem" type="Node3D" unique_id=219411653]
+script = ExtResource("1_spqsq")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=717041288]
+pixel_size = 0.001
+alpha_cut = 2
+texture = ExtResource("2_0drek")

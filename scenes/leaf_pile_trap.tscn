@@ -13,6 +13,7 @@ death_type = "don't step in the leaf pile next time..."
 hidden_texture = ExtResource("2_leaf_pile")
 revealed_texture = ExtResource("3_leaf_pile_trap")
 defused_texture = ExtResource("2_leaf_pile")
+accept_defuse_method = false
 
 [node name="Sprite" parent="Rotator" parent_id_path=PackedInt32Array(1828165465) index="0" unique_id=377616492]
 transform = Transform3D(2.5, 0, 0, 0, 1.2206318, 2.1817558, 0, -2.1817558, 1.2206318, 0.05927825, 0.0070579015, 0.040371254)
