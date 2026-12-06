@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://cf6mn8khb7477"]
+
+[ext_resource type="Script" uid="uid://dconrhkxmexch" path="res://scripts/monologue_line.gd" id="1_6ae40"]
+[ext_resource type="Script" uid="uid://hnyoy4rqksvp" path="res://scripts/dialogue_data.gd" id="2_odlys"]
+
+[sub_resource type="Resource" id="Resource_vn8yb"]
+script = ExtResource("1_6ae40")
+text = "Jungles are very unpredictable."
+metadata/_custom_type_script = "uid://dconrhkxmexch"
+
+[resource]
+script = ExtResource("2_odlys")
+dialogue_id = &"death_leaf"
+lines = Array[ExtResource("1_6ae40")]([SubResource("Resource_vn8yb")])
+freeze_game = true
+play_once = true
+metadata/_custom_type_script = "uid://hnyoy4rqksvp"

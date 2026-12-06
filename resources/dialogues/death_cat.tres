@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://loiqre1sm2ce"]
+
+[ext_resource type="Script" uid="uid://dconrhkxmexch" path="res://scripts/monologue_line.gd" id="1_s51u5"]
+[ext_resource type="Script" uid="uid://hnyoy4rqksvp" path="res://scripts/dialogue_data.gd" id="2_j2e4t"]
+
+[sub_resource type="Resource" id="Resource_vn8yb"]
+script = ExtResource("1_s51u5")
+text = "Wild cats are one of the main predators of the [shake][color=#8fed39]kākāpō[/color][/shake]."
+metadata/_custom_type_script = "uid://dconrhkxmexch"
+
+[resource]
+script = ExtResource("2_j2e4t")
+dialogue_id = &"death_cat"
+lines = Array[ExtResource("1_s51u5")]([SubResource("Resource_vn8yb")])
+freeze_game = true
+play_once = true
+metadata/_custom_type_script = "uid://hnyoy4rqksvp"

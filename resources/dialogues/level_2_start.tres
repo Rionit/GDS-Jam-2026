@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://c0rfene8y017r"]
+
+[ext_resource type="Script" uid="uid://dconrhkxmexch" path="res://scripts/monologue_line.gd" id="1_7clk7"]
+[ext_resource type="Script" uid="uid://hnyoy4rqksvp" path="res://scripts/dialogue_data.gd" id="2_ysqh3"]
+
+[sub_resource type="Resource" id="Resource_bahl2"]
+script = ExtResource("1_7clk7")
+text = "The Kākāpō are indangered birds, only 345 are left in the wild."
+metadata/_custom_type_script = "uid://dconrhkxmexch"
+
+[sub_resource type="Resource" id="Resource_np2pn"]
+script = ExtResource("1_7clk7")
+text = "They have to be very careful when traveling, because the danger can be where they dont even [shake]expect it[/shake]!"
+metadata/_custom_type_script = "uid://dconrhkxmexch"
+
+[sub_resource type="Resource" id="Resource_v6ha0"]
+script = ExtResource("1_7clk7")
+text = "But they are very smart creatures! They use whatever the [shake]forest offers[/shake] to stay safe."
+metadata/_custom_type_script = "uid://dconrhkxmexch"
+
+[resource]
+script = ExtResource("2_ysqh3")
+dialogue_id = &"level_2_start"
+lines = Array[ExtResource("1_7clk7")]([SubResource("Resource_bahl2"), SubResource("Resource_np2pn"), SubResource("Resource_v6ha0")])
+freeze_game = true
+play_once = true
+metadata/_custom_type_script = "uid://hnyoy4rqksvp"

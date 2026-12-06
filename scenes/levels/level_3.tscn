@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://djfagpi4wf30r" path="res://scenes/player.tscn" id="1_2bnyt"]
 [ext_resource type="PackedScene" uid="uid://di51xut5816e8" path="res://scenes/water_fall_killzone.tscn" id="1_lgrx1"]
+[ext_resource type="Script" uid="uid://bwevboydsyupg" path="res://scripts/level_logic.gd" id="1_o3ttr"]
 [ext_resource type="PackedScene" uid="uid://dxhwlok7hkaan" path="res://scenes/fall_killzone.tscn" id="2_fhpes"]
 [ext_resource type="TileSet" uid="uid://b3gom5fhs3lkv" path="res://resources/ground_tileset.res" id="3_qi5uv"]
 [ext_resource type="Texture2D" uid="uid://bfvbewkj2d63l" path="res://sprites/ground_tileset.png" id="4_f6egh"]
@@ -137,6 +138,7 @@ size = Vector3(16.860107, 6.9136353, 4.0649567)
 size = Vector3(16.860107, 6.9136353, 9.233185)
 
 [node name="TestGround2" type="Node3D" unique_id=2146865985]
+script = ExtResource("1_o3ttr")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1931063715]
 environment = SubResource("Environment_lcice")
@@ -274,42 +276,72 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5031996, 0.041196525, -4.19
 
 [node name="NormalBush3" parent="NavigationRegion3D/Bushes" unique_id=237560233 instance=ExtResource("8_lgrx1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.271262, 0.015186906, -4.1001368)
+flip_h_chance = 0.3
 
 [node name="NormalBush4" parent="NavigationRegion3D/Bushes" unique_id=1034768328 instance=ExtResource("8_lgrx1")]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -11.191416, 0.015182614, -15.424562)
+flip_h_chance = 0.3
 
 [node name="NormalBush7" parent="NavigationRegion3D/Bushes" unique_id=355948004 instance=ExtResource("8_lgrx1")]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -17.490147, 0.015182614, -14.574492)
+flip_h_chance = 0.3
 
 [node name="NormalBush6" parent="NavigationRegion3D/Bushes" unique_id=1635823658 instance=ExtResource("8_lgrx1")]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -10.293672, 0.015182614, -20.136919)
+flip_h_chance = 0.3
 
 [node name="NormalBush5" parent="NavigationRegion3D/Bushes" unique_id=1820626043 instance=ExtResource("8_lgrx1")]
 transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, -4.6344595, 0.015182614, -14.307962)
+flip_h_chance = 0.3
 
 [node name="BushTrap" parent="NavigationRegion3D/Bushes" unique_id=1226719528 instance=ExtResource("10_n6eey")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9390745, -4.7683716e-07, -3.7566457)
+trap_id = &""
+armed = true
+one_shot = true
+accept_defuse_method = true
 
 [node name="BushTrap3" parent="NavigationRegion3D/Bushes" unique_id=994645562 instance=ExtResource("10_n6eey")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7124102, -1.4305115e-06, -26.103706)
 trap_id = &"hint"
+armed = true
+one_shot = true
+accept_defuse_method = true
 
 [node name="BushTrap5" parent="NavigationRegion3D/Bushes" unique_id=419669735 instance=ExtResource("10_n6eey")]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 4.643205, -1.4305115e-06, -11.711178)
 trap_id = &"hint"
+armed = true
+one_shot = true
+accept_defuse_method = true
 
 [node name="BushTrap6" parent="NavigationRegion3D/Bushes" unique_id=258450990 instance=ExtResource("10_n6eey")]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 3.5070467, -1.4305115e-06, -12.064402)
 trap_id = &"hint"
+armed = true
+one_shot = true
+accept_defuse_method = true
 
 [node name="BushTrap7" parent="NavigationRegion3D/Bushes" unique_id=1045078783 instance=ExtResource("10_n6eey")]
 transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 2.159655, -7.1525574e-07, -11.717962)
+trap_id = &""
+armed = true
+one_shot = true
+accept_defuse_method = true
 
 [node name="BushTrap4" parent="NavigationRegion3D/Bushes" unique_id=991586364 instance=ExtResource("10_n6eey")]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 1.7185141, -1.4305115e-06, -26.34251)
+trap_id = &""
+armed = true
+one_shot = true
+accept_defuse_method = true
 
 [node name="BushTrap2" parent="NavigationRegion3D/Bushes" unique_id=319072392 instance=ExtResource("10_n6eey")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.461177, -2.3841858e-07, -34.848392)
+trap_id = &""
+armed = true
+one_shot = true
+accept_defuse_method = true
 
 [node name="BerryBush" parent="NavigationRegion3D/Bushes" unique_id=998236040 instance=ExtResource("8_apo5x")]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, -16.57894, 0, -26.040178)
