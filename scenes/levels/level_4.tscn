@@ -103,22 +103,29 @@ point_count = 3
 [sub_resource type="Curve3D" id="Curve3D_vq5n0"]
 closed = true
 _data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0.7262268, 0, 3.0562267, 0, 0, 0, 0, 0, 0, 0.6550598, 0, -0.22347832, 0, 0, 0, 0, 0, 0, -8.077908, -9.536743e-07, -0.20880508, 0, 0, 0, 0, 0, 0, -8.300735, -1.9073486e-06, 3.0753822, 0, 0, 0, 0, 0, 0, -0.72275925, 0, 3.0726643),
-"tilts": PackedFloat32Array(0, 0, 0, 0, 0)
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 9.641552, 0, 0.057725906),
+"tilts": PackedFloat32Array(0)
 }
-point_count = 5
+point_count = 1
 
 [sub_resource type="Curve3D" id="Curve3D_beuva"]
 closed = true
 _data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0.6640892, 0, -4.5075912, 0, 0, 0, 0, 0, 0, -9.142513, 0, -5.1587086, 0, 0, 0, 0, 0, 0, -9.466118, -9.536743e-07, -0.501873, 0, 0, 0, 0, 0, 0, -8.762726, -1.9073486e-06, 3.0223408, 0, 0, 0, 0, 0, 0, -2.1378365, 0, 3.2533398, 0, 0, 0, 0, 0, 0, 1.001049, 0, -0.042842865),
-"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0)
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0.9952316, 0, -0.23182106),
+"tilts": PackedFloat32Array(0)
 }
-point_count = 6
+point_count = 1
 
 [sub_resource type="Curve3D" id="Curve3D_xt2o7"]
 _data = {
 "points": PackedVector3Array(0, 0, 0, 0, 0, 0, 11.719461, 0, 0.8464947, 0, 0, 0, 0, 0, 0, 3.4966927, 0, 0.87848663),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="Curve3D_05se8"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -1.6795654, 0, 1.3591194, 0, 0, 0, 0, 0, 0, 3.7123375, -4.7683716e-07, 0.46507263),
 "tilts": PackedFloat32Array(0, 0)
 }
 point_count = 2
@@ -472,28 +479,37 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.508774, 0.062980115, -18.
 patrol_path = NodePath("../SnakePath2")
 patrol_path_open = true
 
+[node name="Snake3" parent="." unique_id=1229725821 node_paths=PackedStringArray("patrol_path") instance=ExtResource("15_ov8fk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.087265, 0.062980115, -14.688065)
+patrol_path = NodePath("../SnakePath3")
+patrol_path_open = true
+
 [node name="SnakePath" type="Path3D" parent="." unique_id=275808688]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.818943, 0.06971583, -11.597025)
 curve = SubResource("Curve3D_ov8fk")
 
 [node name="PoacherPath" type="Path3D" parent="." unique_id=1126861304]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.28328, 0.06971583, -25.433167)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.955143, 0.06971583, -25.870913)
 curve = SubResource("Curve3D_vq5n0")
 
 [node name="PoacherPath2" type="Path3D" parent="." unique_id=1866199451]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.28328, 0.06971583, -20.724012)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.179585, 0.06971583, -21.12612)
 curve = SubResource("Curve3D_beuva")
 
 [node name="SnakePath2" type="Path3D" parent="." unique_id=869232432]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.023758, 0.06971583, -18.87163)
 curve = SubResource("Curve3D_xt2o7")
 
+[node name="SnakePath3" type="Path3D" parent="." unique_id=1837255656]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.970592, 0.06971583, -17.914467)
+curve = SubResource("Curve3D_05se8")
+
 [node name="Poacher" parent="." unique_id=307987959 node_paths=PackedStringArray("patrol_path") instance=ExtResource("18_vq5n0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.566753, 0.0001001358, -25.16957)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.856373, 9.918213e-05, -26.014654)
 patrol_path = NodePath("../PoacherPath")
 
 [node name="Poacher2" parent="." unique_id=1406182774 node_paths=PackedStringArray("patrol_path") instance=ExtResource("18_vq5n0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.58638, 0.0001001358, -19.91285)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.68658, 0.0001001358, -20.609251)
 patrol_path = NodePath("../PoacherPath2")
 
 [node name="NormalBush" parent="." unique_id=787198044 instance=ExtResource("12_ov8fk")]
