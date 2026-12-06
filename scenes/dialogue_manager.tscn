@@ -9,6 +9,7 @@ default_font_size = 32
 
 [node name="DialogueManager" type="CanvasLayer" unique_id=551898399]
 process_mode = 3
+layer = 2
 script = ExtResource("1_jbixp")
 show_duration = 1.0
 hide_duration = 0.2

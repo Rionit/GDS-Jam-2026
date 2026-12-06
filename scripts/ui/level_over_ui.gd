@@ -12,7 +12,7 @@ const ENDGAME_FADE_DURATION: float = 1.0
 @export var level_complete_panel : Control
 @export var dim_background : ColorRect
 @export var endgame_screen : Control
-
+@export var endgame_dialog : DialogueData
 @export var has_next_level : bool = true
 
 @export var next_level_button : Button
@@ -41,7 +41,6 @@ func show_level_complete(next_scene_path: String) -> void:
 	endgame_screen.visible = not _has_next_level_for_completion
 	next_level_button.visible = _has_next_level_for_completion
 	endgame_image.visible = not _has_next_level_for_completion
-
 	var next_scene_is_valid := not _next_level_scene_path.is_empty() \
 		and ResourceLoader.exists(_next_level_scene_path)
 	next_level_button.disabled = not next_scene_is_valid
@@ -65,6 +64,8 @@ func _play_intro_tween() -> void:
 		endgame_screen.modulate = Color.WHITE
 	else:
 		endgame_screen.modulate = Color.BLACK
+		DialogueManager.add_dialogue_to_queue(endgame_dialog)
+		await DialogueManager.monologue_finished
 		_endgame_fade_tween = create_tween()
 		_endgame_fade_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 		_endgame_fade_tween.tween_property(

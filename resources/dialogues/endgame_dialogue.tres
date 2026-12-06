@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://doonb23608l40"]
+
+[ext_resource type="Script" uid="uid://dconrhkxmexch" path="res://scripts/monologue_line.gd" id="1_fr8vh"]
+[ext_resource type="Script" uid="uid://hnyoy4rqksvp" path="res://scripts/dialogue_data.gd" id="2_baiba"]
+
+[sub_resource type="Resource" id="Resource_bahl2"]
+script = ExtResource("1_fr8vh")
+text = "It took our [shake][color=#8fed39]kākāpō[/color][/shake] a tremendous amount of time, but after all the struggle, he found his beloved mate."
+metadata/_custom_type_script = "uid://dconrhkxmexch"
+
+[sub_resource type="Resource" id="Resource_2pukq"]
+script = ExtResource("1_fr8vh")
+text = "With the mating ritual over, his beloved will lay her eggs and their children will hatch soon, a victory for the endangered species."
+metadata/_custom_type_script = "uid://dconrhkxmexch"
+
+[sub_resource type="Resource" id="Resource_np2pn"]
+script = ExtResource("1_fr8vh")
+text = "Now, [shake][color=#8fed39]everything will be okay[/color][/shake].
+"
+metadata/_custom_type_script = "uid://dconrhkxmexch"
+
+[resource]
+script = ExtResource("2_baiba")
+dialogue_id = &"endgame_dialogue"
+lines = Array[ExtResource("1_fr8vh")]([SubResource("Resource_bahl2"), SubResource("Resource_2pukq"), SubResource("Resource_np2pn")])
+freeze_game = true
+play_once = true
+metadata/_custom_type_script = "uid://hnyoy4rqksvp"

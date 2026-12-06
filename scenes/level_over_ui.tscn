@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cy1u6gjlc8tnc" path="res://scripts/ui/level_over_ui.gd" id="1_2wier"]
 [ext_resource type="Texture2D" uid="uid://ckcmc63aj8sti" path="res://sprites/endgame.png" id="2_htxgf"]
+[ext_resource type="Resource" uid="uid://doonb23608l40" path="res://resources/dialogues/endgame_dialogue.tres" id="2_xnsm2"]
 
 [node name="LevelOverUI" type="Control" unique_id=916016865 node_paths=PackedStringArray("times_died_label", "times_died_header", "endgame_image", "level_complete_panel", "dim_background", "endgame_screen", "next_level_button", "main_menu_button", "exit_game_button", "endgame_main_menu_button", "endgame_exit_game_button")]
 process_mode = 3
@@ -19,6 +20,7 @@ endgame_image = NodePath("EndgameScreen/EndgameImage")
 level_complete_panel = NodePath("Panel")
 dim_background = NodePath("Dim")
 endgame_screen = NodePath("EndgameScreen")
+endgame_dialog = ExtResource("2_xnsm2")
 next_level_button = NodePath("Panel/Margin/VBox/NextLevelButton")
 main_menu_button = NodePath("Panel/Margin/VBox/MainMenuButton")
 exit_game_button = NodePath("Panel/Margin/VBox/ExitGameButton")
@@ -68,64 +70,6 @@ theme_override_font_sizes/font_size = 32
 text = "LEVEL COMPLETED!"
 horizontal_alignment = 1
 
-[node name="EndgameScreen" type="Control" parent="."]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-z_index = 1
-
-[node name="EndgameImage" type="TextureRect" parent="EndgameScreen" unique_id=561512764]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("2_htxgf")
-expand_mode = 1
-stretch_mode = 6
-
-[node name="ThanksForPlaying" type="Label" parent="EndgameScreen"]
-custom_minimum_size = Vector2(0, 72)
-layout_mode = 1
-anchor_right = 1.0
-offset_top = 48.0
-offset_bottom = 120.0
-theme_override_font_sizes/font_size = 56
-text = "THANKS FOR PLAYING"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="EndgameMainMenuButton" type="Button" parent="EndgameScreen"]
-custom_minimum_size = Vector2(280, 72)
-layout_mode = 1
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 32.0
-offset_top = -96.0
-offset_right = 312.0
-offset_bottom = -24.0
-theme_override_font_sizes/font_size = 28
-text = "Return to main menu"
-
-[node name="EndgameExitGameButton" type="Button" parent="EndgameScreen"]
-custom_minimum_size = Vector2(280, 72)
-layout_mode = 1
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -312.0
-offset_top = -96.0
-offset_right = -32.0
-offset_bottom = -24.0
-theme_override_font_sizes/font_size = 28
-text = "Exit game"
-
 [node name="TimesDiedHeader" type="Label" parent="Panel/Margin/VBox" unique_id=1836305038]
 layout_mode = 2
 text = "Times extinct:"
@@ -153,6 +97,67 @@ text = "Return to main menu"
 [node name="ExitGameButton" type="Button" parent="Panel/Margin/VBox" unique_id=1217241418]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
+text = "Exit game"
+
+[node name="EndgameScreen" type="Control" parent="." unique_id=537125987]
+visible = false
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EndgameImage" type="TextureRect" parent="EndgameScreen" unique_id=561512764]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_htxgf")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ThanksForPlaying" type="Label" parent="EndgameScreen" unique_id=1882807828]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 48.0
+offset_bottom = 120.0
+theme_override_font_sizes/font_size = 56
+text = "THANKS FOR PLAYING"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EndgameMainMenuButton" type="Button" parent="EndgameScreen" unique_id=1991383780]
+custom_minimum_size = Vector2(280, 72)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = -96.0
+offset_right = 312.0
+offset_bottom = -24.0
+theme_override_font_sizes/font_size = 28
+text = "Return to main menu"
+
+[node name="EndgameExitGameButton" type="Button" parent="EndgameScreen" unique_id=1269762561]
+custom_minimum_size = Vector2(280, 72)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -312.0
+offset_top = -96.0
+offset_right = -32.0
+offset_bottom = -24.0
+theme_override_font_sizes/font_size = 28
 text = "Exit game"
 
 [connection signal="pressed" from="Panel/Margin/VBox/NextLevelButton" to="." method="_on_next_level_pressed"]
