@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b4e3y5mqgcb7y" path="res://scripts/audio/music.gd" id="1_q7acc"]
 [ext_resource type="AudioStream" uid="uid://cavu3amnf4trv" path="res://audio/music/menu.mp3" id="2_ban20"]
 [ext_resource type="AudioStream" uid="uid://btgn8nhoo4mjl" path="res://audio/music/bg_music.mp3" id="3_o5540"]
+[ext_resource type="AudioStream" uid="uid://crc4uko3qr5d5" path="res://audio/room_tones/ambient_forest.mp3" id="4_hquuc"]
 [ext_resource type="Script" uid="uid://csbfdp27g53sv" path="res://scripts/audio/audio_library.gd" id="4_qmcs3"]
 [ext_resource type="Script" uid="uid://d07f15qj6euyv" path="res://scripts/audio/sfx.gd" id="5_jgf1q"]
 [ext_resource type="AudioStream" uid="uid://dpw5jgkqbilvd" path="res://audio/sfx/fart1.mp3" id="10_b3gf6"]
@@ -160,13 +161,14 @@ script = ExtResource("5_jgf1q")
 tag = "game_over"
 keywords = PackedStringArray()
 streams = Array[AudioStream]([ExtResource("12_ikubc")])
-volume_db = -7.0
+volume_db = -11.5
 
 [sub_resource type="Resource" id="Resource_qmcs3"]
 script = ExtResource("5_jgf1q")
 tag = "cage_close"
 keywords = PackedStringArray()
 streams = Array[AudioStream]([ExtResource("13_q7acc")])
+volume_db = -5.5
 
 [sub_resource type="Resource" id="Resource_jgf1q"]
 script = ExtResource("5_jgf1q")
@@ -186,19 +188,21 @@ script = ExtResource("5_jgf1q")
 tag = "poacher_cage_run"
 keywords = PackedStringArray()
 streams = Array[AudioStream]([ExtResource("16_qmcs3")])
+volume_db = -28.5
 
 [sub_resource type="Resource" id="Resource_2neud"]
 script = ExtResource("5_jgf1q")
 tag = "hey_poacher"
 keywords = PackedStringArray()
 streams = Array[AudioStream]([ExtResource("17_jgf1q")])
+volume_db = -17.5
 
 [sub_resource type="Resource" id="Resource_b3gf6"]
 script = ExtResource("5_jgf1q")
 tag = "leaves_trap"
 keywords = PackedStringArray()
 streams = Array[AudioStream]([ExtResource("18_n52gk")])
-volume_db = -7.0
+volume_db = -11.5
 
 [sub_resource type="Resource" id="Resource_8i5ql"]
 script = ExtResource("5_jgf1q")
@@ -206,19 +210,21 @@ tag = "leaves_trap_fall"
 keywords = PackedStringArray()
 streams = Array[AudioStream]([ExtResource("19_wpbyn")])
 pitch_randomness = 0.01
-volume_db = -11.0
+volume_db = -9.5
 
 [sub_resource type="Resource" id="Resource_4adfn"]
 script = ExtResource("5_jgf1q")
 tag = "meow"
 keywords = PackedStringArray()
 streams = Array[AudioStream]([ExtResource("20_2neud")])
+volume_db = -17.0
 
 [sub_resource type="Resource" id="Resource_rwtp3"]
 script = ExtResource("5_jgf1q")
 tag = "bush_punch"
 keywords = PackedStringArray()
 streams = Array[AudioStream]([ExtResource("21_b3gf6")])
+volume_db = -8.5
 
 [sub_resource type="Resource" id="Resource_ban20"]
 script = ExtResource("5_jgf1q")
@@ -231,18 +237,21 @@ script = ExtResource("5_jgf1q")
 tag = "question"
 keywords = PackedStringArray()
 streams = Array[AudioStream]([ExtResource("23_4adfn")])
+pitch_randomness = 0.2
 
 [sub_resource type="Resource" id="Resource_f8c8l"]
 script = ExtResource("5_jgf1q")
 tag = "cuckoo"
 keywords = PackedStringArray()
 streams = Array[AudioStream]([ExtResource("24_rwtp3")])
+pitch_randomness = 0.2
 
 [sub_resource type="Resource" id="Resource_72ak2"]
 script = ExtResource("5_jgf1q")
 tag = "level_complete"
 keywords = PackedStringArray()
 streams = Array[AudioStream]([ExtResource("27_cq456")])
+volume_db = -4.0
 
 [sub_resource type="Resource" id="Resource_yj72v"]
 script = ExtResource("5_jgf1q")
@@ -251,10 +260,18 @@ keywords = PackedStringArray()
 streams = Array[AudioStream]([ExtResource("28_f8c8l")])
 pitch_randomness = 0.14
 pitch_scale = 0.5
+volume_db = -12.5
+
+[sub_resource type="Resource" id="Resource_vyqds"]
+script = ExtResource("5_jgf1q")
+tag = "ambient_forest"
+keywords = PackedStringArray()
+streams = Array[AudioStream]([ExtResource("4_hquuc")])
+volume_db = -25.5
 
 [resource]
 script = ExtResource("4_qmcs3")
-sound_effects = Array[ExtResource("5_jgf1q")]([SubResource("Resource_dk7ao"), SubResource("Resource_oasep"), SubResource("Resource_o5540"), SubResource("Resource_ikubc"), SubResource("Resource_q7acc"), SubResource("Resource_abf41"), SubResource("Resource_hvytk"), SubResource("Resource_72jes"), SubResource("Resource_qmcs3"), SubResource("Resource_jgf1q"), SubResource("Resource_n52gk"), SubResource("Resource_wpbyn"), SubResource("Resource_2neud"), SubResource("Resource_b3gf6"), SubResource("Resource_8i5ql"), SubResource("Resource_4adfn"), SubResource("Resource_rwtp3"), SubResource("Resource_ban20"), SubResource("Resource_cq456"), SubResource("Resource_f8c8l"), SubResource("Resource_72ak2"), SubResource("Resource_yj72v")])
+sound_effects = Array[ExtResource("5_jgf1q")]([SubResource("Resource_dk7ao"), SubResource("Resource_oasep"), SubResource("Resource_o5540"), SubResource("Resource_ikubc"), SubResource("Resource_q7acc"), SubResource("Resource_abf41"), SubResource("Resource_hvytk"), SubResource("Resource_72jes"), SubResource("Resource_qmcs3"), SubResource("Resource_jgf1q"), SubResource("Resource_n52gk"), SubResource("Resource_wpbyn"), SubResource("Resource_2neud"), SubResource("Resource_b3gf6"), SubResource("Resource_8i5ql"), SubResource("Resource_4adfn"), SubResource("Resource_rwtp3"), SubResource("Resource_ban20"), SubResource("Resource_cq456"), SubResource("Resource_f8c8l"), SubResource("Resource_72ak2"), SubResource("Resource_yj72v"), SubResource("Resource_vyqds")])
 music_tracks = Array[ExtResource("1_q7acc")]([SubResource("Resource_w3w2s"), SubResource("Resource_3753a"), SubResource("Resource_hquuc"), SubResource("Resource_mwt6g")])
 room_tones = Array[ExtResource("15_roomtone")]([SubResource("Resource_rt1"), SubResource("Resource_rt2")])
 metadata/_custom_type_script = "uid://csbfdp27g53sv"

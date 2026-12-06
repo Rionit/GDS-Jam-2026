@@ -17,7 +17,9 @@ extends Node3D
 
 func _ready() -> void:
 	await get_tree().create_timer(0.01).timeout
-	AudioManager.play_bgm("bg_music")
+	AudioManager.stop_all_sfx(true)
+	AudioManager.play_bgm("bg_music") 
+	AudioManager.play_sfx("ambient_forest")
 	var had_death := false
 	var chosen_dialogue: DialogueData = null
 	
