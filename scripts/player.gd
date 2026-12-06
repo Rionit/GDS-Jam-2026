@@ -454,6 +454,7 @@ func _try_jump() -> void:
 		return
 
 	velocity.y = jump_velocity
+	AudioManager.play_sfx("jump")
 	_jump_buffer_timer = 0.0
 	_coyote_timer = 0.0
 
@@ -469,6 +470,7 @@ func _move(input: Vector2, delta: float) -> void:
 
 	velocity.x = move_toward(velocity.x, target_velocity.x, rate * delta)
 	velocity.z = move_toward(velocity.z, target_velocity.z, rate * delta)
+	
 
 
 # --- Presentation -----------------------------------------------------------
@@ -529,6 +531,7 @@ func _play_animation(animation: StringName) -> void:
 
 	if sprite.animation != animation:
 		sprite.play(animation)
+		
 
 
 # --- Beaks / held item -------------------------------------------------------
@@ -652,6 +655,7 @@ func _set_trap_warning_visible(visible_value: bool) -> void:
 		return
 
 	_show_trap_warning()
+	
 
 
 func _show_trap_warning() -> void:
@@ -663,7 +667,7 @@ func _show_trap_warning() -> void:
 	exclamation_mark.visible = true
 	exclamation_mark.rotation.z = 0.0
 	exclamation_mark.scale = Vector3.ZERO
-
+	AudioManager.play_sfx("question")
 	_trap_warning_tween = create_tween()
 	_trap_warning_tween.tween_property(exclamation_mark, "scale", Vector3.ONE, 0.1).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	_trap_warning_tween.tween_callback(_start_trap_warning_loop)
@@ -736,6 +740,7 @@ func _show_berry_prompt() -> void:
 	question_mark.visible = true
 	question_mark.rotation.z = 0.0
 	question_mark.scale = Vector3.ZERO
+	AudioManager.play_sfx("question")
 
 	_berry_prompt_tween = create_tween()
 	_berry_prompt_tween.tween_property(question_mark, "scale", Vector3.ONE, 0.1).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
@@ -816,7 +821,7 @@ func _play_death_camera_shake(duration: float = 0.25, strength: float = 0.18) ->
 	_camera_shake_tween.tween_property(_camera, "position", origin + Vector3(strength * 0.8, -strength * 0.25, 0.0), duration * 0.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	_camera_shake_tween.tween_property(_camera, "position", origin + Vector3(-strength * 0.4, strength * 0.15, 0.0), duration * 0.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	_camera_shake_tween.tween_property(_camera, "position", origin, duration * 0.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-
+	AudioManager.play_sfx("leaves_trap_fall")
 
 func _update_beak_facing() -> void:
 	for beak in _beak_origins:

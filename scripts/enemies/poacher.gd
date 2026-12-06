@@ -30,6 +30,7 @@ func _play_captured_animation() -> void:
 		return
 	if captured_animation != &"" and enemy_sprite.sprite_frames.has_animation(captured_animation):
 		enemy_sprite.play(captured_animation)
+		AudioManager.play_sfx("cage_close")
 
 
 func _update_enemy_animation() -> void:
@@ -41,3 +42,4 @@ func _update_enemy_animation() -> void:
 func get_repulsed() -> void:
 	_is_capturing_player = false
 	super.get_repulsed()
+	

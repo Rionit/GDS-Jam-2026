@@ -6,7 +6,7 @@ extends Control
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	settings_panel.hide()
-
+	
 func _on_play_pressed() -> void:
 	GameManager.start_game()
 
