@@ -201,7 +201,7 @@ func kill_player(death_message: String, death_type: StringName, source: Node = n
 		pause_menu.hide()
 	_hide_all_overlays()
 	if death_screen and death_screen.has_method("show_death"):
-		death_screen.show_death(death_type)
+		death_screen.show_death(death_message)
 		AudioManager.play_sfx("game_over")
 
 ## Pauses gameplay and transitions into the level-complete state.
