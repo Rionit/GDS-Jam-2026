@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://b0f8ks3xy1431"]
+
+[ext_resource type="Script" uid="uid://dconrhkxmexch" path="res://scripts/monologue_line.gd" id="1_fjhc2"]
+[ext_resource type="Script" uid="uid://hnyoy4rqksvp" path="res://scripts/dialogue_data.gd" id="2_kj121"]
+
+[sub_resource type="Resource" id="Resource_bahl2"]
+script = ExtResource("1_fjhc2")
+text = "As our [shake][color=#8fed39]kākāpō[/color][/shake] male is getting closer to his love, he tries [shake][color=#8fed39]calling[/color][/shake] to her with his specific, low-pitched voice. [color=#BDBDBD](R button)[/color]. "
+metadata/_custom_type_script = "uid://dconrhkxmexch"
+
+[sub_resource type="Resource" id="Resource_2pukq"]
+script = ExtResource("1_fjhc2")
+text = "But there are also numerous [shake][color=#aa2726]predators[/color][/shake] on the road, eager to receive any hint of his whereabouts."
+metadata/_custom_type_script = "uid://dconrhkxmexch"
+
+[sub_resource type="Resource" id="Resource_np2pn"]
+script = ExtResource("1_fjhc2")
+text = "Our [shake][color=#8fed39]filming squad[/color][/shake] is present on the scene to witness the end of our male's long journey.
+"
+metadata/_custom_type_script = "uid://dconrhkxmexch"
+
+[resource]
+script = ExtResource("2_kj121")
+dialogue_id = &"level_5_start"
+lines = Array[ExtResource("1_fjhc2")]([SubResource("Resource_bahl2"), SubResource("Resource_2pukq"), SubResource("Resource_np2pn")])
+freeze_game = true
+play_once = true
+metadata/_custom_type_script = "uid://hnyoy4rqksvp"
