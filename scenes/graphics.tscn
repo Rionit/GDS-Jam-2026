@@ -12,8 +12,7 @@ background_mode = 1
 sky = SubResource("Sky_8mfl5")
 ambient_light_source = 3
 tonemap_mode = 1
-tonemap_exposure = 1.1
-tonemap_white = 2.0
+tonemap_exposure = 0.8
 
 [node name="Graphics" type="Node" unique_id=1622395327]
 
