@@ -190,7 +190,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.404906, 0, 2.6914368)
 trap_id = &"hint"
 
 [node name="CameraCrew" parent="." unique_id=321621029 instance=ExtResource("11_fskiw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4390383, 0.075100124, 1.5409555)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.439, 0, 1.541)
 repulsion_targets = Array[StringName]([&"cat"])
 
 [node name="LevelData" type="Node" parent="." unique_id=1922137700 node_paths=PackedStringArray("exit_points")]

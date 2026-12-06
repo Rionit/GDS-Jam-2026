@@ -1,11 +1,57 @@
 [gd_scene format=3 uid="uid://dwg8bcxpf7vfd"]
 
 [ext_resource type="Script" uid="uid://qy3l4rwdo5jj" path="res://scripts/camera/camera_crew.gd" id="1_56dco"]
-[ext_resource type="Texture2D" uid="uid://n5dcalulf67f" path="res://sprites/camera_crew/camera_crew.png" id="2_camera"]
+[ext_resource type="Script" uid="uid://kntym1gy3oqm" path="res://scripts/rotator.gd" id="2_46xbn"]
+[ext_resource type="Texture2D" uid="uid://btrwmdf7u86tn" path="res://sprites/camera_crew/camera_idle.png" id="3_nckse"]
+[ext_resource type="Texture2D" uid="uid://3ngqc5fp37n8" path="res://sprites/camera_crew/camera_walk_spritesheet.png" id="4_uiqcj"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_enemy"]
 radius = 0.3
 height = 1.2
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bfu8x"]
+atlas = ExtResource("4_uiqcj")
+region = Rect2(0, 0, 2430, 2217)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dxqtl"]
+atlas = ExtResource("4_uiqcj")
+region = Rect2(2430, 0, 2430, 2217)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ijv1q"]
+atlas = ExtResource("4_uiqcj")
+region = Rect2(4860, 0, 2430, 2217)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lwx4a"]
+atlas = ExtResource("4_uiqcj")
+region = Rect2(7290, 0, 2430, 2217)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bfu8x"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_nckse")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bfu8x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dxqtl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ijv1q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lwx4a")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 8.0
+}]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_d8lsv"]
 radius = 3.5
@@ -16,10 +62,10 @@ radius = 0.25
 [sub_resource type="SphereShape3D" id="SphereShape3D_repulsion"]
 radius = 3.0
 
-[node name="CameraCrew" type="CharacterBody3D" unique_id=307987959 node_paths=PackedStringArray("sprite", "repulsion_area", "navigation_agent", "_spotting_area", "_attack_area") groups=["camera_crew"]]
+[node name="CameraCrew" type="CharacterBody3D" unique_id=307987959 node_paths=PackedStringArray("repulsion_area", "navigation_agent", "_spotting_area", "_attack_area", "enemy_sprite") groups=["camera_crew"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.035844177, 0)
 collision_layer = 2
 script = ExtResource("1_56dco")
-sprite = NodePath("Sprite3D")
 repulsion_targets = Array[StringName]([&"poacher", &"snake"])
 repulsion_area = NodePath("RepulsionArea")
 patrol_path_open = false
@@ -29,6 +75,7 @@ poop_stop_distance = 0.1
 navigation_agent = NodePath("NavigationAgent3D")
 _spotting_area = NodePath("SpottingArea")
 _attack_area = NodePath("AttackArea")
+enemy_sprite = NodePath("Rotator/CharacterSprite")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1854010179]
 path_desired_distance = 0.25
@@ -38,10 +85,19 @@ target_desired_distance = 0.25
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 shape = SubResource("CapsuleShape3D_enemy")
 
-[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1657338064 groups=["camera_crew"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
-pixel_size = 0.006
-texture = ExtResource("2_camera")
+[node name="Rotator" type="Node3D" parent="." unique_id=1150123997]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0.40391824, 0)
+script = ExtResource("2_46xbn")
+metadata/_custom_type_script = "uid://kntym1gy3oqm"
+
+[node name="CharacterSprite" type="AnimatedSprite3D" parent="Rotator" unique_id=433852379]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.64, 0)
+pixel_size = 0.001
+alpha_cut = 2
+sprite_frames = SubResource("SpriteFrames_bfu8x")
+animation = &"walk"
+autoplay = "idle"
+frame_progress = 0.50555974
 
 [node name="SpottingArea" type="Area3D" parent="." unique_id=327944155]
 collision_layer = 4

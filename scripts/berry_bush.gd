@@ -27,9 +27,12 @@ func _on_interact_area_body_entered(body: Node3D) -> void:
 	if body is PlayerController:
 		is_interactable = true
 		player = body
+		player.show_question_mark()
 
 func _on_interact_area_body_exited(body: Node3D) -> void:
 	if body is PlayerController:
+		if player != null and is_instance_valid(player):
+			player.hide_question_mark()
 		is_interactable = false
 		player = null
 

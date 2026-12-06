@@ -6,7 +6,6 @@ class_name CameraCrew
 @export_category("Player behavior")
 @export_range(0.5, 10.0, 0.1) var orbit_radius: float = 2.0
 @export_range(0.1, 5.0, 0.1) var orbit_pause_duration: float = 1.0
-@export var sprite: Sprite3D
 
 @export_category("Repulsion")
 @export var repulsion_targets: Array[StringName] = []
@@ -28,6 +27,9 @@ func _ready() -> void:
 	_random.randomize()
 	if repulsion_area != null and not repulsion_area.body_entered.is_connected(_on_repulsion_area_body_entered):
 		repulsion_area.body_entered.connect(_on_repulsion_area_body_entered)
+	if not Engine.is_editor_hint():
+		_update_enemy_facing()
+		_update_enemy_animation()
 
 
 func chase_character(target) -> void:
@@ -37,6 +39,7 @@ func chase_character(target) -> void:
 		_orbit_retry_remaining = 0.0
 	super.chase_character(target)
 
+
 func get_cucked(player: PlayerController) -> void:
 	if is_instance_valid(player):
 		if movement_state == MovementState.PATROLLING or movement_state == MovementState.GUARDING \
@@ -45,6 +48,7 @@ func get_cucked(player: PlayerController) -> void:
 				super._remember_patrol_state()
 			_cuckoo_destination = player.global_position
 			movement_state = MovementState.INVESTIGATING
+
 
 func _physics_process(delta: float) -> void:
 	if not Engine.is_editor_hint() and movement_state == MovementState.CHASING and current_target is PlayerController:
@@ -62,12 +66,12 @@ func _chase_current_target() -> void:
 		return
 
 	var player := current_target as PlayerController
-	_face_player(player)
 	if _has_orbit_target:
 		_move_toward(_orbit_target, waypoint_stop_distance)
 	else:
 		velocity = Vector3.ZERO
 		move_and_slide()
+	_face_player(player)
 
 
 func _update_orbit_target(player: PlayerController, delta: float) -> void:
@@ -147,9 +151,22 @@ func _get_orbit_candidate_for_angle(player: PlayerController, angle: float) -> V
 	candidate.y = global_position.y
 	return candidate
 
+
 func _face_player(player: Node3D) -> void:
-	if sprite != null:
-		sprite.flip_h = global_position.x < player.global_position.x
+	if enemy_sprite == null or not flips or not is_instance_valid(player):
+		return
+
+	var face_x := player.global_position.x - global_position.x
+	if absf(face_x) <= 0.01:
+		return
+
+	var left := face_x < 0.0
+	if not sprite_default_faces_right:
+		left = not left
+
+	_facing_left = left
+	enemy_sprite.flip_h = _facing_left
+
 
 func _on_repulsion_area_body_entered(body: Node3D) -> void:
 	for group in repulsion_targets:

@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://j8c4pp8swkgj" path="res://scripts/camera/camera_occlusion_ray.gd" id="9_occlusion"]
 [ext_resource type="Texture2D" uid="uid://b267yc4gqla3x" path="res://sprites/poacher/cage.png" id="11_f1ej7"]
 [ext_resource type="PackedScene" uid="uid://cvld68rvxp33a" path="res://scenes/ingame_ui.tscn" id="13_jej6c"]
+[ext_resource type="Texture2D" uid="uid://duhsm4w8vk23n" path="res://sprites/bird/question_mark.png" id="13_qfm1y"]
 [ext_resource type="PackedScene" uid="uid://biv28thbvlpkp" path="res://scenes/level_over_ui.tscn" id="16_a8ls1"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ofe37"]
@@ -137,12 +138,13 @@ animations = [{
 [sub_resource type="SphereShape3D" id="SphereShape3D_2d5gv"]
 radius = 3.0
 
-[node name="Player" type="CharacterBody3D" unique_id=752721606 node_paths=PackedStringArray("camera_rig", "sprite", "exclamation_mark", "cuckoo_vfx_spawn", "cuckoo_area", "poop_spawn_point") groups=["player"]]
+[node name="Player" type="CharacterBody3D" unique_id=752721606 node_paths=PackedStringArray("camera_rig", "sprite", "exclamation_mark", "question_mark", "cuckoo_vfx_spawn", "cuckoo_area", "poop_spawn_point") groups=["player"]]
 collision_layer = 2
 script = ExtResource("1_qlg0r")
 camera_rig = NodePath("CameraRig")
 sprite = NodePath("Rotator/CharacterSprite")
 exclamation_mark = NodePath("Rotator/ExclamationMark")
+question_mark = NodePath("Rotator/QuestionMark")
 cuckoo_vfx_spawn = NodePath("CuckooSpawn")
 cuckoo_scene = ExtResource("2_f1ej7")
 cuckoo_radius = 3.5
@@ -199,6 +201,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.001992464, 0.92347085, 0)
 visible = false
 pixel_size = 0.001
 texture = ExtResource("8_ur7pv")
+
+[node name="QuestionMark" type="Sprite3D" parent="Rotator" unique_id=1868999960]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.001992464, 0.92347085, 0)
+visible = false
+pixel_size = 0.001
+texture = ExtResource("13_qfm1y")
 
 [node name="BeakLocations" type="Node3D" parent="Rotator" unique_id=761173187]
 unique_name_in_owner = true

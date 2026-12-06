@@ -34,6 +34,8 @@ enum BeakState { NONE, IDLE, WALK, JUMP, FALL }
 @export var sprite: AnimatedSprite3D
 ## Sprite used for warning player about nearby trap.
 @export var exclamation_mark: Sprite3D
+## Sprite used for indicating nearby berry bush interaction.
+@export var question_mark: Sprite3D
 ## Cage sprite for capturing by poacher.
 @onready var cage: Sprite3D = $Cage
 
@@ -128,6 +130,9 @@ var _trap_warning_sources: Dictionary = {}
 var _trap_warning_tween: Tween
 var _trap_warning_hide_tween: Tween
 
+var _berry_prompt_tween: Tween
+var _berry_prompt_hide_tween: Tween
+
 func _ready() -> void:
 	_cache_beaks()
 	_update_beak_facing()
@@ -139,6 +144,8 @@ func _ready() -> void:
 	_update_animation()
 	_set_trap_warning_visible(false)
 	_update_trap_warning()
+	if question_mark != null:
+		question_mark.visible = false
 	free_poops = max_poop
 
 	if cuckoo_area != null:
@@ -277,6 +284,7 @@ func die() -> void:
 	_update_animation()
 	_play_death_camera_shake()
 	_set_trap_warning_visible(false)
+	hide_question_mark()
 
 	var event_bus := get_node_or_null("/root/EventBus")
 	if event_bus:
@@ -329,6 +337,16 @@ func clear_trap_warning_source(source: Object) -> void:
 	set_trap_warning_source(source, false)
 
 
+func show_question_mark() -> void:
+	if question_mark == null or is_dead or _trap_hold:
+		return
+	_show_berry_prompt()
+
+
+func hide_question_mark() -> void:
+	_hide_berry_prompt()
+
+
 ## Freezes the player over a trap/hole center. Physics drop is started separately.
 func capture_for_hole(center_global: Vector3) -> void:
 	if is_dead or _trap_hold or _trap_falling:
@@ -343,6 +361,7 @@ func capture_for_hole(center_global: Vector3) -> void:
 
 	_trap_warning_sources.clear()
 	_set_trap_warning_visible(false)
+	hide_question_mark()
 	_update_animation()
 
 
@@ -706,6 +725,79 @@ func _stop_trap_warning_hide_tween() -> void:
 	if _trap_warning_hide_tween and _trap_warning_hide_tween.is_valid():
 		_trap_warning_hide_tween.kill()
 	_trap_warning_hide_tween = null
+
+
+func _show_berry_prompt() -> void:
+	if question_mark == null:
+		return
+	_stop_berry_prompt_hide_tween()
+	_stop_berry_prompt_tween()
+
+	question_mark.visible = true
+	question_mark.rotation.z = 0.0
+	question_mark.scale = Vector3.ZERO
+
+	_berry_prompt_tween = create_tween()
+	_berry_prompt_tween.tween_property(question_mark, "scale", Vector3.ONE, 0.1).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_berry_prompt_tween.tween_callback(_start_berry_prompt_loop)
+
+
+func _start_berry_prompt_loop() -> void:
+	if question_mark == null or not question_mark.visible:
+		return
+	_stop_berry_prompt_tween()
+
+	_berry_prompt_tween = create_tween()
+	_berry_prompt_tween.set_loops()
+
+	# "ding ding" pulse 1
+	_berry_prompt_tween.tween_property(question_mark, "scale", Vector3.ONE * 1.15, 0.10).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_berry_prompt_tween.parallel().tween_property(question_mark, "rotation:z", deg_to_rad(-10.0), 0.10).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_berry_prompt_tween.tween_property(question_mark, "scale", Vector3.ONE, 0.08).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_berry_prompt_tween.parallel().tween_property(question_mark, "rotation:z", deg_to_rad(8.0), 0.08).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+	# "ding ding" pulse 2
+	_berry_prompt_tween.tween_property(question_mark, "scale", Vector3.ONE * 1.12, 0.10).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_berry_prompt_tween.parallel().tween_property(question_mark, "rotation:z", deg_to_rad(-6.0), 0.10).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_berry_prompt_tween.tween_property(question_mark, "scale", Vector3.ONE, 0.10).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_berry_prompt_tween.parallel().tween_property(question_mark, "rotation:z", 0.0, 0.10).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+	# pause
+	_berry_prompt_tween.tween_interval(0.45)
+
+
+func _hide_berry_prompt() -> void:
+	if question_mark == null or not question_mark.visible:
+		return
+	if _berry_prompt_hide_tween and _berry_prompt_hide_tween.is_running():
+		return
+
+	_stop_berry_prompt_tween()
+	_stop_berry_prompt_hide_tween()
+
+	_berry_prompt_hide_tween = create_tween()
+	_berry_prompt_hide_tween.tween_property(question_mark, "scale", Vector3.ZERO, 0.1).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+	_berry_prompt_hide_tween.parallel().tween_property(question_mark, "rotation:z", 0.0, 0.1).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	_berry_prompt_hide_tween.tween_callback(func() -> void:
+		if question_mark == null:
+			return
+		question_mark.visible = false
+		question_mark.scale = Vector3.ONE
+		question_mark.rotation.z = 0.0
+		_berry_prompt_hide_tween = null
+	)
+
+
+func _stop_berry_prompt_tween() -> void:
+	if _berry_prompt_tween and _berry_prompt_tween.is_valid():
+		_berry_prompt_tween.kill()
+	_berry_prompt_tween = null
+
+
+func _stop_berry_prompt_hide_tween() -> void:
+	if _berry_prompt_hide_tween and _berry_prompt_hide_tween.is_valid():
+		_berry_prompt_hide_tween.kill()
+	_berry_prompt_hide_tween = null
 
 
 func _play_death_camera_shake(duration: float = 0.25, strength: float = 0.18) -> void:

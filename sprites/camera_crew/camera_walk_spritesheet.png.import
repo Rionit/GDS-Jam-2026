@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://n5dcalulf67f"
-path.s3tc="res://.godot/imported/camera_crew.png-16933243772c424c905f8bd493015ff1.s3tc.ctex"
+uid="uid://3ngqc5fp37n8"
+path.s3tc="res://.godot/imported/camera_walk_spritesheet.png-06b3392f2ac13bd373a908ad2f5d6a5e.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://sprites/camera_crew/camera_crew.png"
-dest_files=["res://.godot/imported/camera_crew.png-16933243772c424c905f8bd493015ff1.s3tc.ctex"]
+source_file="res://sprites/camera_crew/camera_walk_spritesheet.png"
+dest_files=["res://.godot/imported/camera_walk_spritesheet.png-06b3392f2ac13bd373a908ad2f5d6a5e.s3tc.ctex"]
 
 [params]
 

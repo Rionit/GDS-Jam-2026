@@ -9,7 +9,7 @@ size = Vector3(1, 0.635437, 0.13671875)
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_gsyc7"]
 height = 1.0043945
-radius = 0.8647461
+radius = 1.35
 
 [node name="BerryBush" type="Node3D" unique_id=998236040]
 script = ExtResource("1_johh4")

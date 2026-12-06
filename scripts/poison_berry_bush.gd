@@ -25,10 +25,13 @@ func _refresh_visual() -> void:
 func _on_interact_area_body_entered(body: Node3D) -> void:
 	if body is PlayerController:
 		_player_in_range = body
+		_player_in_range.show_question_mark()
 
 
 func _on_interact_area_body_exited(body: Node3D) -> void:
 	if body == _player_in_range:
+		if _player_in_range != null and is_instance_valid(_player_in_range):
+			_player_in_range.hide_question_mark()
 		_player_in_range = null
 
 

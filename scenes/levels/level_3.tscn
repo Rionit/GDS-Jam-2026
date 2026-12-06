@@ -136,7 +136,7 @@ size = Vector3(16.860107, 6.9136353, 4.0649567)
 [sub_resource type="BoxShape3D" id="BoxShape3D_kva3v"]
 size = Vector3(16.860107, 6.9136353, 9.233185)
 
-[node name="TestGround" type="Node3D" unique_id=2146865985]
+[node name="TestGround2" type="Node3D" unique_id=2146865985]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1931063715]
 environment = SubResource("Environment_lcice")
@@ -544,6 +544,7 @@ curve = SubResource("Curve3D_lgrx1")
 
 [node name="FinishLine" parent="." unique_id=55808778 instance=ExtResource("16_lgrx1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.652417, 0, -38.748833)
+next_level_scene_path = "uid://buyyxtnbqv0lc"
 
 [node name="CockBlock" type="StaticBody3D" parent="." unique_id=1366605732]
 
