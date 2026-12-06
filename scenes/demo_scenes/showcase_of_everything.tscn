@@ -22,6 +22,7 @@
 [ext_resource type="PackedScene" uid="uid://cntnk5pofmv7v" path="res://scenes/poison_berry_bush.tscn" id="19_fj5ep"]
 [ext_resource type="PackedScene" uid="uid://cwkxv05oshiki" path="res://scenes/normal_stone.tscn" id="21_dfygw"]
 [ext_resource type="PackedScene" uid="uid://dbwrfmumiw0ak" path="res://scenes/big_stone.tscn" id="22_83jat"]
+[ext_resource type="PackedScene" uid="uid://cd6fkxy1nukvw" path="res://scenes/poacher.tscn" id="23_83jat"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_eulb4"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -266,5 +267,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.552191, 0.033213153, 10.059
 
 [node name="NormalStone" parent="." unique_id=621335256 instance=ExtResource("22_83jat")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4852247, 0.024960458, 9.854731)
+
+[node name="Poacher" parent="." unique_id=307987959 node_paths=PackedStringArray("patrol_path") instance=ExtResource("23_83jat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8.397186)
+patrol_path = NodePath("../Path3D")
 
 [editable path="WaterFallKillZone"]

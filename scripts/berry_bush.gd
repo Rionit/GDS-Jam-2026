@@ -40,3 +40,4 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact") and is_interactable and bush.texture == BUSH_WITH_BERRIES:
 		player.refill_poops()
 		bush.texture = BUSH
+		AudioManager.play_sfx("pick_berry")

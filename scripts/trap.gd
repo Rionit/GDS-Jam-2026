@@ -179,7 +179,6 @@ func _on_defuse_area_body_entered(body: Node3D) -> void:
 	_set_player_in_defuse_zone(body, true)
 	_update_warning_for_body(body, true)
 
-
 func _on_defuse_area_body_exited(body: Node3D) -> void:
 	_set_player_in_defuse_zone(body, false)
 	_update_warning_for_body(body, false)

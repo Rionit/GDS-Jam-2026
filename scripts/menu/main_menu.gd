@@ -5,9 +5,11 @@ extends Control
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	AudioManager.play_bgm("menu")
 	settings_panel.hide()
-
+	
 func _on_play_pressed() -> void:
+	AudioManager.stop_bgm()
 	GameManager.start_game()
 
 func _on_settings_pressed() -> void:

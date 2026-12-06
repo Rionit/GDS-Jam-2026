@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://wc58gtxevri4"]
+
+[ext_resource type="Script" uid="uid://dconrhkxmexch" path="res://scripts/monologue_line.gd" id="1_ch6qo"]
+[ext_resource type="Script" uid="uid://hnyoy4rqksvp" path="res://scripts/dialogue_data.gd" id="2_uyncp"]
+
+[sub_resource type="Resource" id="Resource_vn8yb"]
+script = ExtResource("1_ch6qo")
+text = "The [shake][color=#8fed39]kākāpō[/color][/shake] not only cannot fly, but swim as well."
+metadata/_custom_type_script = "uid://dconrhkxmexch"
+
+[resource]
+script = ExtResource("2_uyncp")
+dialogue_id = &"death_water"
+lines = Array[ExtResource("1_ch6qo")]([SubResource("Resource_vn8yb")])
+freeze_game = true
+play_once = true
+metadata/_custom_type_script = "uid://hnyoy4rqksvp"

@@ -114,7 +114,7 @@ func start_game(scene_path: String = "") -> void:
 	_prepare_scene_change()
 	_set_state(State.PLAYING)
 	get_tree().change_scene_to_file(path)
-
+	
 ## Returns to [code]Constants.MAIN_MENU_SCENE[/code] and sets the state to [code]State.MENU[/code].
 func back_to_menu() -> void:
 	if deaths_this_run > 0:
@@ -201,7 +201,8 @@ func kill_player(death_message: String, death_type: StringName, source: Node = n
 		pause_menu.hide()
 	_hide_all_overlays()
 	if death_screen and death_screen.has_method("show_death"):
-		death_screen.show_death(death_type)
+		death_screen.show_death(death_message)
+		AudioManager.play_sfx("game_over")
 
 ## Pauses gameplay and transitions into the level-complete state.
 func complete_level() -> bool:
@@ -216,6 +217,7 @@ func complete_level() -> bool:
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	get_tree().paused = true
 	_set_state(State.LEVEL_COMPLETE)
+	AudioManager.play_sfx("level_complete")
 	return true
 
 ## Returns true if this trap instance was revealed in a previous death.

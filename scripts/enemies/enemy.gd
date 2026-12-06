@@ -159,6 +159,7 @@ func _reset_anger_level():
 			excl_mark.visible = true
 			excl_mark.scale = Vector3.ONE
 			excl_mark.modulate = Color(1,1,1,1)
+			AudioManager.play_sfx("question")
 
 	reset_tween = create_tween().set_parallel(true)
 	anger_level = 0

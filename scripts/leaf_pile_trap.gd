@@ -24,13 +24,16 @@ func _on_triggered(victim: Node) -> void:
 
 	var center := sprite.global_position if sprite != null else global_position
 	victim.capture_for_hole(center)
+	AudioManager.play_sfx("leaves_trap")
+	
+
 
 	await get_tree().create_timer(capture_delay).timeout
 	if not _can_continue_trap_sequence(victim):
 		return
 
 	victim.release_hole_fall()
-
+	AudioManager.play_sfx("leaves_trap_fall")
 	await get_tree().create_timer(kill_delay).timeout
 	if not _can_continue_trap_sequence(victim):
 		return

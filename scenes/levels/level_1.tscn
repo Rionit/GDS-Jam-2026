@@ -4,7 +4,7 @@
 [ext_resource type="Resource" uid="uid://c0ou5piubx0ql" path="res://resources/dialogues/level_1_start.tres" id="2_dnkej"]
 [ext_resource type="Script" uid="uid://dxax1uef8isyo" path="res://scripts/kill_zone.gd" id="2_excbq"]
 [ext_resource type="TileSet" uid="uid://b3gom5fhs3lkv" path="res://resources/ground_tileset.res" id="3_k0eno"]
-[ext_resource type="Resource" uid="uid://bqw7rlyjaiyhe" path="res://resources/dialogues/death_forest.tres" id="3_mm8aj"]
+[ext_resource type="PackedScene" uid="uid://bc7aggsca5opu" path="res://scenes/graphics.tscn" id="3_mm8aj"]
 [ext_resource type="Texture2D" uid="uid://bfvbewkj2d63l" path="res://sprites/ground_tileset.png" id="4_wsb4q"]
 [ext_resource type="PackedScene" uid="uid://bms567wa6bkrm" path="res://scenes/tree/fallen_tree.tscn" id="6_sk5k4"]
 [ext_resource type="PackedScene" uid="uid://dd5ivlb6mxvag" path="res://scenes/tree_2.tscn" id="7_oc4kc"]
@@ -14,20 +14,6 @@
 [ext_resource type="PackedScene" uid="uid://djfagpi4wf30r" path="res://scenes/player.tscn" id="11_excbq"]
 [ext_resource type="PackedScene" uid="uid://ccgcmutl7o053" path="res://scenes/big_bush.tscn" id="12_iav0o"]
 [ext_resource type="Script" uid="uid://baqsq4ftn8iav" path="res://scripts/managers/level_data.gd" id="15_pb76t"]
-
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_eulb4"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-
-[sub_resource type="Sky" id="Sky_8mfl5"]
-sky_material = SubResource("ProceduralSkyMaterial_eulb4")
-
-[sub_resource type="Environment" id="Environment_lcice"]
-background_mode = 1
-background_color = Color(0.05882353, 0.019607844, 0.019607844, 1)
-sky = SubResource("Sky_8mfl5")
-ambient_light_source = 3
-glow_enabled = true
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_iav0o"]
 size = Vector3(22.186523, 1.9838715, 38.806885)
@@ -87,14 +73,12 @@ size = Vector3(14.59903, 5.8194275, 2.6750336)
 script = ExtResource("1_iav0o")
 level_id = &"level_1"
 first_load_dialogue = ExtResource("2_dnkej")
-death_forest_dialogue = ExtResource("3_mm8aj")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1931063715]
-environment = SubResource("Environment_lcice")
+[node name="Graphics" parent="." unique_id=1622395327 instance=ExtResource("3_mm8aj")]
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=497428356]
-transform = Transform3D(-0.7660445, 0.49240384, 0.4131759, 0, -0.64278764, 0.76604444, 0.6427876, 0.5868241, 0.49240392, 0, 0, 0)
-shadow_enabled = true
+[node name="DirectionalLight3D" parent="Graphics" index="1" unique_id=1434334524]
+light_energy = 1.845
+shadow_opacity = 0.95
 
 [node name="Player" parent="." unique_id=752721606 instance=ExtResource("11_excbq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.47766912, 0, 2.9527903)
@@ -247,4 +231,5 @@ next_level_scene_path = "uid://cnxl6q4i78plg"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24375916, 2.4097137, 0.16840744)
 shape = SubResource("BoxShape3D_excbq")
 
+[editable path="Graphics"]
 [editable path="FinishLine"]
