@@ -126,7 +126,7 @@ text = "Cuckoo"
 [node name="Key" type="Label" parent="Panel/VBox/Controls/Vbox/Zoom" unique_id=810468227]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
-text = "F"
+text = "R"
 
 [node name="Hint" type="Label" parent="Panel/VBox" unique_id=1422352126]
 modulate = Color(1, 1, 1, 0.6)
