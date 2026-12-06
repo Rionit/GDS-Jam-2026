@@ -20,4 +20,5 @@ func _connect_areas() -> void:
 		kill_area.body_entered.connect(_on_kill_area_body_entered)
 
 func _on_kill_area_body_entered(body: Node3D) -> void:
-	GameManager.kill_player(death_message, death_type, body)
+	if _is_player(body):
+		GameManager.kill_player(death_message, death_type, body)

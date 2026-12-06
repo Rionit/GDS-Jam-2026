@@ -156,14 +156,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.207633, 0.041198432, -21.8
 
 [node name="NormalBush5" parent="." unique_id=1184530974 instance=ExtResource("9_qxy0u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.409019, 0.015185952, -21.003283)
+flip_h_chance = 0.3
 
 [node name="Second Row" type="Node3D" parent="." unique_id=641094520]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0112295, 0.015186906, -7.4212203)
 
 [node name="NormalBush3" parent="Second Row" unique_id=237560233 instance=ExtResource("9_qxy0u")]
+flip_h_chance = 0.3
 
 [node name="NormalBush4" parent="Second Row" unique_id=1758173784 instance=ExtResource("9_qxy0u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.180006, 0, -0.002465725)
+flip_h_chance = 0.3
 
 [node name="BigBush5" parent="Second Row" unique_id=1118039052 instance=ExtResource("12_iav0o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.884064, 0.02601105, -0.82165956)
@@ -201,6 +204,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.53552234, 0.041198432, -10
 
 [node name="NormalBush2" parent="Back Row" unique_id=1203152269 instance=ExtResource("9_qxy0u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3843088, 0.015186906, -10.088561)
+flip_h_chance = 0.3
 
 [node name="FallenTree3" parent="Back Row" unique_id=884784220 instance=ExtResource("6_sk5k4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2199318, 9.918213e-05, -10.147953)
@@ -221,6 +225,7 @@ seed = 1713387662
 
 [node name="NormalBush" parent="First Row" unique_id=1242594154 instance=ExtResource("9_qxy0u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.079162, 0, 0.92705727)
+flip_h_chance = 0.3
 
 [node name="BigBush" parent="First Row" unique_id=201604346 instance=ExtResource("12_iav0o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.762444, 0.041198432, -0.004381895)

@@ -54,6 +54,9 @@ func test_level_over_ui_shows_deaths_and_respects_next_level_toggle() -> void:
 	assert_eq(ui.times_died_label.text, "7")
 	assert_eq(ui.times_died_header.text, "Times extinct:")
 	assert_true(ui.next_level_button.visible)
+	assert_true(ui.level_complete_panel.visible)
+	assert_false(ui.endgame_screen.visible)
+	assert_false(ui.endgame_image.visible)
 	assert_true(ui.next_level_button.disabled)
 	assert_eq(ui.times_died_label.modulate.a, 0.0)
 	assert_eq(ui.next_level_button.modulate.a, 0.0)
@@ -69,8 +72,42 @@ func test_level_over_ui_shows_deaths_and_respects_next_level_toggle() -> void:
 	assert_almost_eq(ui.exit_game_button.modulate.a, 1.0, 0.01)
 
 	ui.has_next_level = false
+	ui.show_level_complete("res://scenes/levels/level_1.tscn")
+	assert_false(ui.next_level_button.visible)
+	assert_true(ui.endgame_image.visible)
+
+	ui.has_next_level = true
 	ui.show_level_complete("")
 	assert_false(ui.next_level_button.visible)
+	assert_true(ui.endgame_image.visible)
+
+
+func test_level_over_ui_shows_endgame_image_when_next_level_path_is_empty() -> void:
+	var ui := LEVEL_OVER_UI_SCENE.instantiate() as LevelOverUI
+	add_child_autofree(ui)
+	await wait_process_frames(1)
+
+	ui.show_level_complete("")
+
+	assert_true(ui.visible)
+	assert_true(ui.endgame_image.visible)
+	assert_true(ui.endgame_screen.visible)
+	assert_false(ui.level_complete_panel.visible)
+	assert_false(ui.dim_background.visible)
+	assert_false(ui.next_level_button.visible)
+	assert_eq(ui.endgame_screen.modulate, Color.BLACK)
+	var thanks_label := ui.endgame_screen.get_node("ThanksForPlaying") as Label
+	assert_eq(thanks_label.text, "THANKS FOR PLAYING")
+	assert_eq(thanks_label.horizontal_alignment, HORIZONTAL_ALIGNMENT_CENTER)
+	assert_gt(
+		ui.endgame_main_menu_button.custom_minimum_size.y,
+		ui.main_menu_button.custom_minimum_size.y
+	)
+
+	await get_tree().create_timer(0.5, true).timeout
+	assert_almost_eq(ui.endgame_screen.modulate.r, 0.5, 0.15)
+	await get_tree().create_timer(0.6, true).timeout
+	assert_eq(ui.endgame_screen.modulate, Color.WHITE)
 
 
 func test_kill_player_increments_death_count_only_once() -> void:

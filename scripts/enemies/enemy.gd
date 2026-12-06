@@ -31,6 +31,8 @@ const MAX_ANGER_LEVEL: int = 3
 @export var death_type: StringName = &""
 ## Message fragment appended to "Everything will be OK... If you ".
 @export_multiline var death_message: String = "don't fall in the trap next time..."
+@export var kill_anim_sprite : AnimatedSprite3D
+@export var fight_duration : float
 
 @export_category("Patrol")
 ## Optional Path3D containing the authored patrol waypoints.
@@ -268,7 +270,7 @@ func _on_spotting_area_entered(target):
 	chase_character(target)
 
 func _on_spotting_area_exited(target):
-	if target == current_target:
+	if target == current_target and movement_state != MovementState.ACTING:
 		stop_chasing(false)
 		if movement_state == MovementState.CHASING:
 			change_target_or_return()
@@ -350,12 +352,42 @@ func attack_target(_target: Node3D) -> void:
 	if _target is PlayerController:
 		GameManager.kill_player(death_message, death_type, self)
 	else:
-		# Placeholder .. TODO add fighting anim, during which both the attacker and the victim become invisible
-		# ... during the animation the target gets destroyed. After the animation ends, on_act_finished() will be invoked
-		_target.queue_free() 
+		await animate_fight(_target)
 
-	await get_tree().create_timer(5.0).timeout
+	await get_tree().create_timer(1.0).timeout
+	kill_anim_sprite.visible = false
 	on_act_finished.emit(current_target)
+
+func animate_fight(target : Node3D)-> void:
+	target.process_mode = ProcessMode.PROCESS_MODE_DISABLED
+	
+	kill_anim_sprite.visible = true
+	kill_anim_sprite.scale = Vector3.ZERO
+
+	var animation_tween = create_tween()
+	kill_anim_sprite.play("fight")
+	animation_tween.parallel().tween_property(enemy_sprite, "scale", Vector3.ZERO, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+	#animation_tween.tween_property(target, "scale", Vector3.ZERO, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN).
+	animation_tween.parallel().tween_property(kill_anim_sprite, "scale", Vector3.ONE, 0.6).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+	animation_tween.set_loops()
+	# After previous animating ends, animate rotation (in a wave-like manner) for the attack duration -1.2s
+	animation_tween.tween_property(kill_anim_sprite, "rotation_degrees", Vector3(0, 0, 30), 0.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	animation_tween.parallel().tween_property(kill_anim_sprite, "scale", Vector3(1.1,1.1,1.1), 0.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+	animation_tween.tween_property(kill_anim_sprite, "rotation_degrees", Vector3(0, 0, -30), 0.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	animation_tween.parallel().tween_property(kill_anim_sprite, "scale", Vector3(0.9,0.9,0.9), 0.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+	await get_tree().create_timer(fight_duration - 1.2).timeout
+
+	animation_tween.kill()
+	animation_tween = create_tween()
+	animation_tween.tween_property(kill_anim_sprite, "scale", Vector3.ZERO, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+	animation_tween.parallel().tween_property(enemy_sprite, "scale", Vector3.ONE, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+	await animation_tween.finished
+
 
 func change_if_acting(current_target: Node3D = null) -> void:
 	if movement_state != MovementState.ACTING:

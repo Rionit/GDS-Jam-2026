@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://cp70n4e7ejhsv" path="res://sprites/cat/cat_walk.png" id="4_cxap7"]
 [ext_resource type="Texture2D" uid="uid://4xl0an7xibte" path="res://sprites/bird/exclamation_mark.png" id="5_cxap7"]
 [ext_resource type="Texture2D" uid="uid://duhsm4w8vk23n" path="res://sprites/bird/question_mark.png" id="6_tol8a"]
+[ext_resource type="Texture2D" uid="uid://clj6t5lbp8qfj" path="res://sprites/fight/cloud_1.png" id="7_ic5u8"]
+[ext_resource type="Texture2D" uid="uid://cop2q36h5c23f" path="res://sprites/fight/cloud_2.png" id="8_8px16"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_enemy"]
 radius = 0.3
@@ -61,11 +63,32 @@ animations = [{
 "speed": 8.0
 }]
 
-[node name="Cat" type="CharacterBody3D" unique_id=307987959 node_paths=PackedStringArray("navigation_agent", "excl_marks", "_spotting_area", "_attack_area", "enemy_sprite") groups=["cat"]]
+[sub_resource type="SpriteFrames" id="SpriteFrames_2d5gv"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_ic5u8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_8px16")
+}],
+"loop": 1,
+"name": &"fight",
+"speed": 4.0
+}]
+
+[node name="Cat" type="CharacterBody3D" unique_id=307987959 node_paths=PackedStringArray("kill_anim_sprite", "navigation_agent", "excl_marks", "_spotting_area", "_attack_area", "enemy_sprite") groups=["cat"]]
 collision_layer = 2
 script = ExtResource("1_myi5k")
 death_type = &"cat"
 death_message = "don't let the hungry cat have you for lunch next time..."
+kill_anim_sprite = NodePath("Rotator/Fight")
+fight_duration = 4.0
 patrol_path_open = false
 target_groups = Array[StringName]([&"player", &"snake", &"poacher", &"camera_crew"])
 character_spotting_distance = 10.0
@@ -146,3 +169,10 @@ transform = Transform3D(0.9782547, 0.20740733, 0, -0.20740733, 0.9782547, 0, 0, 
 visible = false
 pixel_size = 0.003
 texture = ExtResource("5_cxap7")
+
+[node name="Fight" type="AnimatedSprite3D" parent="Rotator" unique_id=738395012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5126751, -0.048495665)
+visible = false
+pixel_size = 0.001
+sprite_frames = SubResource("SpriteFrames_2d5gv")
+animation = &"fight"

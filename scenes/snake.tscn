@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://c42hx44txkj7m" path="res://sprites/snake/snake_sprite_2.png" id="4_oj63r"]
 [ext_resource type="Texture2D" uid="uid://4xl0an7xibte" path="res://sprites/bird/exclamation_mark.png" id="5_uotcb"]
 [ext_resource type="Texture2D" uid="uid://duhsm4w8vk23n" path="res://sprites/bird/question_mark.png" id="6_21w4a"]
+[ext_resource type="Texture2D" uid="uid://clj6t5lbp8qfj" path="res://sprites/fight/cloud_1.png" id="7_f07f3"]
+[ext_resource type="Texture2D" uid="uid://cop2q36h5c23f" path="res://sprites/fight/cloud_2.png" id="8_10gix"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_enemy"]
 radius = 0.3
@@ -39,9 +41,29 @@ animations = [{
 "speed": 4.0
 }]
 
-[node name="Snake" type="CharacterBody3D" unique_id=1162126943 node_paths=PackedStringArray("navigation_agent", "excl_marks", "_spotting_area", "_attack_area", "enemy_sprite", "repulsion_sprites") groups=["snake"]]
+[sub_resource type="SpriteFrames" id="SpriteFrames_uotcb"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_f07f3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_10gix")
+}],
+"loop": 1,
+"name": &"fight",
+"speed": 4.0
+}]
+
+[node name="Snake" type="CharacterBody3D" unique_id=1162126943 node_paths=PackedStringArray("kill_anim_sprite", "navigation_agent", "excl_marks", "_spotting_area", "_attack_area", "enemy_sprite", "repulsion_sprites") groups=["snake"]]
 collision_layer = 2
 script = ExtResource("1_1p8c4")
+kill_anim_sprite = NodePath("Rotator/Fight")
 patrol_path_open = false
 character_spotting_distance = 10.0
 poop_spotting_distance = 6.0
@@ -127,3 +149,10 @@ transform = Transform3D(0.9782547, 0.20740733, 0, -0.20740733, 0.9782547, 0, 0, 
 visible = false
 pixel_size = 0.003
 texture = ExtResource("5_uotcb")
+
+[node name="Fight" type="AnimatedSprite3D" parent="Rotator" unique_id=1839004303]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5126751, -0.048495665)
+visible = false
+pixel_size = 0.001
+sprite_frames = SubResource("SpriteFrames_uotcb")
+animation = &"fight"

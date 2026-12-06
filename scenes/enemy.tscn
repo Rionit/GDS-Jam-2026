@@ -66,6 +66,7 @@ collision_layer = 2
 script = ExtResource("1_7p1mj")
 death_type = &"enemy"
 death_message = "don't get caught by the predator next time..."
+fight_duration = null
 patrol_path_open = false
 character_spotting_distance = 10.0
 poop_spotting_distance = 6.0
@@ -130,6 +131,8 @@ transform = Transform3D(0.9257656, 0.32744274, 0.18904912, -0.32744265, 0.944324
 visible = false
 pixel_size = 0.003
 texture = ExtResource("2_md0e3")
+
+[node name="FightSprite" type="AnimatedSprite3D" parent="Rotator" unique_id=386967610]
 
 [node name="SpottingArea" type="Area3D" parent="." unique_id=327944155]
 collision_layer = 4

@@ -136,7 +136,7 @@ animations = [{
 }]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_2d5gv"]
-radius = 3.0
+radius = 6.0
 
 [node name="Player" type="CharacterBody3D" unique_id=752721606 node_paths=PackedStringArray("camera_rig", "sprite", "exclamation_mark", "question_mark", "cuckoo_vfx_spawn", "cuckoo_area", "poop_spawn_point") groups=["player"]]
 collision_layer = 2
@@ -147,10 +147,10 @@ exclamation_mark = NodePath("Rotator/ExclamationMark")
 question_mark = NodePath("Rotator/QuestionMark")
 cuckoo_vfx_spawn = NodePath("CuckooSpawn")
 cuckoo_scene = ExtResource("2_f1ej7")
-cuckoo_radius = 3.5
+cuckoo_radius = 6.0
 cuckoo_area = NodePath("CuckooArea")
 can_cuckoo = false
-cuckoo_targets = Array[StringName]([&"camera_crew", &"enemy_target"])
+cuckoo_targets = Array[StringName]([&"camera_crew", &"cat", &"poacher", &"snake"])
 can_poop = false
 poop_scene = ExtResource("2_d2wvv")
 max_poop = 0
