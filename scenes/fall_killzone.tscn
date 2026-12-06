@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dxhwlok7hkaan"]
+
+[ext_resource type="Script" uid="uid://dxax1uef8isyo" path="res://scripts/kill_zone.gd" id="1_ibyqo"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kmmx4"]
+
+[node name="FallKillZone" type="Node3D" unique_id=1870466519 node_paths=PackedStringArray("kill_area")]
+script = ExtResource("1_ibyqo")
+death_type = "don't go deep into the forest next time..."
+kill_area = NodePath("KillArea")
+
+[node name="KillArea" type="Area3D" parent="." unique_id=427736522]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5078874, 0)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KillArea" unique_id=364299796]
+shape = SubResource("BoxShape3D_kmmx4")

@@ -6,11 +6,11 @@
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_fu486"]
 height = 2.4215088
-radius = 0.45
+radius = 0.9873047
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_3vwf2"]
 height = 1.5853027
-radius = 1.1
+radius = 1.8056641
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_qaqv0"]
 height = 0.33984375
