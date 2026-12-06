@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bwevboydsyupg" path="res://scripts/level_logic.gd" id="1_e0v1o"]
 [ext_resource type="PackedScene" uid="uid://di51xut5816e8" path="res://scenes/water_fall_killzone.tscn" id="1_vm1kt"]
+[ext_resource type="Resource" uid="uid://b0f8ks3xy1431" path="res://resources/dialogues/level_5_start.tres" id="2_idth2"]
 [ext_resource type="PackedScene" uid="uid://dxhwlok7hkaan" path="res://scenes/fall_killzone.tscn" id="2_wnnhf"]
 [ext_resource type="PackedScene" uid="uid://djfagpi4wf30r" path="res://scenes/player.tscn" id="3_ahsud"]
 [ext_resource type="TileSet" uid="uid://b3gom5fhs3lkv" path="res://resources/ground_tileset.res" id="4_iu1q5"]
@@ -116,6 +117,12 @@ backface_collision = true
 [sub_resource type="BoxShape3D" id="BoxShape3D_orjhg"]
 size = Vector3(20.15744, 6.9136353, 28.792297)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_e0v1o"]
+size = Vector3(3.946289, 6.9136353, 4.4121094)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_idth2"]
+size = Vector3(3.6606445, 6.9136353, 5.4873047)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_qaqv0"]
 size = Vector3(24.008827, 6.9136353, 15.272804)
 
@@ -173,6 +180,7 @@ point_count = 1
 
 [node name="TestGround2" type="Node3D" unique_id=2146865985]
 script = ExtResource("1_e0v1o")
+first_load_dialogue = ExtResource("2_idth2")
 
 [node name="WaterFallKillZone" parent="." unique_id=1870466519 instance=ExtResource("1_vm1kt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.596798, 0, -24.772137)
@@ -1230,6 +1238,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.002686, 2.9568138, -18.37
 shape = SubResource("BoxShape3D_orjhg")
 debug_color = Color(0.6238795, 0.35182238, 1, 0.41960785)
 
+[node name="CollisionShape3D8" type="CollisionShape3D" parent="NavigationRegion3D/CockBlock" unique_id=2038130744]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.907219, 2.9568138, -2.147456)
+shape = SubResource("BoxShape3D_e0v1o")
+debug_color = Color(0.6238795, 0.35182238, 1, 0.41960785)
+
+[node name="CollisionShape3D9" type="CollisionShape3D" parent="NavigationRegion3D/CockBlock" unique_id=858997056]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.892944, 2.9568138, -2.6850536)
+shape = SubResource("BoxShape3D_idth2")
+debug_color = Color(0.6238795, 0.35182238, 1, 0.41960785)
+
 [node name="CollisionShape3D5" type="CollisionShape3D" parent="NavigationRegion3D/CockBlock" unique_id=2125815873]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.034044, 2.9568138, -25.135216)
 shape = SubResource("BoxShape3D_qaqv0")
@@ -1355,6 +1373,11 @@ texture = ExtResource("27_lolfx")
 
 [node name="Graphics" parent="." unique_id=1622395327 instance=ExtResource("28_004to")]
 
+[node name="DirectionalLight3D" parent="Graphics" index="1" unique_id=1434334524]
+light_energy = 1.845
+shadow_opacity = 0.95
+
 [editable path="WaterFallKillZone"]
 [editable path="FallKillZone"]
 [editable path="FinishLine"]
+[editable path="Graphics"]

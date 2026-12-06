@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://bo25m5afik6sf"]
+
+[ext_resource type="Script" uid="uid://dconrhkxmexch" path="res://scripts/monologue_line.gd" id="1_xg3u6"]
+[ext_resource type="Script" uid="uid://hnyoy4rqksvp" path="res://scripts/dialogue_data.gd" id="2_et310"]
+
+[sub_resource type="Resource" id="Resource_bahl2"]
+script = ExtResource("1_xg3u6")
+text = "A kākāpō has many enemies. Sometimes they even block his way."
+metadata/_custom_type_script = "uid://dconrhkxmexch"
+
+[sub_resource type="Resource" id="Resource_2pukq"]
+script = ExtResource("1_xg3u6")
+text = "However, our brave little bird has a plan of himself. He uses his special [shake]\"diversionary maneuver\"[/shake]."
+metadata/_custom_type_script = "uid://dconrhkxmexch"
+
+[sub_resource type="Resource" id="Resource_np2pn"]
+script = ExtResource("1_xg3u6")
+text = "After eating red berries, he produces a natural fertilizer that attracts other animals! 
+"
+metadata/_custom_type_script = "uid://dconrhkxmexch"
+
+[sub_resource type="Resource" id="Resource_v6ha0"]
+script = ExtResource("1_xg3u6")
+text = "That way, he can distract the enemies and squeeze his way in! What an amazing bird!"
+metadata/_custom_type_script = "uid://dconrhkxmexch"
+
+[resource]
+script = ExtResource("2_et310")
+dialogue_id = &"level_4_start"
+lines = Array[ExtResource("1_xg3u6")]([SubResource("Resource_bahl2"), SubResource("Resource_2pukq"), SubResource("Resource_np2pn"), SubResource("Resource_v6ha0")])
+freeze_game = true
+play_once = true
+metadata/_custom_type_script = "uid://hnyoy4rqksvp"
