@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cnxl6q4i78plg"]
 
 [ext_resource type="PackedScene" uid="uid://djfagpi4wf30r" path="res://scenes/player.tscn" id="1_qsp8v"]
+[ext_resource type="Script" uid="uid://bwevboydsyupg" path="res://scripts/level_logic.gd" id="1_v8d84"]
 [ext_resource type="PackedScene" uid="uid://di51xut5816e8" path="res://scenes/water_fall_killzone.tscn" id="2_nt80m"]
 [ext_resource type="PackedScene" uid="uid://dxhwlok7hkaan" path="res://scenes/fall_killzone.tscn" id="2_tv7cl"]
 [ext_resource type="TileSet" uid="uid://b3gom5fhs3lkv" path="res://resources/ground_tileset.res" id="3_brxtv"]
@@ -103,7 +104,8 @@ backface_collision = true
 [sub_resource type="BoxShape3D" id="BoxShape3D_v8d84"]
 size = Vector3(11.0373535, 2.9806519, 7.2656555)
 
-[node name="TestGround" type="Node3D" unique_id=2146865985]
+[node name="Level2" type="Node3D" unique_id=2146865985]
+script = ExtResource("1_v8d84")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1931063715]
 environment = SubResource("Environment_lcice")
@@ -267,21 +269,27 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2424135, -9.536743e-07, -33
 
 [node name="NormalBush" parent="Bushes" unique_id=497676360 instance=ExtResource("8_v8d84")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.710054, -4.7683716e-07, -23.198662)
+flip_h_chance = 0.3
 
 [node name="NormalBush5" parent="Bushes" unique_id=827942063 instance=ExtResource("8_v8d84")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8079576, -4.7683716e-07, -5.113695)
+flip_h_chance = 0.3
 
 [node name="NormalBush6" parent="Bushes" unique_id=310381253 instance=ExtResource("8_v8d84")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.731944, -4.7683716e-07, -9.08597)
+flip_h_chance = 0.3
 
 [node name="NormalBush2" parent="Bushes" unique_id=1180448269 instance=ExtResource("8_v8d84")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.691658, 0, -23.442186)
+flip_h_chance = 0.3
 
 [node name="NormalBush3" parent="Bushes" unique_id=526035397 instance=ExtResource("8_v8d84")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.11279, 0, -24.979939)
+flip_h_chance = 0.3
 
 [node name="NormalBush4" parent="Bushes" unique_id=1170913704 instance=ExtResource("8_v8d84")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.391968, 0, -25.531149)
+flip_h_chance = 0.3
 
 [node name="Trees" type="Node3D" parent="." unique_id=1683354673]
 

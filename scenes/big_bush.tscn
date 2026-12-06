@@ -1,13 +1,16 @@
 [gd_scene format=3 uid="uid://ccgcmutl7o053"]
 
 [ext_resource type="Script" uid="uid://kntym1gy3oqm" path="res://scripts/rotator.gd" id="1_rm2u3"]
+[ext_resource type="Script" uid="uid://bwxvih0a4m0i0" path="res://scripts/tree/bush_scaler.gd" id="1_s871s"]
 [ext_resource type="Texture2D" uid="uid://bmxx6n076bkge" path="res://sprites/traps/bush.png" id="2_oe5me"]
 [ext_resource type="Script" uid="uid://cicsj5nvyijwj" path="res://scripts/occluder_fade.gd" id="3_oe5me"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qaqv0"]
 size = Vector3(1, 0.7993164, 0.15209961)
 
-[node name="BigBush" type="Node3D" unique_id=1537702825]
+[node name="BigBush" type="Node3D" unique_id=1537702825 node_paths=PackedStringArray("sprite")]
+script = ExtResource("1_s871s")
+sprite = NodePath("Rotator/Sprite3D")
 
 [node name="Rotator" type="Node3D" parent="." unique_id=2102868851]
 transform = Transform3D(2.5, 0, 0, 0, 2.1650634, 1.25, 0, -1.25, 2.1650634, 0, 0.9331803, 0)

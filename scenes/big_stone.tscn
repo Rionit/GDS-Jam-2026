@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dbwrfmumiw0ak"]
 
+[ext_resource type="Script" uid="uid://bwxvih0a4m0i0" path="res://scripts/tree/bush_scaler.gd" id="1_8wsjf"]
 [ext_resource type="Script" uid="uid://kntym1gy3oqm" path="res://scripts/rotator.gd" id="1_vho0y"]
 [ext_resource type="Texture2D" uid="uid://pttyhhgprij8" path="res://sprites/environment/stone.png" id="2_4rsob"]
 [ext_resource type="Script" uid="uid://cicsj5nvyijwj" path="res://scripts/occluder_fade.gd" id="3_4rsob"]
@@ -7,7 +8,9 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_qaqv0"]
 size = Vector3(0.7227783, 0.4293213, 0.044677734)
 
-[node name="BigStone" type="Node3D" unique_id=621335256]
+[node name="BigStone" type="Node3D" unique_id=621335256 node_paths=PackedStringArray("sprite")]
+script = ExtResource("1_8wsjf")
+sprite = NodePath("Rotator/Sprite3D")
 
 [node name="Rotator" type="Node3D" parent="." unique_id=286129770]
 transform = Transform3D(3, 0, 0, 0, 2.598076, 1.5, 0, -1.5, 2.598076, 0, 0.6155654, 0)

@@ -41,13 +41,14 @@ theme_override_constants/separation = 12
 
 [node name="Title" type="Label" parent="Panel/VBox" unique_id=824713110]
 layout_mode = 2
+theme_override_font_sizes/font_size = 32
 text = "Controls"
 horizontal_alignment = 1
 
 [node name="Controls" type="MarginContainer" parent="Panel/VBox" unique_id=1311979552]
 layout_mode = 2
-theme_override_constants/margin_left = 75
-theme_override_constants/margin_right = 75
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_right = 25
 
 [node name="Vbox" type="VBoxContainer" parent="Panel/VBox/Controls" unique_id=1886591952]
 layout_mode = 2
@@ -59,11 +60,28 @@ alignment = 1
 [node name="Name" type="Label" parent="Panel/VBox/Controls/Vbox/Move" unique_id=409873757]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 32
 text = "Move"
 
 [node name="Key" type="Label" parent="Panel/VBox/Controls/Vbox/Move" unique_id=1312319057]
 layout_mode = 2
+theme_override_font_sizes/font_size = 32
 text = "WASD"
+
+[node name="Jump" type="HBoxContainer" parent="Panel/VBox/Controls/Vbox" unique_id=810468222]
+layout_mode = 2
+alignment = 1
+
+[node name="Name" type="Label" parent="Panel/VBox/Controls/Vbox/Jump" unique_id=810468223]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 32
+text = "Jump"
+
+[node name="Key" type="Label" parent="Panel/VBox/Controls/Vbox/Jump" unique_id=810468224]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "SPACE"
 
 [node name="Interact" type="HBoxContainer" parent="Panel/VBox/Controls/Vbox" unique_id=154270803]
 layout_mode = 2
@@ -72,10 +90,12 @@ alignment = 1
 [node name="Name" type="Label" parent="Panel/VBox/Controls/Vbox/Interact" unique_id=663831588]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 32
 text = "Interact"
 
 [node name="Key" type="Label" parent="Panel/VBox/Controls/Vbox/Interact" unique_id=810468218]
 layout_mode = 2
+theme_override_font_sizes/font_size = 32
 text = "E"
 
 [node name="Run" type="HBoxContainer" parent="Panel/VBox/Controls/Vbox" unique_id=810468219]
@@ -85,24 +105,13 @@ alignment = 1
 [node name="Name" type="Label" parent="Panel/VBox/Controls/Vbox/Run" unique_id=810468220]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 32
 text = "Poop"
 
 [node name="Key" type="Label" parent="Panel/VBox/Controls/Vbox/Run" unique_id=810468221]
 layout_mode = 2
+theme_override_font_sizes/font_size = 32
 text = "Q"
-
-[node name="Jump" type="HBoxContainer" parent="Panel/VBox/Controls/Vbox" unique_id=810468222]
-layout_mode = 2
-alignment = 1
-
-[node name="Name" type="Label" parent="Panel/VBox/Controls/Vbox/Jump" unique_id=810468223]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Jump"
-
-[node name="Key" type="Label" parent="Panel/VBox/Controls/Vbox/Jump" unique_id=810468224]
-layout_mode = 2
-text = "Space"
 
 [node name="Zoom" type="HBoxContainer" parent="Panel/VBox/Controls/Vbox" unique_id=810468225]
 layout_mode = 2
@@ -111,16 +120,20 @@ alignment = 1
 [node name="Name" type="Label" parent="Panel/VBox/Controls/Vbox/Zoom" unique_id=810468226]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 32
 text = "Cuckoo"
 
 [node name="Key" type="Label" parent="Panel/VBox/Controls/Vbox/Zoom" unique_id=810468227]
 layout_mode = 2
+theme_override_font_sizes/font_size = 32
 text = "F"
 
 [node name="Hint" type="Label" parent="Panel/VBox" unique_id=1422352126]
 modulate = Color(1, 1, 1, 0.6)
 layout_mode = 2
-text = "Esc pauses. "
+theme_override_font_sizes/font_size = 32
+text = "TAB pauses. 
+SPACE skips dialogue."
 horizontal_alignment = 1
 
 [node name="BackButton" type="Button" parent="Panel/VBox" unique_id=67423504]

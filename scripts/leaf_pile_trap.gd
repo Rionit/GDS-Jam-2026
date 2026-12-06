@@ -38,7 +38,7 @@ func _on_triggered(victim: Node) -> void:
 	if not _can_continue_trap_sequence(victim):
 		return
 
-	GameManager.kill_player(death_type, victim)
+	GameManager.kill_player(death_message, death_type, victim)
 
 
 func _can_continue_trap_sequence(victim: Node) -> bool:

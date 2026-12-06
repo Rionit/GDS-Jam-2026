@@ -30,4 +30,5 @@ func _on_body_entered(body: Node3D) -> void:
 
 	_activated = true
 	EventBus.level_completed.emit(current_scene.scene_file_path)
+	DialogueManager.stop_dialogue()
 	level_over_ui.show_level_complete(next_level_scene_path)

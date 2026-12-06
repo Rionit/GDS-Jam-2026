@@ -4,7 +4,7 @@ class_name PodRockTrap
 func _on_triggered(victim: Node) -> void:
 	if sprite:
 		sprite.visible = false
-		GameManager.kill_player(death_type, victim)
+		GameManager.kill_player(death_message, death_type, victim)
 
 func _refresh_visual() -> void:
 	super._refresh_visual()

@@ -27,6 +27,11 @@ const POOP_GROUP: StringName = &"poop"
 const POOP_DETECTION_AREA_NAME: StringName = &"PoopDetectionArea"
 const MAX_ANGER_LEVEL: int = 3
 
+@export_category("Killing Player Stuff")
+@export var death_type: StringName = &""
+## Message fragment appended to "Everything will be OK... If you ".
+@export_multiline var death_message: String = "don't fall in the trap next time..."
+
 @export_category("Patrol")
 ## Optional Path3D containing the authored patrol waypoints.
 @export var patrol_path: Path3D:
@@ -344,7 +349,7 @@ func attack_target(_target: Node3D) -> void:
 	## Plays attack animation and waits for it to finish
 	print("Attacking target: ", _target)
 	if _target is PlayerController:
-		GameManager.kill_player("[color=red][wave amp=40 freq=2 connected =1]would avoid hunters[/wave][/color]")
+		GameManager.kill_player(death_message, death_type, self)
 	else:
 		# Placeholder .. TODO add fighting anim, during which both the attacker and the victim become invisible
 		# ... during the animation the target gets destroyed. After the animation ends, on_act_finished() will be invoked
