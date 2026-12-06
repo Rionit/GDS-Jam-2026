@@ -2,7 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://djfagpi4wf30r" path="res://scenes/player.tscn" id="1_qsp8v"]
 [ext_resource type="Script" uid="uid://bwevboydsyupg" path="res://scripts/level_logic.gd" id="1_v8d84"]
-[ext_resource type="Script" uid="uid://dconrhkxmexch" path="res://scripts/monologue_line.gd" id="2_gw1l3"]
 [ext_resource type="PackedScene" uid="uid://di51xut5816e8" path="res://scenes/water_fall_killzone.tscn" id="2_nt80m"]
 [ext_resource type="PackedScene" uid="uid://dxhwlok7hkaan" path="res://scenes/fall_killzone.tscn" id="2_tv7cl"]
 [ext_resource type="TileSet" uid="uid://b3gom5fhs3lkv" path="res://resources/ground_tileset.res" id="3_brxtv"]
@@ -18,10 +17,6 @@
 [ext_resource type="PackedScene" uid="uid://brqfv3kq8jscb" path="res://scenes/leaf_pile_normal.tscn" id="14_1yj8c"]
 [ext_resource type="PackedScene" uid="uid://brtnjufl6fd00" path="res://scenes/vertical_normal_leaf_pile.tscn" id="15_ndlae"]
 [ext_resource type="PackedScene" uid="uid://cb4pywpdevq1r" path="res://scenes/finish_line.tscn" id="16_ndlae"]
-
-[sub_resource type="Resource" id="Resource_gw1l3"]
-script = ExtResource("2_gw1l3")
-metadata/_custom_type_script = "uid://dconrhkxmexch"
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_eulb4"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -109,9 +104,8 @@ backface_collision = true
 [sub_resource type="BoxShape3D" id="BoxShape3D_v8d84"]
 size = Vector3(11.0373535, 2.9806519, 7.2656555)
 
-[node name="TestGround" type="Node3D" unique_id=2146865985]
+[node name="Level2" type="Node3D" unique_id=2146865985]
 script = ExtResource("1_v8d84")
-level_start_monologue = Array[ExtResource("2_gw1l3")]([SubResource("Resource_gw1l3")])
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1931063715]
 environment = SubResource("Environment_lcice")
@@ -125,6 +119,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.47766912, 0, 2.9527903)
 
 [node name="FallKillZone" parent="." unique_id=1870466519 instance=ExtResource("2_tv7cl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7972815, -0.024798155, -4.2922235)
+death_type = &"water"
 
 [node name="KillArea" parent="FallKillZone" index="0" unique_id=427736522]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5536142, 0)
@@ -135,6 +130,7 @@ shape = SubResource("BoxShape3D_tv7cl")
 
 [node name="FallKillZone2" parent="." unique_id=1525778232 instance=ExtResource("2_tv7cl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.01665, -0.024798155, -38.99948)
+death_type = &"water"
 
 [node name="KillArea" parent="FallKillZone2" index="0" unique_id=427736522]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5536142, 0)

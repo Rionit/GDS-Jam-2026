@@ -71,6 +71,8 @@ radius = 1.0
 [node name="Poacher" type="CharacterBody3D" unique_id=307987959 node_paths=PackedStringArray("navigation_agent", "_spotting_area", "_attack_area", "enemy_sprite") groups=["poacher"]]
 collision_layer = 2
 script = ExtResource("1_nfa3g")
+death_type = &"poacher"
+death_message = "don't let the poacher catch you next time..."
 patrol_path_open = false
 target_groups = Array[StringName]([&"player", &"snake"])
 character_spotting_distance = 10.0

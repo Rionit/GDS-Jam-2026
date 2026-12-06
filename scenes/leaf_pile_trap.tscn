@@ -9,7 +9,8 @@
 script = ExtResource("2_script")
 capture_delay = 0.1
 kill_delay = 0.5
-death_type = "don't step in the leaf pile next time..."
+death_type = &"leaf"
+death_message = "don't step in the leaf pile next time..."
 hidden_texture = ExtResource("2_leaf_pile")
 revealed_texture = ExtResource("3_leaf_pile_trap")
 defused_texture = ExtResource("2_leaf_pile")

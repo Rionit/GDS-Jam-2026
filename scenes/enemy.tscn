@@ -64,6 +64,8 @@ radius = 1.0
 [node name="Enemy" type="CharacterBody3D" unique_id=307987959 node_paths=PackedStringArray("navigation_agent", "excl_marks", "_spotting_area", "_attack_area", "enemy_sprite", "repulsion_sprites")]
 collision_layer = 2
 script = ExtResource("1_7p1mj")
+death_type = &"enemy"
+death_message = "don't get caught by the predator next time..."
 patrol_path_open = false
 character_spotting_distance = 10.0
 poop_spotting_distance = 6.0

@@ -14,7 +14,8 @@ radius = 1.5322266
 
 [node name="PondRockTrap" type="Node3D" unique_id=1140301179 node_paths=PackedStringArray("sprite", "kill_area", "defuse_area")]
 script = ExtResource("1_j1hv4")
-death_type = "don't trust any stone next time..."
+death_type = &"rock"
+death_message = "don't trust this rock next time..."
 hidden_texture = ExtResource("1_p4tmc")
 revealed_texture = ExtResource("3_v860u")
 accept_defuse_method = false

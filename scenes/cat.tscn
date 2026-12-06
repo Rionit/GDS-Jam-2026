@@ -61,9 +61,11 @@ animations = [{
 "speed": 8.0
 }]
 
-[node name="Enemy" type="CharacterBody3D" unique_id=307987959 node_paths=PackedStringArray("navigation_agent", "excl_marks", "_spotting_area", "_attack_area", "enemy_sprite") groups=["cat"]]
+[node name="Cat" type="CharacterBody3D" unique_id=307987959 node_paths=PackedStringArray("navigation_agent", "excl_marks", "_spotting_area", "_attack_area", "enemy_sprite") groups=["cat"]]
 collision_layer = 2
 script = ExtResource("1_myi5k")
+death_type = &"cat"
+death_message = "don't let the hungry cat have you for lunch next time..."
 patrol_path_open = false
 target_groups = Array[StringName]([&"player", &"snake", &"poacher", &"camera_crew"])
 character_spotting_distance = 10.0
