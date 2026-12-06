@@ -289,7 +289,7 @@ func on_poop_detected(target):
 
 	if (movement_state != MovementState.CHASING or current_target is Poop) and movement_state != MovementState.ACTING and movement_state != MovementState.INVESTIGATING and movement_state != MovementState.WAITING_FOR_CUCKOO:
 		if not current_target.is_instance_valid() or current_target is Poop:
-				stop_chasing(false)
+			stop_chasing(false)
 		chase_poop(target)
 	else:
 		_poop_queue.append(target)

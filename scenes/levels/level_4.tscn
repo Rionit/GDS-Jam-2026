@@ -95,6 +95,7 @@ backface_collision = true
 size = Vector3(12.485062, 5.8194275, 5.122677)
 
 [sub_resource type="Curve3D" id="Curve3D_ov8fk"]
+closed = true
 _data = {
 "points": PackedVector3Array(0, 0, 0, 0, 0, 0, 6.0929127, 0, 1.405796, 0, 0, 0, 0, 0, 0, -4.673868, -0.0045990944, 1.4200239, 0, 0, 0, 0, 0, 0, -6.6342506, 0, 2.1089077),
 "tilts": PackedFloat32Array(0, 0, 0)
@@ -118,6 +119,7 @@ _data = {
 point_count = 1
 
 [sub_resource type="Curve3D" id="Curve3D_xt2o7"]
+closed = true
 _data = {
 "points": PackedVector3Array(0, 0, 0, 0, 0, 0, 11.719461, 0, 0.8464947, 0, 0, 0, 0, 0, 0, 3.4966927, 0, 0.87848663),
 "tilts": PackedFloat32Array(0, 0)
@@ -125,6 +127,7 @@ _data = {
 point_count = 2
 
 [sub_resource type="Curve3D" id="Curve3D_05se8"]
+closed = true
 _data = {
 "points": PackedVector3Array(0, 0, 0, 0, 0, 0, -1.6795654, 0, 1.3591194, 0, 0, 0, 0, 0, 0, 3.7123375, -4.7683716e-07, 0.46507263),
 "tilts": PackedFloat32Array(0, 0)
@@ -474,18 +477,19 @@ shape = SubResource("BoxShape3D_excbq")
 
 [node name="Snake" parent="." unique_id=1162126943 node_paths=PackedStringArray("patrol_path") instance=ExtResource("15_ov8fk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.65092, 0.06298107, -10.70641)
+death_message = "don't fall in the trap next time..."
 patrol_path = NodePath("../SnakePath")
-patrol_path_open = true
 
 [node name="Snake2" parent="." unique_id=1609284204 node_paths=PackedStringArray("patrol_path") instance=ExtResource("15_ov8fk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.508774, 0.062980115, -18.05977)
+death_message = "don't fall in the trap next time..."
 patrol_path = NodePath("../SnakePath2")
-patrol_path_open = true
 
-[node name="Snake3" parent="." unique_id=1229725821 node_paths=PackedStringArray("patrol_path") instance=ExtResource("15_ov8fk")]
+[node name="Snake3" parent="." unique_id=1229725821 node_paths=PackedStringArray("patrol_path", "repulsion_sprites") instance=ExtResource("15_ov8fk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.087265, 0.062980115, -14.688065)
+death_message = "don't fall in the trap next time..."
 patrol_path = NodePath("../SnakePath3")
-patrol_path_open = true
+repulsion_sprites = []
 
 [node name="SnakePath" type="Path3D" parent="." unique_id=275808688]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.818943, 0.06971583, -11.597025)
