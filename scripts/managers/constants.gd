@@ -12,7 +12,7 @@ extends Node
 ## Main menu loaded by [code]GameManager.back_to_menu()[/code].
 const MAIN_MENU_SCENE: String = "res://scenes/main_menu.tscn"
 ## Default gameplay scene loaded by [code]GameManager.start_game()[/code].
-const MAIN_GAME_SCENE: String = "res://scenes/main.tscn"
+const MAIN_GAME_SCENE: String = "res://scenes/levels/level_1.tscn"
 ## Audio demo scene opened with F10 in debug builds.
 const AUDIO_TEST_SCENE: String = "res://scenes/demo_scenes/audio_test.tscn"
 ## Shared pause menu instanced once by [code]GameManager[/code].
