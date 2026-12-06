@@ -6,11 +6,11 @@
 [ext_resource type="Material" uid="uid://4fb5ayr76606" path="res://materials/poop_range.tres" id="4_aj47t"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_2d5gv"]
-radius = 3.0
+radius = 4.0
 
 [sub_resource type="SphereMesh" id="SphereMesh_l3xhj"]
 material = ExtResource("4_aj47t")
-radius = 3.0
+radius = 4.0
 
 [node name="Poop" type="Area3D" unique_id=826627101]
 collision_layer = 4

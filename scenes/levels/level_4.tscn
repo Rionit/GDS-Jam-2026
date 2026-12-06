@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://buyyxtnbqv0lc"]
 
 [ext_resource type="PackedScene" uid="uid://djfagpi4wf30r" path="res://scenes/player.tscn" id="1_4wsov"]
+[ext_resource type="Script" uid="uid://bwevboydsyupg" path="res://scripts/level_logic.gd" id="1_beuva"]
+[ext_resource type="PackedScene" uid="uid://bc7aggsca5opu" path="res://scenes/graphics.tscn" id="1_xt2o7"]
 [ext_resource type="PackedScene" uid="uid://di51xut5816e8" path="res://scenes/water_fall_killzone.tscn" id="2_4wsov"]
 [ext_resource type="Script" uid="uid://dxax1uef8isyo" path="res://scripts/kill_zone.gd" id="2_qvnao"]
 [ext_resource type="TileSet" uid="uid://b3gom5fhs3lkv" path="res://resources/ground_tileset.res" id="3_hsvsk"]
@@ -18,20 +20,6 @@
 [ext_resource type="PackedScene" uid="uid://cwkxv05oshiki" path="res://scenes/normal_stone.tscn" id="14_1bx01"]
 [ext_resource type="PackedScene" uid="uid://d1rw6ddw5v5rx" path="res://scenes/snake.tscn" id="15_ov8fk"]
 [ext_resource type="PackedScene" uid="uid://cd6fkxy1nukvw" path="res://scenes/poacher.tscn" id="18_vq5n0"]
-
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_eulb4"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-
-[sub_resource type="Sky" id="Sky_8mfl5"]
-sky_material = SubResource("ProceduralSkyMaterial_eulb4")
-
-[sub_resource type="Environment" id="Environment_lcice"]
-background_mode = 1
-background_color = Color(0.05882353, 0.019607844, 0.019607844, 1)
-sky = SubResource("Sky_8mfl5")
-ambient_light_source = 3
-glow_enabled = true
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qvnao"]
 size = Vector3(48.048584, 1, 6.2070313)
@@ -136,13 +124,9 @@ _data = {
 point_count = 2
 
 [node name="Level4" type="Node3D" unique_id=2146865985]
+script = ExtResource("1_beuva")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1931063715]
-environment = SubResource("Environment_lcice")
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=497428356]
-transform = Transform3D(-0.7660445, 0.49240384, 0.4131759, 0, -0.64278764, 0.76604444, 0.6427876, 0.5868241, 0.49240392, 0, 0, 0)
-shadow_enabled = true
+[node name="Graphics" parent="." unique_id=1622395327 instance=ExtResource("1_xt2o7")]
 
 [node name="Player" parent="." unique_id=752721606 instance=ExtResource("1_4wsov")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24040926, 0, 4.608775)
@@ -472,7 +456,7 @@ metadata/_custom_type_script = "uid://baqsq4ftn8iav"
 
 [node name="FinishLine" parent="." unique_id=55808778 instance=ExtResource("11_05se8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0456483, 0, -19.47534)
-next_level_scene_path = "uid://cnxl6q4i78plg"
+next_level_scene_path = "uid://drxtd0k2xcain"
 
 [node name="CollisionShape3D" parent="FinishLine" index="0" unique_id=1129903089]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.247715, 2.4097137, -12.6737995)
@@ -526,5 +510,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.592213, 0.024552733, -15.
 [node name="BerryBush2" parent="." unique_id=326127274 instance=ExtResource("10_qvnao")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.560276, 0.024552733, -13.941816)
 
+[editable path="Graphics"]
 [editable path="WaterFallKillZone"]
 [editable path="FinishLine"]

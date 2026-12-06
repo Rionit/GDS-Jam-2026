@@ -5,6 +5,10 @@
 [ext_resource type="Texture2D" uid="uid://4f3mqnkv8tqe" path="res://sprites/poacher/poacher_idle.png" id="3_4a1k1"]
 [ext_resource type="Texture2D" uid="uid://ci8vd5ac3teww" path="res://sprites/poacher/poacher_walk_spritesheet.png" id="4_nfa3g"]
 [ext_resource type="Texture2D" uid="uid://brrf2adbfk51s" path="res://sprites/poacher/poacher_idle_cage.png" id="4_xxud0"]
+[ext_resource type="Texture2D" uid="uid://4xl0an7xibte" path="res://sprites/bird/exclamation_mark.png" id="6_sh5d0"]
+[ext_resource type="Texture2D" uid="uid://duhsm4w8vk23n" path="res://sprites/bird/question_mark.png" id="7_e00ed"]
+[ext_resource type="Texture2D" uid="uid://clj6t5lbp8qfj" path="res://sprites/fight/cloud_1.png" id="8_y0aok"]
+[ext_resource type="Texture2D" uid="uid://cop2q36h5c23f" path="res://sprites/fight/cloud_2.png" id="9_dfqha"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_enemy"]
 radius = 0.3
@@ -62,25 +66,48 @@ animations = [{
 "speed": 8.0
 }]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_108co"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_y0aok")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_dfqha")
+}],
+"loop": 1,
+"name": &"fight",
+"speed": 4.0
+}]
+
 [sub_resource type="SphereShape3D" id="SphereShape3D_d8lsv"]
 radius = 3.5
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_dmeuh"]
 radius = 1.0
 
-[node name="Poacher" type="CharacterBody3D" unique_id=307987959 node_paths=PackedStringArray("navigation_agent", "_spotting_area", "_attack_area", "enemy_sprite") groups=["poacher"]]
+[node name="Poacher" type="CharacterBody3D" unique_id=307987959 node_paths=PackedStringArray("kill_anim_sprite", "navigation_agent", "excl_marks", "_spotting_area", "_attack_area", "enemy_sprite", "repulsion_sprites") groups=["poacher"]]
 collision_layer = 2
 script = ExtResource("1_nfa3g")
 death_type = &"poacher"
 death_message = "don't let the poacher catch you next time..."
+kill_anim_sprite = NodePath("Rotator/Fight")
 patrol_path_open = false
 target_groups = Array[StringName]([&"player", &"snake"])
 character_spotting_distance = 10.0
 poop_spotting_distance = 6.0
 navigation_agent = NodePath("NavigationAgent3D")
+excl_marks = [NodePath("Rotator/Anger1"), NodePath("Rotator/Anger2"), NodePath("Rotator/Anger3")]
+colors = Array[Color]([Color(1, 1, 1, 1), Color(1, 0.54901963, 0.54901963, 1), Color(1, 0, 0, 1)])
 _spotting_area = NodePath("SpottingArea")
 _attack_area = NodePath("AttackArea")
 enemy_sprite = NodePath("Rotator/CharacterSprite")
+repulsion_sprites = [NodePath("Rotator/Fear"), NodePath("Rotator/Fear2")]
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1854010179]
 path_desired_distance = 0.25
@@ -103,6 +130,46 @@ sprite_frames = SubResource("SpriteFrames_cat")
 animation = &"walk"
 autoplay = "idle"
 frame_progress = 0.24980052
+
+[node name="Anger1" type="Sprite3D" parent="Rotator" unique_id=13247303]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3719597, 2.4454668, 0.08891088)
+visible = false
+modulate = Color(1, 0.54901963, 0.54901963, 1)
+pixel_size = 0.003
+texture = ExtResource("6_sh5d0")
+
+[node name="Anger2" type="Sprite3D" parent="Rotator" unique_id=1276312006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1309048, 2.4454668, 0.08891088)
+visible = false
+modulate = Color(1, 0.54901963, 0.54901963, 1)
+pixel_size = 0.003
+texture = ExtResource("6_sh5d0")
+
+[node name="Anger3" type="Sprite3D" parent="Rotator" unique_id=167738460]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62714565, 2.4454668, 0.08891088)
+visible = false
+modulate = Color(1, 0.54901963, 0.54901963, 1)
+pixel_size = 0.003
+texture = ExtResource("6_sh5d0")
+
+[node name="Fear" type="Sprite3D" parent="Rotator" unique_id=1910801388]
+transform = Transform3D(0.95488393, -0.29697934, 0, 0.29697934, 0.95488393, 0, 0, 0, 1, -0.2546357, 2.2376397, 0.008949637)
+visible = false
+pixel_size = 0.003
+texture = ExtResource("7_e00ed")
+
+[node name="Fear2" type="Sprite3D" parent="Rotator" unique_id=1028697506]
+transform = Transform3D(0.9782547, 0.20740733, 0, -0.20740733, 0.9782547, 0, 0, 0, 1, 0.20412767, 2.2819498, 0.03453219)
+visible = false
+pixel_size = 0.003
+texture = ExtResource("6_sh5d0")
+
+[node name="Fight" type="AnimatedSprite3D" parent="Rotator" unique_id=656759889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75540406, 0.09164393)
+visible = false
+pixel_size = 0.001
+sprite_frames = SubResource("SpriteFrames_108co")
+animation = &"fight"
 
 [node name="SpottingArea" type="Area3D" parent="." unique_id=327944155]
 collision_layer = 4

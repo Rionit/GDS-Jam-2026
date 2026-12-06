@@ -54,7 +54,7 @@ animations = [{
 }]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_d8lsv"]
-radius = 3.5
+radius = 5.0
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_dmeuh"]
 radius = 0.25
@@ -69,8 +69,8 @@ script = ExtResource("1_56dco")
 repulsion_targets = Array[StringName]([&"poacher", &"snake"])
 repulsion_area = NodePath("RepulsionArea")
 patrol_path_open = false
-character_spotting_distance = 10.0
-poop_spotting_distance = 6.0
+character_spotting_distance = 5.0
+poop_spotting_distance = 5.0
 poop_stop_distance = 0.1
 navigation_agent = NodePath("NavigationAgent3D")
 _spotting_area = NodePath("SpottingArea")

@@ -2,9 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://djfagpi4wf30r" path="res://scenes/player.tscn" id="1_qsp8v"]
 [ext_resource type="Script" uid="uid://bwevboydsyupg" path="res://scripts/level_logic.gd" id="1_v8d84"]
+[ext_resource type="Resource" uid="uid://c0rfene8y017r" path="res://resources/dialogues/level_2_start.tres" id="2_gw1l3"]
 [ext_resource type="PackedScene" uid="uid://di51xut5816e8" path="res://scenes/water_fall_killzone.tscn" id="2_nt80m"]
 [ext_resource type="PackedScene" uid="uid://dxhwlok7hkaan" path="res://scenes/fall_killzone.tscn" id="2_tv7cl"]
 [ext_resource type="TileSet" uid="uid://b3gom5fhs3lkv" path="res://resources/ground_tileset.res" id="3_brxtv"]
+[ext_resource type="PackedScene" uid="uid://bc7aggsca5opu" path="res://scenes/graphics.tscn" id="3_p4se4"]
 [ext_resource type="Texture2D" uid="uid://bfvbewkj2d63l" path="res://sprites/ground_tileset.png" id="4_tv7cl"]
 [ext_resource type="Script" uid="uid://baqsq4ftn8iav" path="res://scripts/managers/level_data.gd" id="5_r88tb"]
 [ext_resource type="PackedScene" uid="uid://dd5ivlb6mxvag" path="res://scenes/tree_2.tscn" id="6_1yj8c"]
@@ -17,20 +19,6 @@
 [ext_resource type="PackedScene" uid="uid://brqfv3kq8jscb" path="res://scenes/leaf_pile_normal.tscn" id="14_1yj8c"]
 [ext_resource type="PackedScene" uid="uid://brtnjufl6fd00" path="res://scenes/vertical_normal_leaf_pile.tscn" id="15_ndlae"]
 [ext_resource type="PackedScene" uid="uid://cb4pywpdevq1r" path="res://scenes/finish_line.tscn" id="16_ndlae"]
-
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_eulb4"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-
-[sub_resource type="Sky" id="Sky_8mfl5"]
-sky_material = SubResource("ProceduralSkyMaterial_eulb4")
-
-[sub_resource type="Environment" id="Environment_lcice"]
-background_mode = 1
-background_color = Color(0.05882353, 0.019607844, 0.019607844, 1)
-sky = SubResource("Sky_8mfl5")
-ambient_light_source = 3
-glow_enabled = true
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_tv7cl"]
 size = Vector3(36.215576, 1, 39.31952)
@@ -106,13 +94,13 @@ size = Vector3(11.0373535, 2.9806519, 7.2656555)
 
 [node name="Level2" type="Node3D" unique_id=2146865985]
 script = ExtResource("1_v8d84")
+level_id = &"level_2"
+first_load_dialogue = ExtResource("2_gw1l3")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1931063715]
-environment = SubResource("Environment_lcice")
+[node name="Graphics" parent="." unique_id=1622395327 instance=ExtResource("3_p4se4")]
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=497428356]
-transform = Transform3D(-0.7660445, 0.49240384, 0.4131759, 0, -0.64278764, 0.76604444, 0.6427876, 0.5868241, 0.49240392, 0, 0, 23.029457)
-shadow_enabled = true
+[node name="DirectionalLight3D" parent="Graphics" index="1" unique_id=1434334524]
+shadow_opacity = 0.95
 
 [node name="Player" parent="." unique_id=752721606 instance=ExtResource("1_qsp8v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.47766912, 0, 2.9527903)
@@ -390,6 +378,7 @@ next_level_scene_path = "uid://bqsq8yrej46m6"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9903259, 0.5789833)
 shape = SubResource("BoxShape3D_v8d84")
 
+[editable path="Graphics"]
 [editable path="FallKillZone"]
 [editable path="FallKillZone2"]
 [editable path="WaterFallKillZone"]

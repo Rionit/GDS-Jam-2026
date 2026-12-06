@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://biv28thbvlpkp"]
 
 [ext_resource type="Script" uid="uid://cy1u6gjlc8tnc" path="res://scripts/ui/level_over_ui.gd" id="1_2wier"]
+[ext_resource type="Texture2D" uid="uid://ckcmc63aj8sti" path="res://sprites/endgame.png" id="2_htxgf"]
 
-[node name="LevelOverUI" type="Control" unique_id=916016865 node_paths=PackedStringArray("times_died_label", "times_died_header", "next_level_button", "main_menu_button", "exit_game_button")]
-visible = false
+[node name="LevelOverUI" type="Control" unique_id=916016865 node_paths=PackedStringArray("times_died_label", "times_died_header", "endgame_image", "level_complete_panel", "dim_background", "endgame_screen", "next_level_button", "main_menu_button", "exit_game_button", "endgame_main_menu_button", "endgame_exit_game_button")]
 process_mode = 3
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -14,12 +15,18 @@ grow_vertical = 2
 script = ExtResource("1_2wier")
 times_died_label = NodePath("Panel/Margin/VBox/TimesDied")
 times_died_header = NodePath("Panel/Margin/VBox/TimesDiedHeader")
+endgame_image = NodePath("EndgameScreen/EndgameImage")
+level_complete_panel = NodePath("Panel")
+dim_background = NodePath("Dim")
+endgame_screen = NodePath("EndgameScreen")
 next_level_button = NodePath("Panel/Margin/VBox/NextLevelButton")
 main_menu_button = NodePath("Panel/Margin/VBox/MainMenuButton")
 exit_game_button = NodePath("Panel/Margin/VBox/ExitGameButton")
+endgame_main_menu_button = NodePath("EndgameScreen/EndgameMainMenuButton")
+endgame_exit_game_button = NodePath("EndgameScreen/EndgameExitGameButton")
 metadata/_custom_type_script = "uid://cy1u6gjlc8tnc"
 
-[node name="Dim" type="ColorRect" parent="."]
+[node name="Dim" type="ColorRect" parent="." unique_id=1179618753]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -28,7 +35,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.72)
 
-[node name="Panel" type="PanelContainer" parent="."]
+[node name="Panel" type="PanelContainer" parent="." unique_id=804250778]
 custom_minimum_size = Vector2(460, 0)
 layout_mode = 1
 anchors_preset = 8
@@ -43,30 +50,88 @@ offset_bottom = 170.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Margin" type="MarginContainer" parent="Panel"]
+[node name="Margin" type="MarginContainer" parent="Panel" unique_id=2073629052]
 layout_mode = 2
 theme_override_constants/margin_left = 24
 theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 24
 
-[node name="VBox" type="VBoxContainer" parent="Panel/Margin"]
+[node name="VBox" type="VBoxContainer" parent="Panel/Margin" unique_id=1411511085]
 layout_mode = 2
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="CompletionHeader" type="Label" parent="Panel/Margin/VBox"]
+[node name="CompletionHeader" type="Label" parent="Panel/Margin/VBox" unique_id=403935922]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "LEVEL COMPLETED!"
 horizontal_alignment = 1
 
-[node name="TimesDiedHeader" type="Label" parent="Panel/Margin/VBox"]
+[node name="EndgameScreen" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+z_index = 1
+
+[node name="EndgameImage" type="TextureRect" parent="EndgameScreen" unique_id=561512764]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_htxgf")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ThanksForPlaying" type="Label" parent="EndgameScreen"]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 1
+anchor_right = 1.0
+offset_top = 48.0
+offset_bottom = 120.0
+theme_override_font_sizes/font_size = 56
+text = "THANKS FOR PLAYING"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EndgameMainMenuButton" type="Button" parent="EndgameScreen"]
+custom_minimum_size = Vector2(280, 72)
+layout_mode = 1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = -96.0
+offset_right = 312.0
+offset_bottom = -24.0
+theme_override_font_sizes/font_size = 28
+text = "Return to main menu"
+
+[node name="EndgameExitGameButton" type="Button" parent="EndgameScreen"]
+custom_minimum_size = Vector2(280, 72)
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -312.0
+offset_top = -96.0
+offset_right = -32.0
+offset_bottom = -24.0
+theme_override_font_sizes/font_size = 28
+text = "Exit game"
+
+[node name="TimesDiedHeader" type="Label" parent="Panel/Margin/VBox" unique_id=1836305038]
 layout_mode = 2
 text = "Times extinct:"
 horizontal_alignment = 1
 
-[node name="TimesDied" type="RichTextLabel" parent="Panel/Margin/VBox"]
+[node name="TimesDied" type="RichTextLabel" parent="Panel/Margin/VBox" unique_id=1066540119]
 custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
 bbcode_enabled = true
@@ -75,17 +140,17 @@ fit_content = true
 scroll_active = false
 horizontal_alignment = 1
 
-[node name="NextLevelButton" type="Button" parent="Panel/Margin/VBox"]
+[node name="NextLevelButton" type="Button" parent="Panel/Margin/VBox" unique_id=250855596]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 text = "Next level"
 
-[node name="MainMenuButton" type="Button" parent="Panel/Margin/VBox"]
+[node name="MainMenuButton" type="Button" parent="Panel/Margin/VBox" unique_id=1643959281]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 text = "Return to main menu"
 
-[node name="ExitGameButton" type="Button" parent="Panel/Margin/VBox"]
+[node name="ExitGameButton" type="Button" parent="Panel/Margin/VBox" unique_id=1217241418]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 text = "Exit game"
@@ -93,3 +158,5 @@ text = "Exit game"
 [connection signal="pressed" from="Panel/Margin/VBox/NextLevelButton" to="." method="_on_next_level_pressed"]
 [connection signal="pressed" from="Panel/Margin/VBox/MainMenuButton" to="." method="_on_main_menu_pressed"]
 [connection signal="pressed" from="Panel/Margin/VBox/ExitGameButton" to="." method="_on_exit_game_pressed"]
+[connection signal="pressed" from="EndgameScreen/EndgameMainMenuButton" to="." method="_on_main_menu_pressed"]
+[connection signal="pressed" from="EndgameScreen/EndgameExitGameButton" to="." method="_on_exit_game_pressed"]
