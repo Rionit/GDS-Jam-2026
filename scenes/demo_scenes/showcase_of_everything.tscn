@@ -16,10 +16,12 @@
 [ext_resource type="PackedScene" uid="uid://brtnjufl6fd00" path="res://scenes/vertical_normal_leaf_pile.tscn" id="14_b0m0n"]
 [ext_resource type="PackedScene" uid="uid://cuwnb7arjosa3" path="res://scenes/pond_rock_trap.tscn" id="14_o3vbe"]
 [ext_resource type="PackedScene" uid="uid://kokiyg1fljhx" path="res://scenes/normal_bush.tscn" id="15_vhbbu"]
-[ext_resource type="PackedScene" path="res://scenes/bush_trap.tscn" id="16_teqvb"]
+[ext_resource type="PackedScene" uid="uid://bga3ct1yqhg4i" path="res://scenes/bush_trap.tscn" id="16_teqvb"]
 [ext_resource type="PackedScene" uid="uid://ccgcmutl7o053" path="res://scenes/big_bush.tscn" id="17_qwwqv"]
 [ext_resource type="PackedScene" uid="uid://csca27jnohuyw" path="res://scenes/pond_rock.tscn" id="18_l7r1m"]
 [ext_resource type="PackedScene" uid="uid://cntnk5pofmv7v" path="res://scenes/poison_berry_bush.tscn" id="19_fj5ep"]
+[ext_resource type="PackedScene" uid="uid://cwkxv05oshiki" path="res://scenes/normal_stone.tscn" id="21_dfygw"]
+[ext_resource type="PackedScene" uid="uid://dbwrfmumiw0ak" path="res://scenes/big_stone.tscn" id="22_83jat"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_eulb4"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -190,7 +192,6 @@ trap_id = &"hint"
 [node name="CameraCrew" parent="." unique_id=321621029 instance=ExtResource("11_fskiw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4390383, 0.075100124, 1.5409555)
 repulsion_targets = Array[StringName]([&"cat"])
-cuckoo_wait_time = 5.0
 
 [node name="LevelData" type="Node" parent="." unique_id=1922137700 node_paths=PackedStringArray("exit_points")]
 script = ExtResource("12_al03q")
@@ -259,5 +260,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.1806054, 0, 0.71291065)
 
 [node name="BerryBush" parent="." unique_id=584507060 instance=ExtResource("19_fj5ep")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1418669, 0.024552733, 10.848595)
+
+[node name="NormalStone2" parent="." unique_id=588267702 instance=ExtResource("21_dfygw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.552191, 0.033213153, 10.059689)
+
+[node name="NormalStone" parent="." unique_id=621335256 instance=ExtResource("22_83jat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4852247, 0.024960458, 9.854731)
 
 [editable path="WaterFallKillZone"]

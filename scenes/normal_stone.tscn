@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cwkxv05oshiki"]
+
+[ext_resource type="Script" uid="uid://kntym1gy3oqm" path="res://scripts/rotator.gd" id="1_6axmf"]
+[ext_resource type="Texture2D" uid="uid://pttyhhgprij8" path="res://sprites/environment/stone.png" id="2_uaeby"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qaqv0"]
+size = Vector3(0.7227783, 0.4293213, 0.044677734)
+
+[node name="NormalStone" type="Node3D" unique_id=621335256]
+
+[node name="Rotator" type="Node3D" parent="." unique_id=286129770]
+transform = Transform3D(1.5, 0, 0, 0, 1.299038, 0.75, 0, -0.75, 1.299038, 0, 0.2999793, 0)
+script = ExtResource("1_6axmf")
+metadata/_custom_type_script = "uid://kntym1gy3oqm"
+
+[node name="Sprite3D" type="Sprite3D" parent="Rotator" unique_id=882013179]
+transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 1, 0, 0, 0)
+pixel_size = 0.001
+alpha_cut = 2
+texture = ExtResource("2_uaeby")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Rotator" unique_id=1593282957]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rotator/StaticBody3D" unique_id=821043487]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016662598, 0.0256958, 0)
+shape = SubResource("BoxShape3D_qaqv0")

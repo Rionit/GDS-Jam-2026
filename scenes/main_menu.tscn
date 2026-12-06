@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cy158oo8soxfm" path="res://scripts/menu/main_menu.gd" id="1_menu"]
 [ext_resource type="PackedScene" uid="uid://bwxqgmufxewwk" path="res://scenes/settings_panel.tscn" id="2_settings"]
-[ext_resource type="PackedScene" path="res://scenes/help_panel.tscn" id="3_bqqt6"]
+[ext_resource type="PackedScene" uid="uid://b4wo6i38pu6rq" path="res://scenes/help_panel.tscn" id="3_bqqt6"]
 
 [node name="MainMenu" type="Control" unique_id=1641467753]
 layout_mode = 3
