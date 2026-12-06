@@ -54,7 +54,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			return
 
-	if event.is_action_pressed("ui_cancel"):
+	if event.is_action_pressed("pause"):
 		if state == State.GAME_OVER or state == State.LEVEL_COMPLETE:
 			return
 		if _hide_visible_overlay():

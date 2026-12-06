@@ -21,13 +21,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="TextureRect" type="TextureRect" parent="Background" unique_id=1309919906]
-layout_mode = 0
-offset_right = 1157.0
-offset_bottom = 654.0
 texture = ExtResource("2_wu84c")
-expand_mode = 1
 
 [node name="Title" type="Label" parent="." unique_id=103900266]
 visible = false
@@ -65,23 +59,27 @@ size_flags_vertical = 4
 alignment = 1
 
 [node name="PlayButton" type="Button" parent="MarginContainer/MenuButtons" unique_id=1337042914]
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(300, 75)
 layout_mode = 2
+theme_override_font_sizes/font_size = 42
 text = "Play"
 
 [node name="SettingsButton" type="Button" parent="MarginContainer/MenuButtons" unique_id=1955889602]
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(300, 75)
 layout_mode = 2
+theme_override_font_sizes/font_size = 42
 text = "Settings"
 
 [node name="ControlsButton" type="Button" parent="MarginContainer/MenuButtons" unique_id=240406230]
-custom_minimum_size = Vector2(0, 40)
+custom_minimum_size = Vector2(300, 75)
 layout_mode = 2
+theme_override_font_sizes/font_size = 42
 text = "Controls"
 
 [node name="QuitButton" type="Button" parent="MarginContainer/MenuButtons" unique_id=1677966684]
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(300, 75)
 layout_mode = 2
+theme_override_font_sizes/font_size = 42
 text = "Quit"
 
 [node name="SettingsPanel" parent="." unique_id=173786469 instance=ExtResource("2_settings")]
