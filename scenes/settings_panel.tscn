@@ -137,8 +137,9 @@ layout_mode = 2
 
 [node name="RESET" type="Button" parent="Panel/VBox" unique_id=1076474193]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 36)
+custom_minimum_size = Vector2(0, 75)
 layout_mode = 2
+theme_override_font_sizes/font_size = 0
 text = "Reset to Defaults"
 
 [node name="RESET_TRAPS" type="Button" parent="Panel/VBox" unique_id=1076474194]
@@ -149,8 +150,9 @@ layout_mode = 2
 text = "Reset Known Traps (Debug)"
 
 [node name="BackButton" type="Button" parent="Panel/VBox" unique_id=1991705209]
-custom_minimum_size = Vector2(0, 36)
+custom_minimum_size = Vector2(0, 75)
 layout_mode = 2
+theme_override_font_sizes/font_size = 0
 text = "Back"
 
 [connection signal="pressed" from="Panel/VBox/RESET_TRAPS" to="." method="_on_reset_traps_pressed"]
