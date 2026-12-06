@@ -42,6 +42,8 @@ animations = [{
 [node name="Snake" type="CharacterBody3D" unique_id=1162126943 node_paths=PackedStringArray("navigation_agent", "excl_marks", "_spotting_area", "_attack_area", "enemy_sprite", "repulsion_sprites") groups=["snake"]]
 collision_layer = 2
 script = ExtResource("1_1p8c4")
+death_type = &"snake"
+death_message = "don't let him swallow you next time..."
 patrol_path_open = false
 character_spotting_distance = 10.0
 poop_spotting_distance = 6.0
