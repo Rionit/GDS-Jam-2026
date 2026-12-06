@@ -374,6 +374,3 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3341289, 0.0001001358, -1.1
 [editable path="FallKillZone2"]
 [editable path="WaterFallKillZone"]
 [editable path="WaterFallKillZone2"]
-[editable path="Bushes/BushTrap"]
-[editable path="Bushes/BushTrap2"]
-[editable path="Bushes/BushTrap3"]
