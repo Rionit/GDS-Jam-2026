@@ -85,11 +85,11 @@ alignment = 1
 [node name="Name" type="Label" parent="Panel/VBox/Controls/Vbox/Run" unique_id=810468220]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Run"
+text = "Poop"
 
 [node name="Key" type="Label" parent="Panel/VBox/Controls/Vbox/Run" unique_id=810468221]
 layout_mode = 2
-text = "Shift"
+text = "Q"
 
 [node name="Jump" type="HBoxContainer" parent="Panel/VBox/Controls/Vbox" unique_id=810468222]
 layout_mode = 2
@@ -111,16 +111,16 @@ alignment = 1
 [node name="Name" type="Label" parent="Panel/VBox/Controls/Vbox/Zoom" unique_id=810468226]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Zoom"
+text = "Cuckoo"
 
 [node name="Key" type="Label" parent="Panel/VBox/Controls/Vbox/Zoom" unique_id=810468227]
 layout_mode = 2
-text = "Right Mouse"
+text = "F"
 
 [node name="Hint" type="Label" parent="Panel/VBox" unique_id=1422352126]
 modulate = Color(1, 1, 1, 0.6)
 layout_mode = 2
-text = "Esc pauses. Head bob can be toggled in Settings."
+text = "Esc pauses. "
 horizontal_alignment = 1
 
 [node name="BackButton" type="Button" parent="Panel/VBox" unique_id=67423504]

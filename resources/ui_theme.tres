@@ -1,4 +1,4 @@
-[gd_resource type="Theme" format=3 uid="uid://byyapmmrv1fct"]
+[gd_resource type="Theme" format=3 uid="uid://cacrkniwv43k"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_disabled"]
 content_margin_left = 14.0
@@ -72,12 +72,12 @@ corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 corner_detail = 5
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_normal"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu_normal"]
 content_margin_left = 14.0
 content_margin_top = 8.0
 content_margin_right = 14.0
 content_margin_bottom = 8.0
-bg_color = Color(0.208, 0.345, 0.204, 1)
+bg_color = Color(0.4627451, 0.6901961, 0.254902, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
@@ -209,6 +209,23 @@ corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 corner_detail = 5
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_normal"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(0.208, 0.345, 0.204, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.333, 0.243, 0.306, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 5
+
 [resource]
 default_base_scale = 1.0
 default_font_size = 18
@@ -238,8 +255,8 @@ Button/styles/hover = SubResource("StyleBoxFlat_button_hover")
 Button/styles/hover_mirrored = SubResource("StyleBoxFlat_button_hover")
 Button/styles/hover_pressed = SubResource("StyleBoxFlat_button_pressed")
 Button/styles/hover_pressed_mirrored = SubResource("StyleBoxFlat_button_pressed")
-Button/styles/normal = SubResource("StyleBoxFlat_button_normal")
-Button/styles/normal_mirrored = SubResource("StyleBoxFlat_button_normal")
+Button/styles/normal = SubResource("StyleBoxFlat_menu_normal")
+Button/styles/normal_mirrored = SubResource("StyleBoxFlat_menu_normal")
 Button/styles/pressed = SubResource("StyleBoxFlat_button_pressed")
 Button/styles/pressed_mirrored = SubResource("StyleBoxFlat_button_pressed")
 CheckBox/colors/checkbox_checked_color = Color(0.463, 0.69, 0.255, 1)
