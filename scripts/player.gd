@@ -856,7 +856,7 @@ func _play_cuckoo() -> void:
 func _cuckoo_animation() -> void:
 	var cuckoo_vfx = cuckoo_scene.instantiate() as MeshInstance3D
 	# TODO: Change to cuckoo sound, add fart to poop if you so desire
-	AudioManager.play_sfx("fart")
+	AudioManager.play_sfx("cuckoo")
 	get_tree().current_scene.add_child(cuckoo_vfx)
 	cuckoo_vfx.global_transform.origin = cuckoo_vfx_spawn.global_transform.origin
 

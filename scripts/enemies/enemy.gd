@@ -330,6 +330,9 @@ func chase_poop(target) -> void:
 	_clear_act_callbacks()
 	_remember_patrol_state()
 	_chased_poops.append(target)
+
+	if(target as Poop).destroyed.is_connected(_chased_poops.erase):
+		(target as Poop).destroyed.disconnect(_chased_poops.erase)
 	(target as Poop).destroyed.connect(_chased_poops.erase)
 	current_target = target
 	acting_distance = poop_stop_distance
@@ -353,11 +356,13 @@ func attack_target(_target: Node3D) -> void:
 	if _target is PlayerController:
 		GameManager.kill_player(death_message, death_type, self)
 	else:
+		AudioManager.play_sfx("fight")
 		await animate_fight(_target)
 
 	await get_tree().create_timer(1.0).timeout
 	kill_anim_sprite.visible = false
-	on_act_finished.emit(current_target)
+	var target = current_target if is_instance_valid(current_target) else null
+	on_act_finished.emit(target)
 
 func animate_fight(target : Node3D)-> void:
 	target.process_mode = ProcessMode.PROCESS_MODE_DISABLED
@@ -368,9 +373,12 @@ func animate_fight(target : Node3D)-> void:
 	var animation_tween = create_tween()
 	kill_anim_sprite.play("fight")
 	animation_tween.parallel().tween_property(enemy_sprite, "scale", Vector3.ZERO, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
-	#animation_tween.tween_property(target, "scale", Vector3.ZERO, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN).
+	animation_tween.tween_property(target, "scale", Vector3.ZERO, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
 	animation_tween.parallel().tween_property(kill_anim_sprite, "scale", Vector3.ONE, 0.6).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-
+	await animation_tween.finished
+	target.queue_free()
+	animation_tween.kill()
+	animation_tween = create_tween()
 
 	animation_tween.set_loops()
 	# After previous animating ends, animate rotation (in a wave-like manner) for the attack duration -1.2s
@@ -678,6 +686,7 @@ func get_repulsed():
 	for excl_mark in excl_marks:
 		excl_mark.visible = false
 
+	AudioManager.play_sfx("question")
 	_target_queue.clear()
 	queued_player = null
 	_poop_queue.clear()
